@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">BriefKit — a complete brief for your project</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Answer a short questionnaire about your project and get a complete written brief in PDF, ready to hand to a professional. Free, no account, nothing is sent.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#4338CA">
+
+  <!-- The address below is written by tools/set-domain.mjs from site.config.json:
+       never edit it by hand, or the four pages and the sitemap will disagree. -->
+  <link rel="canonical" href="https://briefkit.corentin-informatique89.workers.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BriefKit">
+  <meta property="og:title" content="BriefKit — a complete brief for your project">
+  <meta property="og:description" content="Answer a short questionnaire about your project and get a complete written brief in PDF, ready to hand to a professional.">
+  <meta property="og:url" content="https://briefkit.corentin-informatique89.workers.dev/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/form.css">
+  <link rel="stylesheet" href="/assets/css/summary.css">
+  <link rel="stylesheet" href="/assets/css/print.css" media="print">
+
+  <!-- Classic scripts, no inline code: the strict CSP holds. -->
+  <script src="/assets/js/theme-boot.js"></script>
+  <script src="/assets/js/language-boot.js"></script>
+  <script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="a11y.skipToContent">Skip to main content</a>
+
+  <noscript>
+    <div class="container">
+      <p class="noscript-note">
+        BriefKit needs JavaScript. Your answers never leave your browser: nothing is sent to a server.
+      </p>
+    </div>
+  </noscript>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#/">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"></rect>
+          <path d="M11 9h5.5a4.5 4.5 0 0 1 0 9H11z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path>
+          <path d="M11 18v5M18 18l3.5 5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+        </svg>
+        <span class="brand__name" data-i18n="footer.brand">BriefKit</span>
+      </a>
+
+      <div class="site-header__controls">
+        <label class="visually-hidden" for="language-select" data-i18n="header.language">Site language</label>
+        <select class="language-select" id="language-select" autocomplete="off">
+          <option value="en">English</option>
+        </select>
+
+        <button class="theme-toggle" type="button" id="theme-toggle" data-i18n-attr="aria-label:header.darkTheme">
+          <svg class="theme-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"></circle>
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.2 5.2l1.7 1.7M17.1 17.1l1.7 1.7M18.8 5.2l-1.7 1.7M6.9 17.1l-1.7 1.7"
+                  fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+          <span class="theme-toggle__label" data-i18n="header.darkTheme">Dark theme</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Home: the list of available briefs. -->
+    <div id="view-home">
+      <section class="hero">
+        <div class="container">
+          <p class="hero__eyebrow" data-i18n="home.eyebrow">Written briefs · Everything in your browser</p>
+          <h1 class="hero__title" data-i18n="home.title">Choose the brief you need.</h1>
+          <p class="hero__lead" data-i18n="home.lead">
+            Each brief is a short questionnaire. You get a clear, written document to hand to a
+            professional, so every quote answers the same request.
+          </p>
+          <ul class="hero__facts">
+            <li data-i18n="home.factFree">Free</li>
+            <li data-i18n="home.factNoAccount">No account</li>
+            <li data-i18n="home.factLocal">Your answers stay in your browser</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="briefs-title">
+        <div class="container">
+          <h2 class="section__title" id="briefs-title" data-i18n="home.chooseLabel">Available briefs</h2>
+          <ul class="brief-list" id="brief-list"></ul>
+        </div>
+      </section>
+
+      <section class="section section--tinted" aria-labelledby="how-title">
+        <div class="container">
+          <h2 class="section__title" id="how-title" data-i18n="home.howTitle">How it works</h2>
+          <div class="cards">
+            <article class="card">
+              <p class="card__step">1</p>
+              <h3 class="card__title" data-i18n="home.howStep1Title">Describe your project</h3>
+              <p class="card__text" data-i18n="home.howStep1Text">
+                Plain questions, with help on every technical point.
+              </p>
+            </article>
+            <article class="card">
+              <p class="card__step">2</p>
+              <h3 class="card__title" data-i18n="home.howStep2Title">Get a complete brief</h3>
+              <p class="card__text" data-i18n="home.howStep2Text">
+                A tidy document in PDF or on paper, with numbered sections.
+              </p>
+            </article>
+            <article class="card">
+              <p class="card__step">3</p>
+              <h3 class="card__title" data-i18n="home.howStep3Title">Hand it to a professional</h3>
+              <p class="card__text" data-i18n="home.howStep3Text">
+                They save time and come back with a quote that fits.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="privacy-title">
+        <div class="container">
+          <h2 class="section__title" id="privacy-title" data-i18n="home.privacyTitle">Your data stays with you</h2>
+          <p class="privacy__text" data-i18n="home.privacyText">Your answers stay in this browser, on this device. They are not sent to anyone.</p>
+          <p class="privacy__meta" data-i18n="home.privacyMeta">No account, no cookies, no analytics, no advertising.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- One brief's own page. -->
+    <div id="view-brief" class="container brief-page" hidden>
+      <p class="brief-page__back"><a href="#/" id="brief-back" data-i18n="nav.backHome">Back to the home page</a></p>
+      <h1 class="brief-page__title" id="brief-title" tabindex="-1"></h1>
+      <p class="brief-page__subtitle" id="brief-subtitle"></p>
+      <p class="brief-page__description" id="brief-description"></p>
+      <p class="brief-page__meta" id="brief-meta"></p>
+      <p><a class="button button--primary" id="brief-start" href="#/"></a></p>
+    </div>
+
+    <!-- Questionnaire. -->
+    <div id="view-questionnaire" class="container questionnaire" hidden>
+      <form class="questionnaire__form" id="questionnaire-form" novalidate>
+        <div class="questionnaire__head">
+          <p class="step-progress" id="progress-text"></p>
+          <progress class="progress" id="progress-bar" max="1" value="0"></progress>
+        </div>
+
+        <p class="required-note" data-i18n="questionnaire.requiredNote">* Required</p>
+
+        <div id="step-content"></div>
+
+        <div class="step__actions">
+          <button class="button button--ghost" type="button" id="btn-prev" data-i18n="nav.previous">Previous</button>
+          <button class="button button--primary" type="submit" id="btn-next" data-i18n="nav.next">Next</button>
+        </div>
+
+        <p class="visually-hidden" id="step-announcer" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <!-- Summary and exports. -->
+    <div id="view-summary" class="container summary" hidden>
+      <div id="summary-content"></div>
+
+      <p class="pdf-warning" id="pdf-warning" hidden></p>
+
+      <div class="summary__actions" id="summary-actions" data-print-hidden>
+        <button class="button button--primary" type="button" id="summary-download" data-i18n="summary.downloadPdf">Download the PDF</button>
+        <button class="button button--ghost" type="button" id="summary-share" data-i18n="summary.share" hidden>Share</button>
+        <button class="button button--ghost" type="button" id="summary-print" data-i18n="summary.print">Print</button>
+        <button class="button button--ghost" type="button" id="summary-email" data-i18n="summary.email">Send by email</button>
+        <button class="button button--ghost" type="button" id="summary-copy" data-i18n="summary.copy">Copy the text</button>
+        <button class="button button--ghost" type="button" id="summary-forget" data-i18n="summary.forgetContact">Forget my contact details</button>
+        <button class="button button--danger" type="button" id="summary-clear" data-i18n="summary.clear">Delete my data</button>
+      </div>
+
+      <p class="summary__note" data-i18n="summary.emailNote">
+        Email does not carry the PDF: download it, then attach it to your message.
+      </p>
+    </div>
+
+    <p id="language-announcer" class="visually-hidden" aria-live="polite"></p>
+  </main>
+
+  <dialog class="confirm" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="confirm__form">
+      <h2 class="confirm__title" id="confirm-title" data-i18n="dialog.title">Delete my data</h2>
+      <p class="confirm__text" id="confirm-message" data-i18n="dialog.message">
+        All your answers will be erased. This cannot be undone.
+      </p>
+      <div class="confirm__actions">
+        <button class="button button--ghost" type="button" value="cancel" data-i18n="dialog.cancel">Cancel</button>
+        <button class="button button--danger" type="button" value="confirm" data-i18n="dialog.confirm">Delete</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p class="site-footer__brand" data-i18n="footer.brand">BriefKit</p>
+      <p class="site-footer__text" data-i18n="footer.note">A free, static site. No data is sent to a server.</p>
+      <p class="site-footer__actions">
+        <button class="button button--ghost button--small" type="button" id="forget-contact" data-i18n="footer.forgetContact">Forget my contact details</button>
+        <button class="button button--ghost button--small" type="button" id="clear-data" data-i18n="summary.clear">Delete my data</button>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

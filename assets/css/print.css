@@ -1,0 +1,73 @@
+/* Print: A4, black on white, no background, no interactive controls.
+   The printed page is the accessible alternative to the untagged PDF. */
+
+@media print {
+  :root,
+  html[data-theme="dark"],
+  html[data-theme="light"] {
+    --color-bg: #FFFFFF;
+    --color-surface: #FFFFFF;
+    --color-surface-raised: #FFFFFF;
+    --color-text: #000000;
+    --color-text-muted: #333333;
+    --color-border: #999999;
+    --color-accent: #000000;
+    --color-error: #000000;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  @page {
+    size: A4;
+    margin: 18mm 16mm;
+  }
+
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .noscript-note,
+  .questionnaire__head,
+  .step__actions,
+  .required-note,
+  .hero,
+  .section--tinted,
+  .brief-page__back,
+  .summary__edit,
+  [data-print-hidden],
+  #pdf-warning,
+  .copy-fallback {
+    display: none !important;
+  }
+
+  #view-home,
+  #view-brief,
+  #view-questionnaire {
+    display: none !important;
+  }
+
+  #view-summary {
+    display: block !important;
+  }
+
+  .summary__row {
+    grid-template-columns: 45mm 1fr;
+    break-inside: avoid;
+  }
+
+  .summary__section {
+    break-inside: avoid-page;
+  }
+
+  .summary__title {
+    font-size: 20pt;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}

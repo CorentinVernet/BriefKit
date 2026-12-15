@@ -1,0 +1,419 @@
+/**
+ * PDF export, built in the browser with pdf-lib (self-hosted, loaded on first
+ * use only): no server, no network request.
+ *
+ * The layout is a real document: a cover page, a table of contents with page
+ * numbers, then numbered sections with a header and a footer. Two passes are
+ * made: the first lays the body out to learn where each section starts, the
+ * second writes the final file with a correct table of contents.
+ *
+ * Characters the standard Helvetica font cannot encode are transliterated when
+ * an equivalent exists, and reported otherwise: the engine calls
+ * `lostCharacters()` BEFORE exporting and warns the visitor, so nothing is ever
+ * dropped silently. Phase 4 adds the self-hosted Unicode font that removes the
+ * limitation for Greek and Cyrillic; until then the warning is the contract.
+ *
+ * Known limitation, documented in docs/security.md: pdf-lib does not produce a
+ * tagged PDF (PDF/UA), so there is no guaranteed reading order for a screen
+ * reader. The printed page and the text recap are the accessible alternatives.
+ */
+
+import { SITE } from "./site.js";
+
+const PAGE_WIDTH = 595.28; // A4, in PDF points
+const PAGE_HEIGHT = 841.89;
+const MARGIN = 52;
+const BOTTOM_LIMIT = 62;
+const CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN;
+const TITLE_SIZE = 26;
+const H1_SIZE = 16;
+const H2_SIZE = 11;
+const BODY_SIZE = 10;
+const SMALL_SIZE = 8.5;
+const LIBRARY_URL = "/assets/vendor/pdf-lib.esm.min.js";
+
+let libraryPromise = null;
+
+export function isPdfAvailable() {
+  return typeof window !== "undefined" && typeof Blob === "function";
+}
+
+/** Loads pdf-lib once, on first use. */
+async function loadLibrary() {
+  if (!libraryPromise) {
+    libraryPromise = import(LIBRARY_URL).catch((error) => {
+      libraryPromise = null;
+      throw error;
+    });
+  }
+  return libraryPromise;
+}
+
+/* ---------- Character coverage ---------- */
+
+/* WinAnsi (the encoding of the standard fonts) covers these ranges; anything
+   else has to be transliterated or reported, or pdf-lib throws. */
+const WIN_ANSI_RANGES = [
+  [0x20, 0x7e],
+  [0xa0, 0xff],
+  [0x152, 0x153],
+  [0x160, 0x161],
+  [0x178, 0x178],
+  [0x17d, 0x17e],
+  [0x192, 0x192],
+  [0x2c6, 0x2c6],
+  [0x2dc, 0x2dc],
+  [0x2013, 0x2014],
+  [0x2018, 0x201e],
+  [0x2020, 0x2022],
+  [0x2026, 0x2026],
+  [0x2030, 0x2030],
+  [0x2039, 0x203a],
+  [0x20ac, 0x20ac]
+];
+
+const TRANSLITERATIONS = new Map([
+  ["\u2019", "'"],
+  ["\u2018", "'"],
+  ["\u201c", '"'],
+  ["\u201d", '"'],
+  ["\u2013", "-"],
+  ["\u2014", "-"],
+  ["\u2026", "..."],
+  ["\u2192", "->"],
+  ["\u2713", "v"]
+]);
+
+function isEncodable(codePoint) {
+  return WIN_ANSI_RANGES.some(([low, high]) => codePoint >= low && codePoint <= high);
+}
+
+/**
+ * Characters that would be lost outright: not encodable, and no readable
+ * equivalent. These are the ones the visitor must be warned about.
+ * @param {string[]} texts
+ * @returns {string[]} unique characters, in order of appearance
+ */
+export function lostCharacters(texts) {
+  const found = new Set();
+  for (const text of texts ?? []) {
+    for (const character of String(text ?? "")) {
+      const codePoint = character.codePointAt(0);
+      if (codePoint === 0x0a || codePoint === 0x0d || codePoint === 0x09) {
+        continue;
+      }
+      if (isEncodable(codePoint) || TRANSLITERATIONS.has(character)) {
+        continue;
+      }
+      found.add(character);
+    }
+  }
+  return [...found];
+}
+
+/** Makes a string drawable by the standard font without ever throwing. */
+function sanitize(value) {
+  let result = "";
+  for (const character of String(value ?? "")) {
+    const codePoint = character.codePointAt(0);
+    if (isEncodable(codePoint)) {
+      result += character;
+      continue;
+    }
+    result += TRANSLITERATIONS.get(character) ?? "";
+  }
+  return result;
+}
+
+/* ---------- Layout ---------- */
+
+class Writer {
+  constructor(pdfDoc, font, fontBold, rgb) {
+    this.pdfDoc = pdfDoc;
+    this.font = font;
+    this.fontBold = fontBold;
+    this.rgb = rgb;
+    this.page = null;
+    this.y = 0;
+    this.pageIndex = 0;
+    this.pages = [];
+  }
+
+  newPage() {
+    this.page = this.pdfDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+    this.pageIndex += 1;
+    this.pages.push(this.page);
+    this.y = PAGE_HEIGHT - MARGIN;
+    return this.page;
+  }
+
+  ensure(height) {
+    if (!this.page || this.y - height < BOTTOM_LIMIT) {
+      this.newPage();
+      return true;
+    }
+    return false;
+  }
+
+  /** Splits a text into lines that fit `maxWidth`, cutting words that are too long. */
+  wrap(text, size, maxWidth, font = this.font) {
+    const safe = sanitize(text);
+    const lines = [];
+    for (const paragraph of safe.split("\n")) {
+      const words = paragraph.split(/\s+/).filter(Boolean);
+      if (words.length === 0) {
+        lines.push("");
+        continue;
+      }
+      let line = "";
+      for (const word of words) {
+        const candidate = line ? `${line} ${word}` : word;
+        if (font.widthOfTextAtSize(candidate, size) <= maxWidth) {
+          line = candidate;
+          continue;
+        }
+        if (line) {
+          lines.push(line);
+          line = "";
+        }
+        if (font.widthOfTextAtSize(word, size) <= maxWidth) {
+          line = word;
+          continue;
+        }
+        let rest = word;
+        while (rest.length > 0) {
+          let chunk = rest;
+          while (chunk.length > 1 && font.widthOfTextAtSize(chunk, size) > maxWidth) {
+            chunk = chunk.slice(0, -1);
+          }
+          lines.push(chunk);
+          rest = rest.slice(chunk.length);
+        }
+      }
+      if (line) {
+        lines.push(line);
+      }
+    }
+    return lines;
+  }
+
+  text(content, { size = BODY_SIZE, bold = false, indent = 0, color = [0.06, 0.07, 0.09], lineGap = 0 } = {}) {
+    const font = bold ? this.fontBold : this.font;
+    const maxWidth = CONTENT_WIDTH - indent;
+    for (const line of this.wrap(content, size, maxWidth, font)) {
+      this.ensure(size + 4);
+      this.y -= size + lineGap;
+      if (line) {
+        this.page.drawText(line, { x: MARGIN + indent, y: this.y, size, font, color: this.rgb(...color) });
+      }
+    }
+  }
+
+  space(height) {
+    this.ensure(height);
+    this.y -= height;
+  }
+
+  rule(color = [0.72, 0.74, 0.78]) {
+    this.ensure(12);
+    this.page.drawLine({
+      start: { x: MARGIN, y: this.y },
+      end: { x: PAGE_WIDTH - MARGIN, y: this.y },
+      thickness: 0.6,
+      color: this.rgb(...color)
+    });
+    this.y -= 10;
+  }
+}
+
+/* ---------- Public API ---------- */
+
+/**
+ * Builds the brief as a PDF blob.
+ * @param {object} input
+ * @param {{ title: string, subtitle: string, date: string, disclaimer: string }} input.identity
+ * @param {Array<{ title: string, rows: Array<{ label: string, value: string }> }>} input.groups
+ * @param {string} [input.footer]
+ * @param {string} [input.contentsLabel]
+ * @param {string} [input.language] BCP 47 code written into the metadata
+ * @param {string[]} [input.keywords]
+ * @returns {Promise<Blob>}
+ */
+export async function createBriefPdf({
+  identity,
+  groups,
+  footer = "",
+  contentsLabel = "Contents",
+  language = "en",
+  keywords = []
+}) {
+  const { PDFDocument, StandardFonts, rgb } = await loadLibrary();
+  const author = SITE.name;
+
+  const applyMetadata = (doc) => {
+    doc.setTitle(sanitize(identity.title));
+    doc.setAuthor(author);
+    doc.setCreator(author);
+    doc.setProducer(`${author} (pdf-lib)`);
+    doc.setSubject(sanitize(identity.subtitle ?? ""));
+    doc.setKeywords(keywords.map((keyword) => sanitize(keyword)));
+    doc.setLanguage(language);
+    doc.setCreationDate(new Date());
+  };
+
+  // Pass 1: body only, to learn where each section starts.
+  const draft = await PDFDocument.create();
+  const draftFont = await draft.embedFont(StandardFonts.Helvetica);
+  const draftBold = await draft.embedFont(StandardFonts.HelveticaBold);
+  const body = new Writer(draft, draftFont, draftBold, rgb);
+  body.newPage();
+
+  const sectionPage = new Map();
+  for (const group of groups) {
+    body.ensure(90);
+    sectionPage.set(group.title, body.pageIndex);
+    body.text(group.title, { size: H1_SIZE, bold: true, lineGap: 2 });
+    body.space(4);
+    for (const row of group.rows) {
+      body.ensure(46);
+      body.text(row.label, { size: H2_SIZE, bold: true, color: [0.32, 0.34, 0.38] });
+      body.text(row.value, { size: BODY_SIZE });
+      body.space(6);
+    }
+    body.space(10);
+  }
+
+  // Pass 2: a fresh document, so the table of contents can hold real numbers.
+  const finalDoc = await PDFDocument.create();
+  const finalFont = await finalDoc.embedFont(StandardFonts.Helvetica);
+  const finalBold = await finalDoc.embedFont(StandardFonts.HelveticaBold);
+  applyMetadata(finalDoc);
+
+  // Cover page.
+  const cover = finalDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  cover.drawText(sanitize(identity.title), {
+    x: MARGIN,
+    y: PAGE_HEIGHT - 220,
+    size: TITLE_SIZE,
+    font: finalBold,
+    color: rgb(0.06, 0.07, 0.09)
+  });
+  cover.drawText(sanitize(identity.subtitle), {
+    x: MARGIN,
+    y: PAGE_HEIGHT - 250,
+    size: 12,
+    font: finalFont,
+    color: rgb(0.35, 0.37, 0.41)
+  });
+  cover.drawText(sanitize(identity.date), {
+    x: MARGIN,
+    y: PAGE_HEIGHT - 300,
+    size: 10,
+    font: finalFont,
+    color: rgb(0.35, 0.37, 0.41)
+  });
+  cover.drawText(sanitize(identity.disclaimer), {
+    x: MARGIN,
+    y: 120,
+    size: SMALL_SIZE,
+    font: finalFont,
+    color: rgb(0.35, 0.37, 0.41)
+  });
+  cover.drawLine({
+    start: { x: MARGIN, y: PAGE_HEIGHT - 200 },
+    end: { x: PAGE_WIDTH - MARGIN, y: PAGE_HEIGHT - 200 },
+    thickness: 0.8,
+    color: rgb(0.26, 0.22, 0.84)
+  });
+
+  // Table of contents.
+  const tocPage = finalDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
+  let tocY = PAGE_HEIGHT - MARGIN;
+  tocPage.drawText(sanitize(contentsLabel), {
+    x: MARGIN,
+    y: tocY,
+    size: H1_SIZE,
+    font: finalBold,
+    color: rgb(0.06, 0.07, 0.09)
+  });
+  tocY -= 30;
+  for (const group of groups) {
+    const page = (sectionPage.get(group.title) ?? 1) + 2;
+    tocPage.drawText(sanitize(group.title), {
+      x: MARGIN,
+      y: tocY,
+      size: BODY_SIZE,
+      font: finalFont,
+      color: rgb(0.1, 0.1, 0.12)
+    });
+    const width = finalFont.widthOfTextAtSize(String(page), BODY_SIZE);
+    tocPage.drawText(String(page), {
+      x: PAGE_WIDTH - MARGIN - width,
+      y: tocY,
+      size: BODY_SIZE,
+      font: finalFont,
+      color: rgb(0.35, 0.37, 0.41)
+    });
+    tocY -= 20;
+    if (tocY < BOTTOM_LIMIT) {
+      break;
+    }
+  }
+
+  // Body.
+  const finalBody = new Writer(finalDoc, finalFont, finalBold, rgb);
+  finalBody.newPage();
+  for (const group of groups) {
+    finalBody.ensure(90);
+    finalBody.text(group.title, { size: H1_SIZE, bold: true, lineGap: 2 });
+    finalBody.space(4);
+    for (const row of group.rows) {
+      finalBody.ensure(46);
+      finalBody.text(row.label, { size: H2_SIZE, bold: true, color: [0.32, 0.34, 0.38] });
+      finalBody.text(row.value, { size: BODY_SIZE });
+      finalBody.space(6);
+    }
+    finalBody.space(10);
+  }
+
+  // Header, footer and page numbers on every body page.
+  const totalPages = 2 + finalBody.pageIndex;
+  for (let index = 0; index < finalBody.pages.length; index += 1) {
+    const page = finalBody.pages[index];
+    const pageNumber = index + 3;
+    page.drawText(sanitize(identity.title), {
+      x: MARGIN,
+      y: PAGE_HEIGHT - 34,
+      size: SMALL_SIZE,
+      font: finalFont,
+      color: rgb(0.45, 0.47, 0.51)
+    });
+    page.drawLine({
+      start: { x: MARGIN, y: PAGE_HEIGHT - 40 },
+      end: { x: PAGE_WIDTH - MARGIN, y: PAGE_HEIGHT - 40 },
+      thickness: 0.4,
+      color: rgb(0.8, 0.81, 0.84)
+    });
+    const pageLabel = sanitize(`${pageNumber} / ${totalPages}`);
+    const width = finalFont.widthOfTextAtSize(pageLabel, SMALL_SIZE);
+    page.drawText(pageLabel, { x: PAGE_WIDTH - MARGIN - width, y: 34, size: SMALL_SIZE, font: finalFont, color: rgb(0.45, 0.47, 0.51) });
+    if (footer) {
+      page.drawText(sanitize(footer), { x: MARGIN, y: 34, size: SMALL_SIZE, font: finalFont, color: rgb(0.45, 0.47, 0.51) });
+    }
+  }
+
+  const tocLabel = sanitize(`2 / ${totalPages}`);
+  tocPage.drawText(tocLabel, {
+    x: PAGE_WIDTH - MARGIN - finalFont.widthOfTextAtSize(tocLabel, SMALL_SIZE),
+    y: 34,
+    size: SMALL_SIZE,
+    font: finalFont,
+    color: rgb(0.45, 0.47, 0.51)
+  });
+  if (footer) {
+    tocPage.drawText(sanitize(footer), { x: MARGIN, y: 34, size: SMALL_SIZE, font: finalFont, color: rgb(0.45, 0.47, 0.51) });
+  }
+
+  const bytes = await finalDoc.save();
+  return new Blob([bytes], { type: "application/pdf" });
+}

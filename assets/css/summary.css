@@ -1,0 +1,89 @@
+/* Summary: the written brief, its sections and the export actions. */
+
+.summary {
+  padding-block: var(--space-5) var(--space-7);
+}
+
+.summary__head {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--color-accent);
+}
+
+.summary__title {
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2rem);
+}
+
+.summary__meta {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.summary__section {
+  margin-bottom: var(--space-5);
+}
+
+.summary__section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.summary__section-title {
+  font-size: var(--text-lg);
+}
+
+.summary__edit {
+  flex: none;
+  font-size: var(--text-sm);
+}
+
+.summary__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.summary__row {
+  display: grid;
+  gap: 0;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 40rem) {
+  .summary__row {
+    grid-template-columns: 15rem 1fr;
+    gap: var(--space-4);
+    align-items: baseline;
+  }
+}
+
+.summary__label {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.summary__value {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.summary__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.summary__note {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

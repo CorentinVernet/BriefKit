@@ -1,0 +1,9 @@
+{
+  "$comment": "Single source of truth for everything that is not printed content: the published address and the currency. tools/set-domain.mjs rewrites the address in the pages from here; never edit the address in the HTML by hand.",
+  "name": "BriefKit",
+  "url": "https://briefkit.corentin-informatique89.workers.dev/",
+  "defaultLanguage": "en",
+  "currency": "EUR",
+  "currencyByLanguage": {},
+  "contactStorageDays": 30
+}
