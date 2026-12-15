@@ -1,0 +1,10 @@
+{
+  "name": "briefkit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "BriefKit - one static site that turns a short questionnaire into a complete written brief (a specification document) for several domains. Development tooling only: the site itself is served as plain files.",
+  "scripts": {
+    "serve": "node tools/serve.mjs 8000"
+  }
+}
