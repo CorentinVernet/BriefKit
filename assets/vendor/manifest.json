@@ -1,0 +1,15 @@
+{
+  "$comment": "Every file under assets/vendor/ is pinned here with its exact version, its licence and its SHA-256. tools/check-security.mjs recomputes the hash on every run: a modified or swapped library fails the build.",
+  "generatedAt": "2026-12-15",
+  "files": {
+    "pdf-lib.esm.min.js": {
+      "package": "pdf-lib",
+      "version": "1.17.1",
+      "license": "MIT",
+      "licenseFile": "pdf-lib.LICENSE.txt",
+      "sha256": "72c052d97b4d5d9fa6cdbdcb7ad709f03d4ddb1122390cb3afeba4d88651d969",
+      "loadedWhen": "first PDF export only, through a dynamic import",
+      "source": "https://github.com/Hopding/pdf-lib (npm pdf-lib@1.17.1, dist/pdf-lib.esm.min.js)"
+    }
+  }
+}
