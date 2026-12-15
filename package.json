@@ -3,8 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "BriefKit - one static site that turns a short questionnaire into a complete written brief (a specification document) for several domains. Development tooling only: the site itself is served as plain files.",
+  "description": "BriefKit - one static site that turns a short questionnaire into a complete written brief for several domains. Development tooling only: the site itself is served as plain files.",
   "scripts": {
-    "serve": "node tools/serve.mjs 8000"
+    "serve": "node tools/serve.mjs 8000",
+    "check": "node tools/check-i18n.mjs && node tools/check-schema.mjs && node tools/check-document.mjs && node tools/check-security.mjs && node tools/check-headers.mjs && node tools/check-a11y.mjs",
+    "test": "node tools/check-navigation.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
   }
 }
