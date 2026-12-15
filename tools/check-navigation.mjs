@@ -206,8 +206,75 @@ try {
   if (fallback.visible !== 1 || fallback.names[0] !== "home") {
     report.error(`an unknown route showed [${fallback.names.join(", ")}], expected [home]`);
   }
+
+  /* ---------- 3. A complete journey, validation included ---------- */
+
+  const doc = dom.window.document;
+  const submit = () => {
+    doc.getElementById("questionnaire-form").dispatchEvent(
+      new dom.window.Event("submit", { bubbles: true, cancelable: true })
+    );
+  };
+  const clickById = (id) => {
+    const element = doc.getElementById(id);
+    if (!element) {
+      report.error(`missing control #${id}`);
+      return false;
+    }
+    element.click();
+    return true;
+  };
+
+  await go("#/demo/step/need");
+
+  // Submitting an empty required step must show an error and stay put.
+  submit();
+  await tick(80);
+  const errorText = doc.querySelector(".field--invalid .field__error")?.textContent ?? "";
+  if (!errorText.trim()) {
+    report.error("submitting the required step with no answer showed no error message");
+  }
+  if (!dom.window.location.hash.includes("/step/need")) {
+    report.error(`an invalid step must not navigate, hash became "${dom.window.location.hash}"`);
+  }
+
+  // Answer it, accept the preset, then walk to the summary.
+  clickById("f-need-scope-goal-present");
+  await tick(60);
+  submit();
+  await tick(150);
+
+  if (!dom.window.location.hash.includes("/step/preset")) {
+    report.error(`after a valid step the hash is "${dom.window.location.hash}", expected the preset step`);
+  }
+  clickById("f-preset-choice-preset-minimal");
+  await tick(60);
+  submit();
+  await tick(150);
+
+  submit();
+  await tick(150);
+  submit();
+  await tick(200);
+
+  if (!dom.window.location.hash.endsWith("/summary")) {
+    report.error(`the journey ended on "${dom.window.location.hash}", expected the summary`);
+  }
+  const sections = doc.querySelectorAll("#summary-content .summary__section");
+  if (sections.length < 2) {
+    report.error(`the recap shows ${sections.length} section(s), expected the answered ones`);
+  }
+  const recap = doc.getElementById("summary-content")?.textContent ?? "";
+  if (!recap.includes("Minimal")) {
+    report.error("the recap does not show the chosen preset by name (a raw identifier would be shown instead)");
+  }
+  if (!recap.includes("Present an activity")) {
+    report.error("the recap does not show the option label of the answered question");
+  }
 } catch (error) {
   report.error(`the jsdom boot failed: ${error.message}`);
 }
 
-report.finish(`${cases.length} route case(s) and one full boot through home, brief, questionnaire, summary`);
+report.finish(
+  `${cases.length} route case(s), one full boot, and one journey from the first step to the recap`
+);
