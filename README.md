@@ -3,16 +3,142 @@
 One static website that turns a short questionnaire into a **complete written
 brief** — a specification document you can hand to a professional.
 
-Today it covers two briefs: a **PC** build and a **website** project. The
-architecture is built so more briefs can be added as data, without touching the
-engine.
+Today it hosts one demonstration brief. The two real ones — a **PC** build and a
+**website** project — arrive next. The architecture is built so a new brief is a
+folder of data, never a change to the engine.
 
 The site sells nothing, uses **no AI** and sends **no data**: everything happens
 in the browser.
 
-> Work in progress. The engine, the briefs and the documentation are being
-> written phase by phase; this README is completed before publication.
+- **Live site:** not deployed yet. When it is:
+  `https://briefkit.corentin-informatique89.workers.dev/`
+- **Licence:** MIT.
+- No backend, no database, no account, no build step.
 
-## Licence
+## Stack
 
-MIT — see [LICENSE](LICENSE).
+| Item | Choice |
+|---|---|
+| HTML / CSS / JS | Vanilla, ES modules, **no build step**: the files at the repository root *are* the site |
+| Runtime dependency | `pdf-lib` 1.17.1 (MIT, self-hosted, SHA-256 pinned, loaded on the first PDF export only) |
+| Data | JSON files under `data/`, one folder per brief |
+| Translations | Home-made i18n with namespaces, six languages |
+| Storage | `sessionStorage` for the answers, `localStorage` for the contact details **with consent**, the theme and the language |
+| Hosting | Cloudflare Workers (static assets), deploy on every push to `main` |
+
+## Structure
+
+```
+.
+├─ index.html                the four views: home, brief, questionnaire, summary
+├─ 404.html                  error page, assets loaded from the root
+├─ _headers                  CSP and the other security headers
+├─ robots.txt  sitemap.xml   indexing, one address to change
+├─ site.config.json          published address, currency, retention
+├─ wrangler.jsonc            deployment (Worker name, published directory)
+├─ .assetsignore             what is never published
+├─ assets/
+│  ├─ css/                   tokens, base, layout, components, form, summary, print
+│  ├─ js/                    theme, language, i18n, router, store, migrate, fields,
+│  │                         questionnaire, document, pdf, briefs, app
+│  ├─ icons/  vendor/        favicon; pdf-lib with its licence and manifest
+├─ data/
+│  ├─ briefs.json            the list of briefs (the only list)
+│  ├─ socle.json             the shared steps: contact, budget/schedule, remarks
+│  ├─ i18n/common/           the socle text, one file per language
+│  └─ briefs/<id>/           questionnaire, document, presets, i18n
+├─ docs/                     this is not published
+└─ tools/                    development checks, not published
+```
+
+## Local test
+
+ES modules and `fetch()` do not work over `file://`:
+
+```powershell
+node tools/serve.mjs 8000     # then open http://127.0.0.1:8000/
+```
+
+## Checks
+
+```powershell
+npm install      # once: jsdom, a development dependency used by the navigation test
+npm run check    # translations, schema, document, security, headers, accessibility
+npm test         # routes, then a full boot in jsdom
+```
+
+| Script | What it verifies |
+|---|---|
+| `check-i18n.mjs` | the six languages have identical keys, a brief never redefines a shared key, placeholders match, the language lists agree |
+| `check-schema.mjs` | every preset value exists in its field's options; every `showIf` names a real field and real options; no option list duplicates the generic "I don't know"; no required field can be bypassed; every answer is printed with a readable label |
+| `check-document.mjs` | every document section has its title in six languages, every source names a real step, every step is reachable |
+| `check-security.mjs` | no injection sink, no `eval`, no inline code, no external resource, no secret, and every vendored file matches its pinned SHA-256 |
+| `check-headers.mjs` | `_headers` really carries the CSP, HSTS and the rest, asserted directive by directive |
+| `check-a11y.mjs` | one `<h1>` per view, one `<main>`, labels, unique ids, `alt`, and the WCAG AA contrast of every colour pair |
+
+The dynamic accessibility pass (axe-core on each step) is phase 4.
+
+## Rules the engine keeps
+
+- **Everything is data.** Adding a question, a section or a whole brief never
+  touches `assets/js/`.
+- **A brief never redeclares a shared step.** `data/socle.json` holds contact,
+  budget/schedule and remarks once for all briefs.
+- **A hidden field is neither validated nor exported**, and its stale error is
+  cleared.
+- **"I don't know" is a first-class answer**: the control is disabled, the step
+  can be validated, and the answer is collected in "Points to define with the
+  provider".
+- **A preset only fills what is still empty**: a deliberate answer is never
+  overwritten, and a checkbox group only gains options.
+- **No raw identifier ever reaches the document.** `check-schema.mjs` fails the
+  build when a value has no label.
+
+## Internationalisation
+
+Six languages: `en` (base), `fr`, `es`, `de`, `it`, `pt`. The order is
+`?lang=` → remembered choice → browser language → English.
+
+Two kinds of bundle, loaded in parallel and only when needed:
+
+- `data/i18n/common/<code>.json` — the socle;
+- `data/briefs/<id>/i18n/<code>.json` — one brief.
+
+Lookup order: brief, then common, then both in English, then the key. Opening the
+home page never downloads a brief's strings.
+
+## Accessibility
+
+WCAG 2.2 AA is the target. Required fields carry `required` and `aria-required`,
+an asterisk hidden from assistive technologies and a translated "* Required"
+note; the same marker appears on radio groups. Error messages live in a permanent
+`role="alert"` node so they are announced when they fill. The budget slider is
+decorative (the number input is the keyboard path), the confirmation uses the
+native `<dialog>`, focus moves to the step title, `prefers-reduced-motion` is
+respected and touch targets are at least 44 px.
+
+## Deployment
+
+Cloudflare Workers serves the repository root as static assets; Workers Builds
+deploys on every push to `main`. No domain is registered, so the published
+address is the `workers.dev` one. `site.config.json` is the single source for
+that address.
+
+## Roadmap
+
+- [x] Phase 0 — Scope and decisions (local notes, never pushed)
+- [x] Phase 1 — Socle: engine, routing, storage, i18n, exports, home page, checks
+- [ ] Phase 2 — The website brief
+- [ ] Phase 3 — The PC brief
+- [ ] Phase 4 — Dynamic accessibility, PDF and Unicode, security, privacy
+- [ ] Phase 5 — Publication: README, About, legal pages, deployment
+- [ ] Phase 6 — Handover plan for the two previous sites
+
+## Known limitations
+
+- The PDF is **not tagged** (PDF/UA): `pdf-lib` cannot produce one. Printing and
+  the on-screen recap are the accessible alternatives.
+- Greek and Cyrillic characters are reported before the export instead of being
+  rendered; the self-hosted Unicode font arrives in phase 4.
+- The demonstration brief carries **no budget range on purpose**: a price is
+  never invented.

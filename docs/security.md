@@ -1,0 +1,90 @@
+# Security notes
+
+BriefKit is a static site. There is no backend, no account, no database and no
+API call: everything happens in the visitor's browser. This document records what
+that promise costs and what enforces it.
+
+## Headers
+
+`_headers` is applied to every path by Cloudflare Workers (static assets), and
+`tools/check-headers.mjs` asserts its content, so a weakened file fails the
+build rather than shipping quietly.
+
+| Header | Value | Why |
+|---|---|---|
+| `Content-Security-Policy` | `default-src 'self'` … | No inline script or style, no third-party origin at all |
+| `Strict-Transport-Security` | `max-age=31536000; includeSubDomains` | HTTPS only |
+| `X-Content-Type-Options` | `nosniff` | No content-type guessing |
+| `Referrer-Policy` | `no-referrer` | No address leaks to another site |
+| `Cross-Origin-Opener-Policy` | `same-origin` | No cross-origin window handle |
+| `Cross-Origin-Resource-Policy` | `same-origin` | Nobody else can embed the assets |
+| `Permissions-Policy` | every feature empty | Camera, microphone, geolocation… all refused |
+| `X-Frame-Options` | `DENY` | The site cannot be framed |
+| `X-Permitted-Cross-Domain-Policies` | `none` | No Flash or PDF cross-domain policy file |
+
+### The one documented deviation: `connect-src 'self'`
+
+The brief is data-driven, so the page reads `data/*.json` with `fetch()`. A
+`fetch()` is a `connect` request even to the same origin, so `connect-src 'none'`
+would break the site. `'self'` allows exactly that and nothing else: no
+third-party origin is reachable, and no answer ever leaves the browser. The
+Network tab shows only same-origin requests to `data/`.
+
+## Code rules, enforced
+
+`tools/check-security.mjs` fails on:
+
+- an injection sink: `innerHTML`, `outerHTML`, `insertAdjacentHTML`,
+  `document.write`;
+- dynamic code execution: `eval`, `new Function`;
+- the deprecated clipboard path: `document.execCommand`;
+- an inline `<script>`, `<style>`, `style="…"` or `on…="…"` handler;
+- a resource loaded from another origin (a plain `<a href>` is a link, not a
+  resource, and is allowed);
+- a `target="_blank"` without `rel="noopener noreferrer"`;
+- a committed secret (token, API key, private key);
+- a vendored file whose SHA-256 does not match `assets/vendor/manifest.json`.
+
+Everything in the DOM is built with `createElement` and `textContent`. User data
+is never parsed as HTML.
+
+## Vendored files
+
+| File | Version | Licence | Integrity |
+|---|---|---|---|
+| `assets/vendor/pdf-lib.esm.min.js` | 1.17.1 | MIT (licence file kept alongside) | SHA-256 pinned in `assets/vendor/manifest.json`, recomputed by `check-security.mjs` |
+
+`pdf-lib` is the only runtime dependency. It is loaded by a dynamic `import()`
+**on the first PDF export only**: a visitor who never exports never downloads it,
+and the strict CSP (`script-src 'self'`) allows it because it is same-origin.
+
+## What the site stores, and for how long
+
+| Data | Where | Duration |
+|---|---|---|
+| Answers of one brief | `sessionStorage`, key `briefkit.brief.<id>` | until the tab closes |
+| Contact details | `localStorage` **only if the visitor ticked "Remember my contact details"**; otherwise `sessionStorage` | 30 days when remembered, otherwise the tab |
+| Theme, language | `localStorage` | until erased |
+
+The choice itself is stored with the details, so reopening a brief never turns
+persistence back on by itself. Two buttons exist, in the footer and on the
+recap: **Forget my contact details** removes only the contact details, **Delete
+my data** removes everything, both behind the native `<dialog>` confirmation.
+
+## Known limitation: the PDF is not tagged
+
+`pdf-lib` cannot produce a tagged PDF (PDF/UA), so the exported file has no
+guaranteed reading order for a screen reader. Until that changes:
+
+- the printable page keeps the full document in reading order, and is the
+  accessible alternative (`assets/css/print.css`);
+- the recap on screen contains the same text and can be copied;
+- characters the standard PDF font cannot encode are reported **before** the
+  export, never dropped silently. Phase 4 adds a self-hosted Unicode font
+  (Noto Sans, OFL) that removes the limitation for Greek and Cyrillic.
+
+## Nothing is invented
+
+The legal pages are written from facts only. Every value that has to be confirmed
+by the publisher — log retention, sole-trader status, the published email
+address, the publication director — is asked for explicitly and never guessed.
