@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Pliego de demostración — BriefKit",
+    "description": "Un breve pliego de demostración que pone a prueba el motor: plantillas, preguntas condicionales y el documento redactado."
+  },
+  "brief": {
+    "subtitle": "Pliego de demostración",
+    "description": "Este pliego sirve para probar el motor antes de que lleguen los reales. Hace tres preguntas y produce un documento de una página."
+  },
+  "steps": {
+    "need": {
+      "title": "¿Qué necesita?",
+      "intro": "Tres preguntas para comprobar que el motor sigue sus respuestas.",
+      "goal": "¿Cuál es el objetivo principal?",
+      "goalHelp": "El objetivo determina las preguntas siguientes.",
+      "features": "¿Qué funciones desea?",
+      "featureDetail": "¿Qué tienda?",
+      "other": "Díganos de qué se trata"
+    },
+    "preset": {
+      "title": "Punto de partida",
+      "intro": "Elija un punto de partida o responda desde cero.",
+      "choice": "¿Qué punto de partida?",
+      "help": "Una plantilla solo rellena las respuestas que aún no ha dado."
+    }
+  },
+  "options": {
+    "goals": {
+      "present": "Presentar una actividad",
+      "sell": "Vender en línea",
+      "other": "Otra cosa"
+    },
+    "features": {
+      "shop": "Una tienda",
+      "blog": "Un blog",
+      "contact": "Un formulario de contacto"
+    }
+  },
+  "presets": {
+    "minimal": {
+      "name": "Mínimo",
+      "summary": "Una página, un formulario, nada más."
+    },
+    "complete": {
+      "name": "Completo",
+      "summary": "Páginas, una tienda y un formulario de contacto."
+    }
+  },
+  "document": {
+    "title": "Pliego de demostración",
+    "subtitle": "Pliego redactado producido por el módulo de demostración",
+    "sections": {
+      "need": { "title": "Necesidad" },
+      "details": { "title": "Detalles" }
+    }
+  }
+}

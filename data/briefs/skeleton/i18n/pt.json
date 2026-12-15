@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Caderno esqueleto — BriefKit",
+    "description": "Um caderno mínimo para copiar quando acrescentar um novo ao BriefKit."
+  },
+  "brief": {
+    "subtitle": "Caderno esqueleto",
+    "description": "Uma pergunta, uma secção do documento, seis línguas: o caderno mais pequeno que passa todas as verificações."
+  },
+  "steps": {
+    "example": {
+      "title": "Passo de exemplo",
+      "intro": "Substitua este passo pelas perguntas reais do seu caderno.",
+      "question": "A sua primeira pergunta",
+      "questionHelp": "A ajuda é opcional: acrescente uma helpKey para a mostrar."
+    }
+  },
+  "document": {
+    "title": "Caderno esqueleto",
+    "subtitle": "Caderno redigido produzido a partir do módulo esqueleto",
+    "sections": {
+      "example": { "title": "Exemplo" }
+    }
+  }
+}

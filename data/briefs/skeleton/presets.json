@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15",
+  "provisional": true,
+  "estimated": false,
+  "note": "An empty preset list is valid: a brief without presets still works. Never write a price here that was not supplied and approved.",
+  "presets": []
+}

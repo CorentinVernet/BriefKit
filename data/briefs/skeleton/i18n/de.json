@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Gerüst-Lastenheft — BriefKit",
+    "description": "Ein minimales Lastenheft zum Kopieren, wenn Sie BriefKit ein neues hinzufügen."
+  },
+  "brief": {
+    "subtitle": "Gerüst-Lastenheft",
+    "description": "Eine Frage, ein Dokumentabschnitt, sechs Sprachen: das kleinste Lastenheft, das alle Prüfungen besteht."
+  },
+  "steps": {
+    "example": {
+      "title": "Beispielschritt",
+      "intro": "Ersetzen Sie diesen Schritt durch die echten Fragen Ihres Lastenhefts.",
+      "question": "Ihre erste Frage",
+      "questionHelp": "Die Hilfe ist optional: fügen Sie einen helpKey hinzu, um sie anzuzeigen."
+    }
+  },
+  "document": {
+    "title": "Gerüst-Lastenheft",
+    "subtitle": "Ausformuliertes Lastenheft aus dem Gerüstmodul",
+    "sections": {
+      "example": { "title": "Beispiel" }
+    }
+  }
+}

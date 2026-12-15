@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15",
+  "provisional": true,
+  "estimated": false,
+  "note": "Demonstration presets. They carry no budget range on purpose: a price is never invented, and only the real briefs show ranges supplied by their owner.",
+  "presets": [
+    {
+      "id": "minimal",
+      "nameKey": "presets.minimal.name",
+      "summaryKey": "presets.minimal.summary",
+      "values": {
+        "goal": "present",
+        "features": ["contact"]
+      }
+    },
+    {
+      "id": "complete",
+      "nameKey": "presets.complete.name",
+      "summaryKey": "presets.complete.summary",
+      "values": {
+        "goal": "sell",
+        "features": ["shop", "blog", "contact"]
+      }
+    }
+  ]
+}

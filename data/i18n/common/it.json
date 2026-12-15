@@ -1,0 +1,222 @@
+{
+  "a11y": {
+    "skipToContent": "Vai al contenuto principale"
+  },
+  "brief": {
+    "duration": "Circa {minutes} minuti",
+    "loadError": "Non è stato possibile caricare questo capitolato. Controlla la connessione e riprova.",
+    "loading": "Caricamento…",
+    "notFound": "Questo capitolato non esiste.",
+    "startCta": "Inizia il capitolato",
+    "steps": "{count} passaggi"
+  },
+  "dialog": {
+    "cancel": "Annulla",
+    "confirm": "Elimina",
+    "forgetConfirm": "Dimentica",
+    "forgetMessage": "Il tuo nome, la tua e-mail e il tuo telefono saranno rimossi da questo dispositivo. Le risposte restano fino alla chiusura della scheda.",
+    "forgetTitle": "Dimentica i miei dati di contatto",
+    "message": "Tutte le tue risposte saranno eliminate. L'operazione non può essere annullata.",
+    "title": "Elimina i miei dati"
+  },
+  "document": {
+    "createdOn": "Creato il {date}",
+    "disclaimer": "Documento di esigenze, non contrattuale.",
+    "openPointsTitle": "Punti da definire con il fornitore",
+    "page": "Pagina {page}",
+    "tableOfContents": "Indice"
+  },
+  "footer": {
+    "brand": "BriefKit",
+    "forgetContact": "Dimentica i miei dati di contatto",
+    "legal": "Note legali",
+    "navLabel": "Informazioni legali",
+    "note": "Un sito statico e gratuito. Nessun dato viene inviato a un server.",
+    "privacy": "Privacy"
+  },
+  "header": {
+    "darkTheme": "Tema scuro",
+    "home": "Pagina iniziale",
+    "language": "Lingua del sito",
+    "themeLight": "Tema chiaro"
+  },
+  "home": {
+    "briefCta": "Apri",
+    "chooseLabel": "Capitolati disponibili",
+    "eyebrow": "Capitolati · Tutto nel tuo browser",
+    "factFree": "Gratuito",
+    "factLocal": "Le tue risposte restano nel browser",
+    "factNoAccount": "Senza account",
+    "howStep1Text": "Attività, obiettivi, pagine, funzionalità, design, budget: domande semplici, con un aiuto su ogni punto tecnico.",
+    "howStep1Title": "Descrivi il tuo progetto",
+    "howStep2Text": "Un documento curato in PDF o su carta, con sezioni numerate e i punti ancora da definire con il fornitore.",
+    "howStep2Title": "Ottieni un capitolato completo",
+    "howStep3Text": "Risparmia tempo e risponde con un preventivo adatto, usando i propri strumenti, prezzi e tempi.",
+    "howStep3Title": "Consegnalo a chi realizza siti web",
+    "howTitle": "Come funziona",
+    "lead": "Ogni capitolato è un breve questionario. Ottieni un documento chiaro e redatto da consegnare a un professionista, così ogni preventivo risponde alla stessa richiesta.",
+    "noBriefs": "Al momento non è disponibile alcun capitolato.",
+    "privacyMeta": "Nessun account, nessun cookie, nessuna statistica, nessuna pubblicità.",
+    "privacyText": "Le tue risposte restano in questo browser, su questo dispositivo. Non vengono inviate a nessuno. Su un computer condiviso, usa «Elimina i miei dati» quando hai finito.",
+    "privacyTitle": "Privacy",
+    "title": "Scegli il capitolato che ti serve."
+  },
+  "lang": {
+    "changed": "Lingua del sito modificata."
+  },
+  "meta": {
+    "description": "Rispondi a un breve questionario sul tuo progetto e ottieni un capitolato completo in PDF, pronto da consegnare a un professionista. Gratuito, senza account, nulla viene inviato.",
+    "title": "BriefKit — un capitolato completo per il tuo progetto"
+  },
+  "nav": {
+    "backHome": "Torna alla pagina iniziale",
+    "finish": "Termina",
+    "next": "Avanti",
+    "previous": "Indietro",
+    "resume": "Riprendi",
+    "start": "Inizia"
+  },
+  "notFound": {
+    "back": "Torna alla home",
+    "eyebrow": "Errore 404",
+    "lead": "Il collegamento potrebbe essere incompleto o la pagina è stata spostata.",
+    "title": "Questa pagina non esiste."
+  },
+  "pdf": {
+    "checking": "Verifica…",
+    "unicodePrintHint": "La stampa conserva tutti i caratteri.",
+    "unicodeText": "Questi caratteri non sono coperti dai font del PDF e andrebbero persi: {characters}. Controlla l'ortografia di nomi e indirizzi, oppure stampa la pagina.",
+    "unicodeTitle": "Alcuni caratteri non appariranno nel PDF"
+  },
+  "presets": {
+    "chooseFirst": "Scegli un tipo di sito qui sopra per vedere la stima corrispondente.",
+    "provisionalBadge": "Stima provvisoria",
+    "range": "Fascia stimata: da {min} a {max}",
+    "room": "Per un {name}: circa da {min} a {max}, tutto incluso come ordine di grandezza.",
+    "updatedOn": "Fasce aggiornate il {date}",
+    "warning": "Ordini di grandezza per il mercato francese, IVA inclusa o non specificata. Il preventivo del fornitore prevale sempre."
+  },
+  "questionnaire": {
+    "addRepeat": "Aggiungine uno",
+    "choose": "Scegli…",
+    "customPreset": "Partire da zero",
+    "customPresetSummary": "Nessun modello: rispondi a ogni domanda da solo.",
+    "help": "Aiuto e consigli",
+    "learnMore": "Informazione ufficiale",
+    "noMaximum": "Nessun budget massimo",
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Telefonata",
+        "sms": "SMS"
+      },
+      "flexibility": {
+        "fixed": "Fisso, non un euro di più",
+        "flexible": "Flessibile se ne vale la pena",
+        "little": "Un po' flessibile"
+      },
+      "monthlyBudgets": {
+        "0-10": "Meno di 10 € / mese",
+        "10-30": "Da 10 a 30 € / mese",
+        "150+": "Più di 150 € / mese",
+        "30-75": "Da 30 a 75 € / mese",
+        "75-150": "Da 75 a 150 € / mese"
+      },
+      "urgency": {
+        "3months": "Entro 3 mesi",
+        "6months": "Entro 6 mesi",
+        "asap": "Il prima possibile",
+        "later": "Nessuna data particolare"
+      }
+    },
+    "progress": "Passo {current} di {total}",
+    "removeRepeat": "Rimuovi",
+    "repeatItem": "Elemento {number}",
+    "required": "Obbligatorio",
+    "requiredNote": "* obbligatorio",
+    "unknown": "Non lo so"
+  },
+  "steps": {
+    "contact": {
+      "availability": "Quando si può contattarti?",
+      "availabilityHelp": "Per esempio: le mattine dei giorni feriali, oppure martedì e giovedì dopo le 18. Il fornitore saprà quando richiamarti.",
+      "email": "Indirizzo e-mail",
+      "fullName": "Il tuo nome",
+      "intro": "Perché il fornitore sappia chi gli scrive e come contattarti.",
+      "notice": "Sono obbligatori solo il nome e un modo per contattarti. Nulla viene inviato a un server: questi dati restano in questo browser per 30 giorni, così una visita successiva salta questo passo.",
+      "phone": "Numero di telefono",
+      "preferredContact": "Mezzo di contatto preferito",
+      "remember": "Ricorda i miei dati di contatto su questo dispositivo",
+      "rememberHelp": "Conservati 30 giorni, solo su questo dispositivo, per non doverli riscrivere. Lascia vuota questa casella su un computer condiviso.",
+      "structure": "La tua organizzazione (facoltativo)",
+      "title": "Contatto"
+    },
+    "remarks": {
+      "intro": "Uno spazio libero: vincoli, idee, domande per il fornitore.",
+      "text": "Altro che il fornitore deve sapere?",
+      "textHelp": "Vincoli (un logo imposto da un gruppo, una scadenza legata a un evento), idee, domande. Tutto andrà nell'ultima sezione del capitolato.",
+      "title": "Altro"
+    },
+    "schedule": {
+      "amount": "Quale budget puoi dedicare alla creazione del sito?",
+      "amountHelp": "Sposta il cursore o inserisci un importo. Se non lo sai, spunta «Nessun budget massimo» e il fornitore proporrà opzioni. Gli importi sono ordini di grandezza, IVA non specificata.",
+      "flexibility": "Questo budget è flessibile?",
+      "flexibilityHelp": "Essere onesti aiuta: un fornitore può proporre fasi (una prima versione ora, miglioramenti dopo) quando il budget è stretto.",
+      "intro": "Un ordine di grandezza e una data desiderata aiutano a ottenere preventivi adatti.",
+      "monthly": "Quale budget mensile puoi dedicare a hosting e manutenzione?",
+      "monthlyHelp": "Hosting e manutenzione si pagano ogni mese o ogni anno. Un sito senza manutenzione invecchia male.",
+      "sections": {
+        "money": "Budget",
+        "timing": "Tempi"
+      },
+      "targetDate": "Per quando vorresti che il sito fosse online?",
+      "targetDateHelp": "Un mese, una stagione, un evento. Una data precisa aiuta a pianificare e un fornitore può dirti subito se è realistica.",
+      "title": "Budget e tempi",
+      "urgency": "Quanto è urgente?",
+      "urgencyHelp": "L'urgenza spesso significa pagare di più per lo stesso lavoro. Un calendario realistico ottiene di solito un preventivo migliore."
+    }
+  },
+  "summary": {
+    "back": "Torna al questionario",
+    "clear": "Elimina i miei dati",
+    "cleared": "I tuoi dati sono stati eliminati.",
+    "copy": "Copia il testo",
+    "copyDone": "Il testo è stato copiato.",
+    "copyFailed": "Non è stato possibile copiare il testo.",
+    "copyManual": "Seleziona il testo nella casella e copialo con Ctrl+C (o Cmd+C).",
+    "createdOn": "Creato il {date}",
+    "downloadPdf": "Scarica il PDF",
+    "edit": "Modifica",
+    "email": "Invia per e-mail",
+    "emailNote": "L'e-mail non contiene il PDF: scaricalo e allegalo al tuo messaggio.",
+    "empty": "Ancora nessuna risposta.",
+    "forgetContact": "Dimentica i miei dati di contatto",
+    "forgetDone": "I tuoi dati di contatto sono stati rimossi.",
+    "mailAttachNote": "Il PDF non viene allegato automaticamente: scaricalo e allegalo a questo messaggio.",
+    "mailCopied": "Il testo è stato copiato negli appunti.",
+    "mailIntro": "Il capitolato è lungo: il testo è stato copiato negli appunti.",
+    "mailSubject": "Il mio capitolato",
+    "nonContractual": "Documento di esigenze, non contrattuale.",
+    "pdfFailed": "Non è stato possibile generare il PDF. Prova il pulsante di stampa.",
+    "pdfFooter": "Documento di esigenze, non contrattuale",
+    "pdfReady": "Il PDF è pronto.",
+    "print": "Stampa",
+    "share": "Condividi",
+    "shareText": "Ecco il mio capitolato.",
+    "subtitle": "Controlla le risposte, poi scarica il documento.",
+    "title": "Il tuo capitolato",
+    "yes": "Sì"
+  },
+  "validation": {
+    "email": "Inserisci un indirizzo e-mail valido, come nome@esempio.it.",
+    "loadError": "Non è stato possibile caricare il questionario. Controlla la connessione e ricarica la pagina.",
+    "oneContactRequired": "Lascia un indirizzo e-mail o un numero di telefono per essere contattato.",
+    "phone": "Inserisci un numero di telefono valido, con almeno 6 cifre.",
+    "preferredContactMissing": "Compila il dato di contatto che corrisponde al mezzo scelto.",
+    "range": "Inserisci un valore compreso tra il minimo e il massimo.",
+    "required": "Questo campo è obbligatorio.",
+    "summary": "Alcune risposte richiedono la tua attenzione.",
+    "tooLong": "Questa risposta è troppo lunga.",
+    "url": "Un collegamento deve iniziare con http:// o https://."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Capitolato scheletro — BriefKit",
+    "description": "Un capitolato minimo da copiare quando se ne aggiunge uno nuovo a BriefKit."
+  },
+  "brief": {
+    "subtitle": "Capitolato scheletro",
+    "description": "Una domanda, una sezione del documento, sei lingue: il capitolato più piccolo che supera tutti i controlli."
+  },
+  "steps": {
+    "example": {
+      "title": "Passaggio di esempio",
+      "intro": "Sostituisci questo passaggio con le domande reali del tuo capitolato.",
+      "question": "La tua prima domanda",
+      "questionHelp": "L'aiuto è facoltativo: aggiungi una helpKey per mostrarlo."
+    }
+  },
+  "document": {
+    "title": "Capitolato scheletro",
+    "subtitle": "Capitolato redatto prodotto dal modulo scheletro",
+    "sections": {
+      "example": { "title": "Esempio" }
+    }
+  }
+}

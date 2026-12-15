@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Caderno de demonstração — BriefKit",
+    "description": "Um breve caderno de demonstração que põe à prova o motor: modelos, perguntas condicionais e o documento redigido."
+  },
+  "brief": {
+    "subtitle": "Caderno de demonstração",
+    "description": "Este caderno serve para testar o motor antes de chegarem os verdadeiros. Faz três perguntas e produz um documento de uma página."
+  },
+  "steps": {
+    "need": {
+      "title": "De que precisa?",
+      "intro": "Três perguntas, para verificar que o motor segue as suas respostas.",
+      "goal": "Qual é o objetivo principal?",
+      "goalHelp": "O objetivo determina as perguntas seguintes.",
+      "features": "Que funcionalidades deseja?",
+      "featureDetail": "Qual loja?",
+      "other": "Diga-nos do que se trata"
+    },
+    "preset": {
+      "title": "Ponto de partida",
+      "intro": "Escolha um ponto de partida ou responda do zero.",
+      "choice": "Qual ponto de partida?",
+      "help": "Um modelo só preenche as respostas que ainda não deu."
+    }
+  },
+  "options": {
+    "goals": {
+      "present": "Apresentar uma atividade",
+      "sell": "Vender online",
+      "other": "Outra coisa"
+    },
+    "features": {
+      "shop": "Uma loja",
+      "blog": "Um blogue",
+      "contact": "Um formulário de contacto"
+    }
+  },
+  "presets": {
+    "minimal": {
+      "name": "Mínimo",
+      "summary": "Uma página, um formulário, mais nada."
+    },
+    "complete": {
+      "name": "Completo",
+      "summary": "Páginas, uma loja e um formulário de contacto."
+    }
+  },
+  "document": {
+    "title": "Caderno de demonstração",
+    "subtitle": "Caderno redigido produzido pelo módulo de demonstração",
+    "sections": {
+      "need": { "title": "Necessidade" },
+      "details": { "title": "Detalhes" }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "titleKey": "document.title",
+  "subtitleKey": "document.subtitle",
+  "sections": [
+    {
+      "id": "contact",
+      "titleKey": "steps.contact.title",
+      "sources": ["contact"],
+      "fields": [
+        { "step": "contact", "section": "identity", "id": "fullName" },
+        { "step": "contact", "section": "identity", "id": "structure" },
+        { "step": "contact", "section": "identity", "id": "email" },
+        { "step": "contact", "section": "identity", "id": "phone" },
+        { "step": "contact", "section": "identity", "id": "preferredContact" },
+        { "step": "contact", "section": "identity", "id": "availability" }
+      ]
+    },
+    {
+      "id": "example",
+      "titleKey": "document.sections.example.title",
+      "sources": ["example"],
+      "fields": [{ "step": "example", "section": "main", "id": "question" }]
+    },
+    {
+      "id": "schedule",
+      "titleKey": "steps.schedule.title",
+      "sources": ["schedule"],
+      "fields": [
+        { "step": "schedule", "section": "money", "id": "amount" },
+        { "step": "schedule", "section": "money", "id": "monthly" },
+        { "step": "schedule", "section": "money", "id": "flexibility" },
+        { "step": "schedule", "section": "timing", "id": "targetDate" },
+        { "step": "schedule", "section": "timing", "id": "urgency" }
+      ]
+    },
+    {
+      "id": "remarks",
+      "titleKey": "steps.remarks.title",
+      "sources": ["remarks"],
+      "fields": [{ "step": "remarks", "section": "remarks", "id": "text" }]
+    },
+    {
+      "id": "open-points",
+      "titleKey": "document.openPointsTitle",
+      "sources": [],
+      "openPoints": true,
+      "fields": []
+    }
+  ]
+}

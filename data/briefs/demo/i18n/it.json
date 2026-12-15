@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Capitolato dimostrativo — BriefKit",
+    "description": "Un breve capitolato dimostrativo che mette alla prova il motore: modelli, domande condizionali e documento redatto."
+  },
+  "brief": {
+    "subtitle": "Capitolato dimostrativo",
+    "description": "Questo capitolato serve a provare il motore prima che arrivino quelli veri. Pone tre domande e produce un documento di una pagina."
+  },
+  "steps": {
+    "need": {
+      "title": "Di cosa hai bisogno?",
+      "intro": "Tre domande, per verificare che il motore segua le tue risposte.",
+      "goal": "Qual è l'obiettivo principale?",
+      "goalHelp": "L'obiettivo determina le domande che seguono.",
+      "features": "Quali funzioni vuoi?",
+      "featureDetail": "Quale negozio?",
+      "other": "Dicci di cosa si tratta"
+    },
+    "preset": {
+      "title": "Punto di partenza",
+      "intro": "Scegli un punto di partenza, oppure rispondi da zero.",
+      "choice": "Quale punto di partenza?",
+      "help": "Un modello riempie solo le risposte che non hai ancora dato."
+    }
+  },
+  "options": {
+    "goals": {
+      "present": "Presentare un'attività",
+      "sell": "Vendere online",
+      "other": "Qualcos'altro"
+    },
+    "features": {
+      "shop": "Un negozio",
+      "blog": "Un blog",
+      "contact": "Un modulo di contatto"
+    }
+  },
+  "presets": {
+    "minimal": {
+      "name": "Minimo",
+      "summary": "Una pagina, un modulo, nient'altro."
+    },
+    "complete": {
+      "name": "Completo",
+      "summary": "Pagine, un negozio e un modulo di contatto."
+    }
+  },
+  "document": {
+    "title": "Capitolato dimostrativo",
+    "subtitle": "Capitolato redatto prodotto dal modulo dimostrativo",
+    "sections": {
+      "need": { "title": "Esigenza" },
+      "details": { "title": "Dettagli" }
+    }
+  }
+}

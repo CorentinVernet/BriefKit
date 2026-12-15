@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "steps": [
+    {
+      "id": "contact",
+      "persistent": true,
+      "titleKey": "steps.contact.title",
+      "introKey": "steps.contact.intro",
+      "sections": [
+        {
+          "id": "identity",
+          "requireOneOf": ["email", "phone"],
+          "fields": [
+            {
+              "id": "notice",
+              "type": "notice",
+              "textKey": "steps.contact.notice"
+            },
+            {
+              "id": "fullName",
+              "type": "text",
+              "labelKey": "steps.contact.fullName",
+              "required": true,
+              "unknownAllowed": false,
+              "maxLength": 80,
+              "autocomplete": "name"
+            },
+            {
+              "id": "structure",
+              "type": "text",
+              "labelKey": "steps.contact.structure",
+              "maxLength": 120,
+              "autocomplete": "organization",
+              "unknownAllowed": false
+            },
+            {
+              "id": "email",
+              "type": "email",
+              "labelKey": "steps.contact.email",
+              "maxLength": 120,
+              "autocomplete": "email",
+              "unknownAllowed": false
+            },
+            {
+              "id": "phone",
+              "type": "tel",
+              "labelKey": "steps.contact.phone",
+              "maxLength": 30,
+              "autocomplete": "tel",
+              "unknownAllowed": false
+            },
+            {
+              "id": "preferredContact",
+              "type": "radio",
+              "labelKey": "steps.contact.preferredContact",
+              "optionsKey": "questionnaire.options.contactMethods",
+              "unknownAllowed": false
+            },
+            {
+              "id": "availability",
+              "type": "text",
+              "labelKey": "steps.contact.availability",
+              "helpKey": "steps.contact.availabilityHelp",
+              "maxLength": 120,
+              "unknownAllowed": false
+            },
+            {
+              "id": "rememberContact",
+              "type": "boolean",
+              "labelKey": "steps.contact.remember",
+              "helpKey": "steps.contact.rememberHelp",
+              "preference": true,
+              "unknownAllowed": false
+            }
+          ],
+          "requireTogether": {
+            "field": "preferredContact",
+            "map": {
+              "email": "email",
+              "phone": "phone",
+              "sms": "phone"
+            },
+            "messageKey": "validation.preferredContactMissing"
+          }
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "titleKey": "steps.schedule.title",
+      "introKey": "steps.schedule.intro",
+      "sections": [
+        {
+          "id": "money",
+          "titleKey": "steps.schedule.sections.money",
+          "fields": [
+            {
+              "id": "amount",
+              "type": "slider",
+              "labelKey": "steps.schedule.amount",
+              "helpKey": "steps.schedule.amountHelp",
+              "min": 0,
+              "max": 15000,
+              "step": 250,
+              "allowNoMaximum": true
+            },
+            {
+              "id": "monthly",
+              "type": "radio",
+              "labelKey": "steps.schedule.monthly",
+              "helpKey": "steps.schedule.monthlyHelp",
+              "optionsKey": "questionnaire.options.monthlyBudgets"
+            },
+            {
+              "id": "flexibility",
+              "type": "radio",
+              "labelKey": "steps.schedule.flexibility",
+              "helpKey": "steps.schedule.flexibilityHelp",
+              "optionsKey": "questionnaire.options.flexibility"
+            }
+          ]
+        },
+        {
+          "id": "timing",
+          "titleKey": "steps.schedule.sections.timing",
+          "fields": [
+            {
+              "id": "targetDate",
+              "type": "text",
+              "labelKey": "steps.schedule.targetDate",
+              "helpKey": "steps.schedule.targetDateHelp",
+              "maxLength": 120,
+              "unknownAllowed": false
+            },
+            {
+              "id": "urgency",
+              "type": "radio",
+              "labelKey": "steps.schedule.urgency",
+              "helpKey": "steps.schedule.urgencyHelp",
+              "optionsKey": "questionnaire.options.urgency"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remarks",
+      "titleKey": "steps.remarks.title",
+      "introKey": "steps.remarks.intro",
+      "sections": [
+        {
+          "id": "remarks",
+          "fields": [
+            {
+              "id": "text",
+              "type": "textarea",
+              "labelKey": "steps.remarks.text",
+              "helpKey": "steps.remarks.textHelp",
+              "maxLength": 1500,
+              "rows": 7,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Demo brief — BriefKit",
+    "description": "A short demonstration brief that exercises the engine: presets, conditional questions and the written document."
+  },
+  "brief": {
+    "subtitle": "Demonstration brief",
+    "description": "This brief exists to test the engine before the real ones arrive. It asks three questions and produces a one-page document."
+  },
+  "steps": {
+    "need": {
+      "title": "What do you need?",
+      "intro": "Three questions, to check that the engine follows your answers.",
+      "goal": "What is the main goal?",
+      "goalHelp": "The goal drives the questions that follow.",
+      "features": "Which features do you want?",
+      "featureDetail": "Which shop?",
+      "other": "Tell us what it is"
+    },
+    "preset": {
+      "title": "Starting point",
+      "intro": "Choose a starting point, or answer from scratch.",
+      "choice": "Which starting point?",
+      "help": "A starting point only fills the answers you have not given yet."
+    }
+  },
+  "options": {
+    "goals": {
+      "present": "Present an activity",
+      "sell": "Sell online",
+      "other": "Something else"
+    },
+    "features": {
+      "shop": "A shop",
+      "blog": "A blog",
+      "contact": "A contact form"
+    }
+  },
+  "presets": {
+    "minimal": {
+      "name": "Minimal",
+      "summary": "One page, one form, nothing else."
+    },
+    "complete": {
+      "name": "Complete",
+      "summary": "Pages, shop and contact form."
+    }
+  },
+  "document": {
+    "title": "Demonstration brief",
+    "subtitle": "Written brief produced by the demonstration module",
+    "sections": {
+      "need": { "title": "Need" },
+      "details": { "title": "Details" }
+    }
+  }
+}

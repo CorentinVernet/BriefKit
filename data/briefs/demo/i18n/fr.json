@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Cahier de démonstration — BriefKit",
+    "description": "Un court cahier de démonstration qui exerce le moteur : préconfigurations, questions conditionnelles et document rédigé."
+  },
+  "brief": {
+    "subtitle": "Cahier de démonstration",
+    "description": "Ce cahier sert à tester le moteur avant l'arrivée des vrais. Il pose trois questions et produit un document d'une page."
+  },
+  "steps": {
+    "need": {
+      "title": "De quoi avez-vous besoin ?",
+      "intro": "Trois questions, pour vérifier que le moteur suit vos réponses.",
+      "goal": "Quel est l'objectif principal ?",
+      "goalHelp": "L'objectif détermine les questions qui suivent.",
+      "features": "Quelles fonctionnalités souhaitez-vous ?",
+      "featureDetail": "Quelle boutique ?",
+      "other": "Dites-nous de quoi il s'agit"
+    },
+    "preset": {
+      "title": "Point de départ",
+      "intro": "Choisissez un point de départ, ou répondez de zéro.",
+      "choice": "Quel point de départ ?",
+      "help": "Une préconfiguration ne remplit que les réponses que vous n'avez pas encore données."
+    }
+  },
+  "options": {
+    "goals": {
+      "present": "Présenter une activité",
+      "sell": "Vendre en ligne",
+      "other": "Autre chose"
+    },
+    "features": {
+      "shop": "Une boutique",
+      "blog": "Un blog",
+      "contact": "Un formulaire de contact"
+    }
+  },
+  "presets": {
+    "minimal": {
+      "name": "Minimal",
+      "summary": "Une page, un formulaire, rien d'autre."
+    },
+    "complete": {
+      "name": "Complet",
+      "summary": "Des pages, une boutique et un formulaire de contact."
+    }
+  },
+  "document": {
+    "title": "Cahier de démonstration",
+    "subtitle": "Cahier rédigé produit par le module de démonstration",
+    "sections": {
+      "need": { "title": "Besoin" },
+      "details": { "title": "Précisions" }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Cahier squelette — BriefKit",
+    "description": "Un cahier minimal à copier pour en ajouter un nouveau à BriefKit."
+  },
+  "brief": {
+    "subtitle": "Cahier squelette",
+    "description": "Une question, une section de document, six langues : le plus petit cahier qui passe tous les contrôles."
+  },
+  "steps": {
+    "example": {
+      "title": "Étape d'exemple",
+      "intro": "Remplacez cette étape par les vraies questions de votre cahier.",
+      "question": "Votre première question",
+      "questionHelp": "L'aide est facultative : ajoutez une helpKey pour l'afficher."
+    }
+  },
+  "document": {
+    "title": "Cahier squelette",
+    "subtitle": "Cahier rédigé produit à partir du module squelette",
+    "sections": {
+      "example": { "title": "Exemple" }
+    }
+  }
+}

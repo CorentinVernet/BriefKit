@@ -1,0 +1,57 @@
+{
+  "page": {
+    "title": "Demo-Lastenheft — BriefKit",
+    "description": "Ein kurzes Demo-Lastenheft, das die Engine prüft: Vorlagen, bedingte Fragen und das ausformulierte Dokument."
+  },
+  "brief": {
+    "subtitle": "Demo-Lastenheft",
+    "description": "Dieses Lastenheft prüft die Engine, bevor die echten kommen. Es stellt drei Fragen und erzeugt ein einseitiges Dokument."
+  },
+  "steps": {
+    "need": {
+      "title": "Was brauchen Sie?",
+      "intro": "Drei Fragen, um zu prüfen, ob die Engine Ihren Antworten folgt.",
+      "goal": "Was ist das Hauptziel?",
+      "goalHelp": "Das Ziel bestimmt die folgenden Fragen.",
+      "features": "Welche Funktionen wünschen Sie?",
+      "featureDetail": "Welcher Shop?",
+      "other": "Sagen Sie uns, worum es geht"
+    },
+    "preset": {
+      "title": "Ausgangspunkt",
+      "intro": "Wählen Sie einen Ausgangspunkt oder antworten Sie von Grund auf.",
+      "choice": "Welcher Ausgangspunkt?",
+      "help": "Eine Vorlage füllt nur die Antworten, die Sie noch nicht gegeben haben."
+    }
+  },
+  "options": {
+    "goals": {
+      "present": "Eine Tätigkeit vorstellen",
+      "sell": "Online verkaufen",
+      "other": "Etwas anderes"
+    },
+    "features": {
+      "shop": "Ein Shop",
+      "blog": "Ein Blog",
+      "contact": "Ein Kontaktformular"
+    }
+  },
+  "presets": {
+    "minimal": {
+      "name": "Minimal",
+      "summary": "Eine Seite, ein Formular, sonst nichts."
+    },
+    "complete": {
+      "name": "Vollständig",
+      "summary": "Seiten, ein Shop und ein Kontaktformular."
+    }
+  },
+  "document": {
+    "title": "Demo-Lastenheft",
+    "subtitle": "Ausformuliertes Lastenheft aus dem Demo-Modul",
+    "sections": {
+      "need": { "title": "Bedarf" },
+      "details": { "title": "Details" }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "skeleton",
+  "schemaVersion": 1,
+  "order": ["contact", "example", "schedule", "remarks"],
+  "steps": [
+    {
+      "id": "example",
+      "titleKey": "steps.example.title",
+      "introKey": "steps.example.intro",
+      "sections": [
+        {
+          "id": "main",
+          "fields": [
+            {
+              "id": "question",
+              "type": "text",
+              "labelKey": "steps.example.question",
+              "helpKey": "steps.example.questionHelp",
+              "maxLength": 160,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

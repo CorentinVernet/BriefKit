@@ -1,0 +1,222 @@
+{
+  "a11y": {
+    "skipToContent": "Aller au contenu principal"
+  },
+  "brief": {
+    "duration": "Environ {minutes} minutes",
+    "loadError": "Ce cahier des charges n'a pas pu être chargé. Vérifiez votre connexion et réessayez.",
+    "loading": "Chargement…",
+    "notFound": "Ce cahier des charges n'existe pas.",
+    "startCta": "Commencer le cahier des charges",
+    "steps": "{count} étapes"
+  },
+  "dialog": {
+    "cancel": "Annuler",
+    "confirm": "Effacer",
+    "forgetConfirm": "Oublier",
+    "forgetMessage": "Votre nom, votre adresse e-mail et votre téléphone seront retirés de cet appareil. Vos réponses restent jusqu'à la fermeture de l'onglet.",
+    "forgetTitle": "Oublier mes coordonnées",
+    "message": "Toutes vos réponses seront effacées. Cette action est irréversible.",
+    "title": "Effacer mes données"
+  },
+  "document": {
+    "createdOn": "Créé le {date}",
+    "disclaimer": "Document de besoins, non contractuel.",
+    "openPointsTitle": "Points à définir avec le prestataire",
+    "page": "Page {page}",
+    "tableOfContents": "Sommaire"
+  },
+  "footer": {
+    "brand": "BriefKit",
+    "forgetContact": "Oublier mes coordonnées",
+    "legal": "Mentions légales",
+    "navLabel": "Informations légales",
+    "note": "Un site statique et gratuit. Aucune donnée n'est envoyée à un serveur.",
+    "privacy": "Confidentialité"
+  },
+  "header": {
+    "darkTheme": "Thème sombre",
+    "home": "Accueil",
+    "language": "Langue du site",
+    "themeLight": "Thème clair"
+  },
+  "home": {
+    "briefCta": "Ouvrir",
+    "chooseLabel": "Cahiers des charges disponibles",
+    "eyebrow": "Cahiers des charges · Tout dans votre navigateur",
+    "factFree": "Gratuit",
+    "factLocal": "Vos réponses restent dans votre navigateur",
+    "factNoAccount": "Sans compte",
+    "howStep1Text": "Activité, objectifs, pages, fonctionnalités, design, budget : des questions simples, avec une aide sur chaque point technique.",
+    "howStep1Title": "Décrivez votre projet",
+    "howStep2Text": "Un document soigné, en PDF ou sur papier, avec des sections numérotées et les points à trancher avec votre prestataire.",
+    "howStep2Title": "Obtenez un cahier des charges complet",
+    "howStep3Text": "Il gagne du temps et répond avec un devis adapté, à partir de ses propres outils, tarifs et délais.",
+    "howStep3Title": "Remettez-le à un créateur de site web",
+    "howTitle": "Comment ça marche",
+    "lead": "Chaque cahier des charges est un court questionnaire. Vous obtenez un document clair et rédigé à remettre à un professionnel, pour que chaque devis réponde à la même demande.",
+    "noBriefs": "Aucun cahier des charges n'est disponible pour le moment.",
+    "privacyMeta": "Ni compte, ni cookie, ni statistique, ni publicité.",
+    "privacyText": "Vos réponses restent dans ce navigateur, sur cet appareil. Elles ne sont transmises à personne. Sur un ordinateur partagé, pensez à « Effacer mes données » quand vous avez terminé.",
+    "privacyTitle": "Confidentialité",
+    "title": "Choisissez le cahier des charges dont vous avez besoin."
+  },
+  "lang": {
+    "changed": "Langue du site modifiée."
+  },
+  "meta": {
+    "description": "Répondez à un court questionnaire sur votre projet et obtenez un cahier des charges complet en PDF, prêt à remettre à un professionnel. Gratuit, sans compte, rien n'est envoyé.",
+    "title": "BriefKit — un cahier des charges complet pour votre projet"
+  },
+  "nav": {
+    "backHome": "Retour à l'accueil",
+    "finish": "Terminer",
+    "next": "Suivant",
+    "previous": "Précédent",
+    "resume": "Reprendre",
+    "start": "Commencer"
+  },
+  "notFound": {
+    "back": "Retour à l'accueil",
+    "eyebrow": "Erreur 404",
+    "lead": "Le lien est peut-être incomplet, ou la page a été déplacée.",
+    "title": "Cette page n'existe pas."
+  },
+  "pdf": {
+    "checking": "Vérification…",
+    "unicodePrintHint": "L'impression conserve tous les caractères.",
+    "unicodeText": "Ces caractères ne sont pas couverts par les polices du PDF et seraient perdus : {characters}. Vérifiez l'orthographe des noms et des adresses, ou imprimez la page.",
+    "unicodeTitle": "Certains caractères n'apparaîtront pas dans le PDF"
+  },
+  "presets": {
+    "chooseFirst": "Choisissez un type de site ci-dessus pour voir l'estimation correspondante.",
+    "provisionalBadge": "Estimation provisoire",
+    "range": "Fourchette estimée : de {min} à {max}",
+    "room": "Pour un {name} : environ {min} à {max}, tout compris, en ordre de grandeur.",
+    "updatedOn": "Fourchettes mises à jour le {date}",
+    "warning": "Ordres de grandeur pour le marché français, HT ou TTC non précisé. Le devis du prestataire fait toujours foi."
+  },
+  "questionnaire": {
+    "addRepeat": "En ajouter un",
+    "choose": "Choisir…",
+    "customPreset": "Partir de zéro",
+    "customPresetSummary": "Aucune préconfiguration : répondez à chaque question vous-même.",
+    "help": "Aide et conseils",
+    "learnMore": "Information officielle",
+    "noMaximum": "Pas de budget maximum",
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Appel téléphonique",
+        "sms": "SMS"
+      },
+      "flexibility": {
+        "fixed": "Fixe, pas un euro de plus",
+        "flexible": "Souple si cela en vaut la peine",
+        "little": "Un peu souple"
+      },
+      "monthlyBudgets": {
+        "0-10": "Moins de 10 € / mois",
+        "10-30": "10 à 30 € / mois",
+        "150+": "Plus de 150 € / mois",
+        "30-75": "30 à 75 € / mois",
+        "75-150": "75 à 150 € / mois"
+      },
+      "urgency": {
+        "3months": "Dans les 3 mois",
+        "6months": "Dans les 6 mois",
+        "asap": "Dès que possible",
+        "later": "Pas de date particulière"
+      }
+    },
+    "progress": "Étape {current} sur {total}",
+    "removeRepeat": "Retirer",
+    "repeatItem": "Élément {number}",
+    "required": "Obligatoire",
+    "requiredNote": "* obligatoire",
+    "unknown": "Je ne sais pas"
+  },
+  "steps": {
+    "contact": {
+      "availability": "Quand peut-on vous joindre ?",
+      "availabilityHelp": "Par exemple : les matins en semaine, ou le mardi et le jeudi après 18 h. Le prestataire saura quand vous rappeler.",
+      "email": "Adresse e-mail",
+      "fullName": "Votre nom",
+      "intro": "Pour que le prestataire sache qui lui écrit et comment vous joindre.",
+      "notice": "Seuls le nom et un moyen de vous joindre sont obligatoires. Rien n'est envoyé à un serveur : ces coordonnées restent dans ce navigateur pendant 30 jours, pour que votre prochaine visite saute cette étape.",
+      "phone": "Numéro de téléphone",
+      "preferredContact": "Moyen de contact préféré",
+      "remember": "Se souvenir de mes coordonnées sur cet appareil",
+      "rememberHelp": "Conservées 30 jours, sur cet appareil uniquement, pour ne pas les ressaisir. Laissez cette case vide sur un ordinateur partagé.",
+      "structure": "Votre structure (facultatif)",
+      "title": "Contact"
+    },
+    "remarks": {
+      "intro": "Un espace libre : contraintes, idées, questions à poser au prestataire.",
+      "text": "Autre chose que le prestataire doit savoir ?",
+      "textHelp": "Contraintes (un logo imposé par un groupe, une échéance liée à un événement), idées, questions. Tout ira dans la dernière section du cahier des charges.",
+      "title": "Autre chose"
+    },
+    "schedule": {
+      "amount": "Quel budget pouvez-vous consacrer à la création du site ?",
+      "amountHelp": "Déplacez le curseur ou saisissez un montant. Si vous ne savez pas, cochez « Pas de budget maximum » et le prestataire proposera des options. Les montants sont des ordres de grandeur, HT ou TTC non précisé.",
+      "flexibility": "Ce budget est-il souple ?",
+      "flexibilityHelp": "Être honnête aide : un prestataire peut proposer des phases (une première version maintenant, des améliorations plus tard) quand le budget est serré.",
+      "intro": "Un ordre de grandeur et une date souhaitée aident à obtenir des devis adaptés.",
+      "monthly": "Quel budget mensuel pouvez-vous consacrer à l'hébergement et à la maintenance ?",
+      "monthlyHelp": "L'hébergement et la maintenance se paient chaque mois ou chaque année. Un site sans maintenance est un site qui vieillit mal.",
+      "sections": {
+        "money": "Budget",
+        "timing": "Délais"
+      },
+      "targetDate": "Pour quand souhaitez-vous que le site soit en ligne ?",
+      "targetDateHelp": "Un mois, une saison, un événement. Une date précise aide à planifier, et un prestataire peut vous dire tout de suite si elle est réaliste.",
+      "title": "Budget et délai",
+      "urgency": "Quelle est l'urgence ?",
+      "urgencyHelp": "L'urgence signifie souvent payer plus cher pour le même travail. Un calendrier réaliste obtient généralement un meilleur devis."
+    }
+  },
+  "summary": {
+    "back": "Revenir au questionnaire",
+    "clear": "Effacer mes données",
+    "cleared": "Vos données ont été effacées.",
+    "copy": "Copier le texte",
+    "copyDone": "Le texte a été copié.",
+    "copyFailed": "Le texte n'a pas pu être copié.",
+    "copyManual": "Sélectionnez le texte dans la zone puis copiez-le avec Ctrl+C (ou Cmd+C).",
+    "createdOn": "Créé le {date}",
+    "downloadPdf": "Télécharger le PDF",
+    "edit": "Modifier",
+    "email": "Envoyer par e-mail",
+    "emailNote": "L'e-mail ne transporte pas le PDF : téléchargez-le, puis joignez-le à votre message.",
+    "empty": "Aucune réponse pour l'instant.",
+    "forgetContact": "Oublier mes coordonnées",
+    "forgetDone": "Vos coordonnées ont été supprimées.",
+    "mailAttachNote": "Le PDF n'est pas joint automatiquement : téléchargez-le, puis joignez-le à ce message.",
+    "mailCopied": "Le texte a été copié dans le presse-papiers.",
+    "mailIntro": "Le cahier des charges est long : le texte a été copié dans le presse-papiers.",
+    "mailSubject": "Mon cahier des charges",
+    "nonContractual": "Document de besoins, non contractuel.",
+    "pdfFailed": "Le PDF n'a pas pu être généré. Essayez le bouton d'impression.",
+    "pdfFooter": "Document de besoins, non contractuel",
+    "pdfReady": "Le PDF est prêt.",
+    "print": "Imprimer",
+    "share": "Partager",
+    "shareText": "Voici mon cahier des charges.",
+    "subtitle": "Vérifiez les réponses, puis téléchargez le document.",
+    "title": "Votre cahier des charges",
+    "yes": "Oui"
+  },
+  "validation": {
+    "email": "Indiquez une adresse e-mail valide, du type nom@exemple.fr.",
+    "loadError": "Le questionnaire n'a pas pu être chargé. Vérifiez votre connexion, puis rechargez la page.",
+    "oneContactRequired": "Laissez une adresse e-mail ou un numéro de téléphone pour être joint.",
+    "phone": "Indiquez un numéro de téléphone valide, avec au moins 6 chiffres.",
+    "preferredContactMissing": "Remplissez le moyen de contact choisi (e-mail ou téléphone).",
+    "range": "Indiquez une valeur comprise entre le minimum et le maximum.",
+    "required": "Ce champ est obligatoire.",
+    "summary": "Certaines réponses demandent votre attention.",
+    "tooLong": "Cette réponse est trop longue.",
+    "url": "Un lien doit commencer par http:// ou https://."
+  }
+}

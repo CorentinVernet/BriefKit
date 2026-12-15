@@ -1,0 +1,52 @@
+{
+  "$comment": "The list of briefs offered by the home page. Adding a brief is adding an entry here plus its folder under data/briefs/<id>/. `status` gates the entry: only `active` briefs are listed. Display names and one-line summaries live here because the home page must show them before loading any brief bundle; tools/check-i18n.mjs enforces the six languages.",
+  "version": 1,
+  "briefs": [
+    {
+      "id": "demo",
+      "status": "active",
+      "order": 10,
+      "minutes": 2,
+      "schemaVersion": 1,
+      "names": {
+        "en": "Demo brief",
+        "fr": "Cahier de démonstration",
+        "de": "Demo-Lastenheft",
+        "es": "Pliego de demostración",
+        "it": "Capitolato dimostrativo",
+        "pt": "Caderno de demonstração"
+      },
+      "summaries": {
+        "en": "Tests the engine: presets, conditional questions, written document.",
+        "fr": "Teste le moteur : préconfigurations, questions conditionnelles, document rédigé.",
+        "de": "Prüft die Engine: Vorlagen, bedingte Fragen, ausformuliertes Dokument.",
+        "es": "Prueba el motor: plantillas, preguntas condicionales, documento redactado.",
+        "it": "Mette alla prova il motore: modelli, domande condizionali, documento redatto.",
+        "pt": "Testa o motor: modelos, perguntas condicionais, documento redigido."
+      }
+    },
+    {
+      "id": "skeleton",
+      "status": "draft",
+      "order": 999,
+      "minutes": 1,
+      "schemaVersion": 1,
+      "names": {
+        "en": "Skeleton brief",
+        "fr": "Cahier squelette",
+        "de": "Gerüst-Lastenheft",
+        "es": "Pliego esqueleto",
+        "it": "Capitolato scheletro",
+        "pt": "Caderno esqueleto"
+      },
+      "summaries": {
+        "en": "Empty starting point: copy this folder to add a brief.",
+        "fr": "Point de départ vide : copiez ce dossier pour ajouter un cahier.",
+        "de": "Leerer Ausgangspunkt: Kopieren Sie diesen Ordner, um ein Lastenheft hinzuzufügen.",
+        "es": "Punto de partida vacío: copie esta carpeta para añadir un pliego.",
+        "it": "Punto di partenza vuoto: copia questa cartella per aggiungere un capitolato.",
+        "pt": "Ponto de partida vazio: copie esta pasta para acrescentar um caderno."
+      }
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "brief": {
+    "duration": "About {minutes} minutes",
+    "loadError": "This brief could not be loaded. Check your connection and try again.",
+    "loading": "Loading…",
+    "notFound": "This brief does not exist.",
+    "startCta": "Start the brief",
+    "steps": "{count} steps"
+  },
+  "dialog": {
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "forgetConfirm": "Forget",
+    "forgetMessage": "Your name, email address and phone number will be removed from this device. Your answers stay until you close the tab.",
+    "forgetTitle": "Forget my contact details",
+    "message": "All your answers will be erased. This cannot be undone.",
+    "title": "Delete my data"
+  },
+  "document": {
+    "createdOn": "Created on {date}",
+    "disclaimer": "Document of requirements, not a contract.",
+    "openPointsTitle": "Points to define with the provider",
+    "page": "Page {page}",
+    "tableOfContents": "Contents"
+  },
+  "footer": {
+    "brand": "BriefKit",
+    "forgetContact": "Forget my contact details",
+    "legal": "Legal notice",
+    "navLabel": "Legal information",
+    "note": "A free, static site. No data is sent to a server.",
+    "privacy": "Privacy"
+  },
+  "header": {
+    "darkTheme": "Dark theme",
+    "home": "Home",
+    "language": "Site language",
+    "themeLight": "Light theme"
+  },
+  "home": {
+    "briefCta": "Open",
+    "chooseLabel": "Available briefs",
+    "eyebrow": "Written briefs · Everything in your browser",
+    "factFree": "Free",
+    "factLocal": "Your answers stay in your browser",
+    "factNoAccount": "No account",
+    "howStep1Text": "Activity, goals, pages, features, design, budget: plain questions, with help on every technical point.",
+    "howStep1Title": "Describe your project",
+    "howStep2Text": "A tidy document in PDF or on paper, with numbered sections and the points still to decide with your provider.",
+    "howStep2Title": "Get a complete brief",
+    "howStep3Text": "They save time and come back with a quote that fits, using their own tools, prices and lead times.",
+    "howStep3Title": "Hand it to a web professional",
+    "howTitle": "How it works",
+    "lead": "Each brief is a short questionnaire. You get a clear, written document to hand to a professional, so every quote answers the same request.",
+    "noBriefs": "No brief is available right now.",
+    "privacyMeta": "No account, no cookies, no analytics, no advertising.",
+    "privacyText": "Your answers stay in this browser, on this device. They are not sent to anyone. On a shared computer, use \"Delete my data\" when you are done.",
+    "privacyTitle": "Privacy",
+    "title": "Choose the brief you need."
+  },
+  "lang": {
+    "changed": "Site language changed."
+  },
+  "meta": {
+    "description": "Answer a short questionnaire about your project and get a complete written brief in PDF, ready to hand to a professional. Free, no account, nothing is sent.",
+    "title": "BriefKit — a complete brief for your project"
+  },
+  "nav": {
+    "backHome": "Back to the home page",
+    "finish": "Finish",
+    "next": "Next",
+    "previous": "Previous",
+    "resume": "Resume",
+    "start": "Start"
+  },
+  "notFound": {
+    "back": "Back to the home page",
+    "eyebrow": "Error 404",
+    "lead": "The link may be incomplete, or the page has moved.",
+    "title": "This page does not exist."
+  },
+  "pdf": {
+    "checking": "Checking…",
+    "unicodePrintHint": "Printing keeps every character.",
+    "unicodeText": "These characters are not covered by the fonts of the PDF and would be lost: {characters}. Check the spelling of names and addresses, or print the page instead.",
+    "unicodeTitle": "Some characters will not appear in the PDF"
+  },
+  "presets": {
+    "chooseFirst": "Choose a site type above to see the matching estimate.",
+    "provisionalBadge": "Provisional estimate",
+    "range": "Estimated range: {min} to {max}",
+    "room": "For a {name}: about {min} to {max}, all included as an order of magnitude.",
+    "updatedOn": "Ranges updated on {date}",
+    "warning": "Orders of magnitude for the French market, VAT included or not unspecified. A quote from your provider always prevails."
+  },
+  "questionnaire": {
+    "addRepeat": "Add one",
+    "choose": "Choose…",
+    "customPreset": "Start from scratch",
+    "customPresetSummary": "No preset: answer each question yourself.",
+    "help": "Help and tips",
+    "learnMore": "Official information",
+    "noMaximum": "No maximum budget",
+    "options": {
+      "contactMethods": {
+        "email": "Email",
+        "phone": "Phone call",
+        "sms": "Text message"
+      },
+      "flexibility": {
+        "fixed": "Fixed, not one euro more",
+        "flexible": "Flexible if it's worth it",
+        "little": "Slightly flexible"
+      },
+      "monthlyBudgets": {
+        "0-10": "Less than €10 / month",
+        "10-30": "€10 to €30 / month",
+        "150+": "More than €150 / month",
+        "30-75": "€30 to €75 / month",
+        "75-150": "€75 to €150 / month"
+      },
+      "urgency": {
+        "3months": "Within 3 months",
+        "6months": "Within 6 months",
+        "asap": "As soon as possible",
+        "later": "No particular date"
+      }
+    },
+    "progress": "Step {current} of {total}",
+    "removeRepeat": "Remove",
+    "repeatItem": "Item {number}",
+    "required": "Required",
+    "requiredNote": "* Required",
+    "unknown": "I don't know"
+  },
+  "steps": {
+    "contact": {
+      "availability": "When can you be reached?",
+      "availabilityHelp": "For example: weekday mornings, or Tuesday and Thursday after 6 pm. The provider will use this to call you back at the right time.",
+      "email": "Email address",
+      "fullName": "Your name",
+      "intro": "So the web professional knows who is asking and how to reach you.",
+      "notice": "Only the name and one way to reach you are required. Nothing is sent to a server: these details stay in this browser for 30 days, so a returning visit skips this step.",
+      "phone": "Phone number",
+      "preferredContact": "Preferred contact method",
+      "remember": "Remember my contact details on this device",
+      "rememberHelp": "Kept for 30 days, on this device only, so you do not have to type them again. Leave this box empty on a shared computer.",
+      "structure": "Your organisation (optional)",
+      "title": "Contact"
+    },
+    "remarks": {
+      "intro": "Free space: constraints, ideas, questions to ask your provider.",
+      "text": "Anything else the provider should know?",
+      "textHelp": "Constraints (a logo imposed by a group, a deadline linked to an event), ideas, questions. It all goes into the last section of the brief.",
+      "title": "Anything else"
+    },
+    "schedule": {
+      "amount": "What budget can you devote to creating the site?",
+      "amountHelp": "Move the cursor or type an amount. If you don't know, tick \"No maximum budget\" and the provider will propose options. Amounts are orders of magnitude, VAT not specified.",
+      "flexibility": "How flexible is this budget?",
+      "flexibilityHelp": "Being honest helps: a provider can propose phases (a first version now, improvements later) when the budget is tight.",
+      "intro": "An order of magnitude and a target date help you get quotes that fit.",
+      "monthly": "What monthly budget can you devote to hosting and maintenance?",
+      "monthlyHelp": "Hosting and maintenance are paid every month or every year. A site without maintenance is a site that ages badly.",
+      "sections": {
+        "money": "Budget",
+        "timing": "Schedule"
+      },
+      "targetDate": "When would you like the site to be online?",
+      "targetDateHelp": "A month, a season, an event. A precise date helps plan the work, and a provider can tell you right away if it is realistic.",
+      "title": "Budget and schedule",
+      "urgency": "How urgent is it?",
+      "urgencyHelp": "Urgency often means paying more for the same work. A realistic schedule usually gets a better quote."
+    }
+  },
+  "summary": {
+    "back": "Back to the questionnaire",
+    "clear": "Delete my data",
+    "cleared": "Your data has been erased.",
+    "copy": "Copy the text",
+    "copyDone": "The text has been copied.",
+    "copyFailed": "The text could not be copied.",
+    "copyManual": "Select the text in the box and copy it with Ctrl+C (or Cmd+C).",
+    "createdOn": "Created on {date}",
+    "downloadPdf": "Download the PDF",
+    "edit": "Edit",
+    "email": "Send by email",
+    "emailNote": "Email does not carry the PDF: download it, then attach it to your message.",
+    "empty": "No answer yet.",
+    "forgetContact": "Forget my contact details",
+    "forgetDone": "Your contact details have been removed.",
+    "mailAttachNote": "The PDF is not attached automatically: download it, then attach it to this message.",
+    "mailCopied": "The text has been copied to the clipboard.",
+    "mailIntro": "The brief is long: the text has been copied to the clipboard.",
+    "mailSubject": "My brief",
+    "nonContractual": "Document of requirements, not a contract.",
+    "pdfFailed": "The PDF could not be generated. Try the print button instead.",
+    "pdfFooter": "Document of requirements, not a contract",
+    "pdfReady": "The PDF is ready.",
+    "print": "Print",
+    "share": "Share",
+    "shareText": "Here is my brief.",
+    "subtitle": "Check the answers, then download the document.",
+    "title": "Your brief",
+    "yes": "Yes"
+  },
+  "validation": {
+    "email": "Enter a valid email address, like name@example.com.",
+    "loadError": "The questionnaire could not be loaded. Check your connection, then reload the page.",
+    "oneContactRequired": "Leave an email address or a phone number so you can be reached.",
+    "phone": "Enter a valid phone number, with at least 6 digits.",
+    "preferredContactMissing": "Fill in the contact detail that matches the method you chose.",
+    "range": "Enter a value between the minimum and the maximum.",
+    "required": "This field is required.",
+    "summary": "Some answers need your attention.",
+    "tooLong": "This answer is too long.",
+    "url": "A link must start with http:// or https://."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "titleKey": "document.title",
+  "subtitleKey": "document.subtitle",
+  "sections": [
+    {
+      "id": "contact",
+      "titleKey": "steps.contact.title",
+      "sources": ["contact"],
+      "fields": [
+        { "step": "contact", "section": "identity", "id": "fullName" },
+        { "step": "contact", "section": "identity", "id": "structure" },
+        { "step": "contact", "section": "identity", "id": "email" },
+        { "step": "contact", "section": "identity", "id": "phone" },
+        { "step": "contact", "section": "identity", "id": "preferredContact" },
+        { "step": "contact", "section": "identity", "id": "availability" }
+      ]
+    },
+    {
+      "id": "need",
+      "titleKey": "document.sections.need.title",
+      "sources": ["need"],
+      "fields": [
+        { "step": "need", "section": "scope", "id": "goal" },
+        { "step": "need", "section": "scope", "id": "features" },
+        { "step": "need", "section": "scope", "id": "other" }
+      ]
+    },
+    {
+      "id": "details",
+      "titleKey": "document.sections.details.title",
+      "sources": ["need"],
+      "fields": [
+        { "step": "need", "section": "scope", "id": "featureDetail" }
+      ]
+    },
+    {
+      "id": "choice",
+      "titleKey": "steps.preset.title",
+      "sources": ["preset"],
+      "fields": [{ "step": "preset", "section": "choice", "id": "preset" }]
+    },
+    {
+      "id": "schedule",
+      "titleKey": "steps.schedule.title",
+      "sources": ["schedule"],
+      "fields": [
+        { "step": "schedule", "section": "money", "id": "amount" },
+        { "step": "schedule", "section": "money", "id": "monthly" },
+        { "step": "schedule", "section": "money", "id": "flexibility" },
+        { "step": "schedule", "section": "timing", "id": "targetDate" },
+        { "step": "schedule", "section": "timing", "id": "urgency" }
+      ]
+    },
+    {
+      "id": "remarks",
+      "titleKey": "steps.remarks.title",
+      "sources": ["remarks"],
+      "fields": [{ "step": "remarks", "section": "remarks", "id": "text" }]
+    },
+    {
+      "id": "open-points",
+      "titleKey": "document.openPointsTitle",
+      "sources": [],
+      "openPoints": true,
+      "fields": []
+    }
+  ]
+}

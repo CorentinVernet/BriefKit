@@ -1,0 +1,76 @@
+{
+  "id": "demo",
+  "schemaVersion": 1,
+  "order": ["contact", "need", "preset", "schedule", "remarks"],
+  "steps": [
+    {
+      "id": "need",
+      "titleKey": "steps.need.title",
+      "introKey": "steps.need.intro",
+      "sections": [
+        {
+          "id": "scope",
+          "fields": [
+            {
+              "id": "goal",
+              "type": "radio",
+              "labelKey": "steps.need.goal",
+              "helpKey": "steps.need.goalHelp",
+              "optionsKey": "options.goals",
+              "required": true,
+              "unknownAllowed": false
+            },
+            {
+              "id": "features",
+              "type": "checkbox-group",
+              "labelKey": "steps.need.features",
+              "optionsKey": "options.features"
+            },
+            {
+              "id": "other",
+              "type": "text",
+              "labelKey": "steps.need.other",
+              "maxLength": 80,
+              "unknownAllowed": false,
+              "showIf": {
+                "any": [{ "field": "goal", "in": ["other"] }]
+              }
+            },
+            {
+              "id": "featureDetail",
+              "type": "text",
+              "labelKey": "steps.need.featureDetail",
+              "maxLength": 120,
+              "unknownAllowed": false,
+              "showIf": {
+                "any": [{ "field": "features", "containsAny": ["shop"] }]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preset",
+      "titleKey": "steps.preset.title",
+      "introKey": "steps.preset.intro",
+      "sections": [
+        {
+          "id": "choice",
+          "fields": [
+            {
+              "id": "preset",
+              "type": "preset",
+              "labelKey": "steps.preset.choice",
+              "helpKey": "steps.preset.help",
+              "required": true,
+              "applyToSteps": ["need"],
+              "allowCustom": true,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "a11y": {
+    "skipToContent": "Ir para o conteúdo principal"
+  },
+  "brief": {
+    "duration": "Cerca de {minutes} minutos",
+    "loadError": "Não foi possível carregar este caderno. Verifique a ligação e tente novamente.",
+    "loading": "A carregar…",
+    "notFound": "Este caderno não existe.",
+    "startCta": "Começar o caderno",
+    "steps": "{count} etapas"
+  },
+  "dialog": {
+    "cancel": "Cancelar",
+    "confirm": "Eliminar",
+    "forgetConfirm": "Esquecer",
+    "forgetMessage": "O seu nome, e-mail e telefone serão removidos deste dispositivo. As respostas mantêm-se até fechar o separador.",
+    "forgetTitle": "Esquecer os meus contactos",
+    "message": "Todas as suas respostas serão eliminadas. Esta ação é irreversível.",
+    "title": "Eliminar os meus dados"
+  },
+  "document": {
+    "createdOn": "Criado em {date}",
+    "disclaimer": "Documento de necessidades, não contratual.",
+    "openPointsTitle": "Pontos a definir com o prestador",
+    "page": "Página {page}",
+    "tableOfContents": "Índice"
+  },
+  "footer": {
+    "brand": "BriefKit",
+    "forgetContact": "Esquecer os meus contactos",
+    "legal": "Informações legais",
+    "navLabel": "Informações legais",
+    "note": "Um site estático e gratuito. Nenhum dado é enviado para um servidor.",
+    "privacy": "Privacidade"
+  },
+  "header": {
+    "darkTheme": "Tema escuro",
+    "home": "Início",
+    "language": "Idioma do site",
+    "themeLight": "Tema claro"
+  },
+  "home": {
+    "briefCta": "Abrir",
+    "chooseLabel": "Cadernos disponíveis",
+    "eyebrow": "Cadernos de encargos · Tudo no seu navegador",
+    "factFree": "Gratuito",
+    "factLocal": "As suas respostas ficam no seu navegador",
+    "factNoAccount": "Sem conta",
+    "howStep1Text": "Atividade, objetivos, páginas, funcionalidades, design, orçamento: perguntas simples, com ajuda em cada ponto técnico.",
+    "howStep1Title": "Descreva o seu projeto",
+    "howStep2Text": "Um documento cuidado em PDF ou em papel, com secções numeradas e os pontos ainda a decidir com o prestador.",
+    "howStep2Title": "Receba um caderno completo",
+    "howStep3Text": "Ganha tempo e responde com um orçamento adequado, usando as suas próprias ferramentas, preços e prazos.",
+    "howStep3Title": "Entregue-o a quem cria sites",
+    "howTitle": "Como funciona",
+    "lead": "Cada caderno é um questionário curto. Obtém um documento claro e redigido para entregar a um profissional, para que cada orçamento responda ao mesmo pedido.",
+    "noBriefs": "Neste momento não há nenhum caderno disponível.",
+    "privacyMeta": "Sem conta, sem cookies, sem estatísticas, sem publicidade.",
+    "privacyText": "As suas respostas ficam neste navegador, neste dispositivo. Não são enviadas a ninguém. Num computador partilhado, use «Eliminar os meus dados» no final.",
+    "privacyTitle": "Privacidade",
+    "title": "Escolha o caderno de encargos de que precisa."
+  },
+  "lang": {
+    "changed": "Idioma do site alterado."
+  },
+  "meta": {
+    "description": "Responda a um questionário curto sobre o seu projeto e obtenha um caderno de encargos completo em PDF, pronto a entregar a um profissional. Gratuito, sem conta, nada é enviado.",
+    "title": "BriefKit — um caderno de encargos completo para o seu projeto"
+  },
+  "nav": {
+    "backHome": "Voltar ao início",
+    "finish": "Terminar",
+    "next": "Seguinte",
+    "previous": "Anterior",
+    "resume": "Retomar",
+    "start": "Começar"
+  },
+  "notFound": {
+    "back": "Voltar ao início",
+    "eyebrow": "Erro 404",
+    "lead": "A ligação pode estar incompleta ou a página foi movida.",
+    "title": "Esta página não existe."
+  },
+  "pdf": {
+    "checking": "A verificar…",
+    "unicodePrintHint": "A impressão mantém todos os caracteres.",
+    "unicodeText": "Estes caracteres não são cobertos pelas fontes do PDF e perder-se-iam: {characters}. Verifique a ortografia de nomes e endereços, ou imprima a página.",
+    "unicodeTitle": "Alguns caracteres não vão aparecer no PDF"
+  },
+  "presets": {
+    "chooseFirst": "Escolha um tipo de site acima para ver a estimativa correspondente.",
+    "provisionalBadge": "Estimativa provisória",
+    "range": "Intervalo estimado: de {min} a {max}",
+    "room": "Para um {name}: cerca de {min} a {max}, tudo incluído como ordem de grandeza.",
+    "updatedOn": "Intervalos atualizados em {date}",
+    "warning": "Ordens de grandeza para o mercado francês, com ou sem IVA não especificado. O orçamento do prestador prevalece sempre."
+  },
+  "questionnaire": {
+    "addRepeat": "Adicionar um",
+    "choose": "Escolher…",
+    "customPreset": "Começar do zero",
+    "customPresetSummary": "Sem modelo: responda a cada pergunta por si.",
+    "help": "Ajuda e conselhos",
+    "learnMore": "Informação oficial",
+    "noMaximum": "Sem orçamento máximo",
+    "options": {
+      "contactMethods": {
+        "email": "E-mail",
+        "phone": "Chamada telefónica",
+        "sms": "Mensagem de texto"
+      },
+      "flexibility": {
+        "fixed": "Fixo, nem um euro a mais",
+        "flexible": "Flexível se valer a pena",
+        "little": "Um pouco flexível"
+      },
+      "monthlyBudgets": {
+        "0-10": "Menos de 10 € / mês",
+        "10-30": "De 10 a 30 € / mês",
+        "150+": "Mais de 150 € / mês",
+        "30-75": "De 30 a 75 € / mês",
+        "75-150": "De 75 a 150 € / mês"
+      },
+      "urgency": {
+        "3months": "Dentro de 3 meses",
+        "6months": "Dentro de 6 meses",
+        "asap": "O mais depressa possível",
+        "later": "Sem data específica"
+      }
+    },
+    "progress": "Passo {current} de {total}",
+    "removeRepeat": "Remover",
+    "repeatItem": "Elemento {number}",
+    "required": "Obrigatório",
+    "requiredNote": "* obrigatório",
+    "unknown": "Não sei"
+  },
+  "steps": {
+    "contact": {
+      "availability": "Quando pode ser contactado?",
+      "availabilityHelp": "Por exemplo: manhãs durante a semana, ou terças e quintas depois das 18 h. O prestador saberá quando o contactar.",
+      "email": "Endereço de e-mail",
+      "fullName": "O seu nome",
+      "intro": "Para que o prestador saiba quem lhe escreve e como o contactar.",
+      "notice": "Só o nome e uma forma de o contactar são obrigatórios. Nada é enviado a um servidor: estes dados ficam neste navegador durante 30 dias, para que uma visita seguinte salte este passo.",
+      "phone": "Número de telefone",
+      "preferredContact": "Meio de contacto preferido",
+      "remember": "Lembrar os meus contactos neste dispositivo",
+      "rememberHelp": "Guardados 30 dias, apenas neste dispositivo, para não os escrever outra vez. Deixe esta caixa vazia num computador partilhado.",
+      "structure": "A sua organização (opcional)",
+      "title": "Contacto"
+    },
+    "remarks": {
+      "intro": "Um espaço livre: restrições, ideias, perguntas para o prestador.",
+      "text": "Mais alguma coisa que o prestador deva saber?",
+      "textHelp": "Restrições (um logótipo imposto por um grupo, um prazo ligado a um evento), ideias, perguntas. Tudo irá para a última secção do caderno de encargos.",
+      "title": "Mais alguma coisa"
+    },
+    "schedule": {
+      "amount": "Que orçamento pode dedicar à criação do site?",
+      "amountHelp": "Mova o cursor ou introduza um valor. Se não sabe, assinale «Sem orçamento máximo» e o prestador proporá opções. Os valores são ordens de grandeza, com IVA não especificado.",
+      "flexibility": "Este orçamento é flexível?",
+      "flexibilityHelp": "Ser honesto ajuda: um prestador pode propor fases (uma primeira versão agora, melhorias depois) quando o orçamento é apertado.",
+      "intro": "Uma ordem de grandeza e uma data desejada ajudam a obter orçamentos adequados.",
+      "monthly": "Que orçamento mensal pode dedicar ao alojamento e à manutenção?",
+      "monthlyHelp": "O alojamento e a manutenção pagam-se todos os meses ou todos os anos. Um site sem manutenção envelhece mal.",
+      "sections": {
+        "money": "Orçamento",
+        "timing": "Prazos"
+      },
+      "targetDate": "Para quando gostaria que o site estivesse online?",
+      "targetDateHelp": "Um mês, uma estação, um evento. Uma data precisa ajuda a planear, e um prestador pode dizer-lhe logo se é realista.",
+      "title": "Orçamento e prazo",
+      "urgency": "Qual é a urgência?",
+      "urgencyHelp": "A urgência significa muitas vezes pagar mais pelo mesmo trabalho. Um calendário realista obtém normalmente um melhor orçamento."
+    }
+  },
+  "summary": {
+    "back": "Voltar ao questionário",
+    "clear": "Eliminar os meus dados",
+    "cleared": "Os seus dados foram eliminados.",
+    "copy": "Copiar o texto",
+    "copyDone": "O texto foi copiado.",
+    "copyFailed": "Não foi possível copiar o texto.",
+    "copyManual": "Selecione o texto na caixa e copie-o com Ctrl+C (ou Cmd+C).",
+    "createdOn": "Criado em {date}",
+    "downloadPdf": "Descarregar o PDF",
+    "edit": "Alterar",
+    "email": "Enviar por e-mail",
+    "emailNote": "O e-mail não transporta o PDF: descarregue-o e anexe-o à sua mensagem.",
+    "empty": "Ainda não há respostas.",
+    "forgetContact": "Esquecer os meus contactos",
+    "forgetDone": "Os seus contactos foram removidos.",
+    "mailAttachNote": "O PDF não é anexado automaticamente: descarregue-o e anexe-o a esta mensagem.",
+    "mailCopied": "O texto foi copiado para a área de transferência.",
+    "mailIntro": "O caderno de encargos é longo: o texto foi copiado para a área de transferência.",
+    "mailSubject": "O meu caderno de encargos",
+    "nonContractual": "Documento de necessidades, não contratual.",
+    "pdfFailed": "Não foi possível gerar o PDF. Tente o botão de impressão.",
+    "pdfFooter": "Documento de necessidades, não contratual",
+    "pdfReady": "O PDF está pronto.",
+    "print": "Imprimir",
+    "share": "Partilhar",
+    "shareText": "Aqui está o meu caderno de encargos.",
+    "subtitle": "Verifique as respostas e descarregue o documento.",
+    "title": "O seu caderno de encargos",
+    "yes": "Sim"
+  },
+  "validation": {
+    "email": "Indique um endereço de e-mail válido, como nome@exemplo.pt.",
+    "loadError": "Não foi possível carregar o questionário. Verifique a ligação e recarregue a página.",
+    "oneContactRequired": "Deixe um e-mail ou um número de telefone para ser contactado.",
+    "phone": "Indique um número de telefone válido, com pelo menos 6 algarismos.",
+    "preferredContactMissing": "Preencha o dado de contacto correspondente ao meio escolhido.",
+    "range": "Indique um valor entre o mínimo e o máximo.",
+    "required": "Este campo é obrigatório.",
+    "summary": "Algumas respostas precisam da sua atenção.",
+    "tooLong": "Esta resposta é demasiado longa.",
+    "url": "Uma ligação deve começar por http:// ou https://."
+  }
+}

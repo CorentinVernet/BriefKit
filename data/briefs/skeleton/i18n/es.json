@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Pliego esqueleto — BriefKit",
+    "description": "Un pliego mínimo para copiar cuando añada uno nuevo a BriefKit."
+  },
+  "brief": {
+    "subtitle": "Pliego esqueleto",
+    "description": "Una pregunta, una sección de documento, seis idiomas: el pliego más pequeño que supera todas las comprobaciones."
+  },
+  "steps": {
+    "example": {
+      "title": "Paso de ejemplo",
+      "intro": "Sustituya este paso por las preguntas reales de su pliego.",
+      "question": "Su primera pregunta",
+      "questionHelp": "La ayuda es opcional: añada una helpKey para mostrarla."
+    }
+  },
+  "document": {
+    "title": "Pliego esqueleto",
+    "subtitle": "Pliego redactado producido a partir del módulo esqueleto",
+    "sections": {
+      "example": { "title": "Ejemplo" }
+    }
+  }
+}

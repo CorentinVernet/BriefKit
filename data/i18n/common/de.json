@@ -1,0 +1,222 @@
+{
+  "a11y": {
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "brief": {
+    "duration": "Etwa {minutes} Minuten",
+    "loadError": "Dieses Lastenheft konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "loading": "Wird geladen…",
+    "notFound": "Dieses Lastenheft gibt es nicht.",
+    "startCta": "Lastenheft starten",
+    "steps": "{count} Schritte"
+  },
+  "dialog": {
+    "cancel": "Abbrechen",
+    "confirm": "Löschen",
+    "forgetConfirm": "Vergessen",
+    "forgetMessage": "Ihr Name, Ihre E-Mail-Adresse und Ihre Telefonnummer werden von diesem Gerät entfernt. Ihre Antworten bleiben bis zum Schließen des Tabs erhalten.",
+    "forgetTitle": "Kontaktdaten vergessen",
+    "message": "Alle Ihre Antworten werden gelöscht. Das lässt sich nicht rückgängig machen.",
+    "title": "Meine Daten löschen"
+  },
+  "document": {
+    "createdOn": "Erstellt am {date}",
+    "disclaimer": "Bedarfsdokument, nicht vertraglich bindend.",
+    "openPointsTitle": "Mit dem Dienstleister zu klären",
+    "page": "Seite {page}",
+    "tableOfContents": "Inhalt"
+  },
+  "footer": {
+    "brand": "BriefKit",
+    "forgetContact": "Kontaktdaten vergessen",
+    "legal": "Impressum",
+    "navLabel": "Rechtliche Informationen",
+    "note": "Eine kostenlose, statische Website. Es werden keine Daten an einen Server gesendet.",
+    "privacy": "Datenschutz"
+  },
+  "header": {
+    "darkTheme": "Dunkles Design",
+    "home": "Startseite",
+    "language": "Sprache der Website",
+    "themeLight": "Helles Design"
+  },
+  "home": {
+    "briefCta": "Öffnen",
+    "chooseLabel": "Verfügbare Lastenhefte",
+    "eyebrow": "Lastenhefte · Alles im Browser",
+    "factFree": "Kostenlos",
+    "factLocal": "Ihre Antworten bleiben im Browser",
+    "factNoAccount": "Ohne Konto",
+    "howStep1Text": "Tätigkeit, Ziele, Seiten, Funktionen, Design, Budget: einfache Fragen, mit Hilfe zu jedem technischen Punkt.",
+    "howStep1Title": "Beschreiben Sie Ihr Projekt",
+    "howStep2Text": "Ein sorgfältiges Dokument als PDF oder auf Papier, mit nummerierten Abschnitten und den noch offenen Punkten für Ihren Dienstleister.",
+    "howStep2Title": "Erhalten Sie ein vollständiges Lastenheft",
+    "howStep3Text": "Sie spart Zeit und antwortet mit einem passenden Angebot, mit eigenen Werkzeugen, Preisen und Fristen.",
+    "howStep3Title": "Geben Sie es Ihrer Webagentur",
+    "howTitle": "So funktioniert es",
+    "lead": "Jedes Lastenheft ist ein kurzer Fragebogen. Sie erhalten ein klares, ausformuliertes Dokument für einen Dienstleister, damit jedes Angebot dieselbe Anfrage beantwortet.",
+    "noBriefs": "Zurzeit ist kein Lastenheft verfügbar.",
+    "privacyMeta": "Kein Konto, keine Cookies, keine Statistik, keine Werbung.",
+    "privacyText": "Ihre Antworten bleiben in diesem Browser, auf diesem Gerät. Sie werden an niemanden gesendet. Nutzen Sie auf einem gemeinsam genutzten Rechner am Ende „Meine Daten löschen“.",
+    "privacyTitle": "Datenschutz",
+    "title": "Wählen Sie das Lastenheft, das Sie brauchen."
+  },
+  "lang": {
+    "changed": "Sprache der Website geändert."
+  },
+  "meta": {
+    "description": "Beantworten Sie einen kurzen Fragebogen zu Ihrem Projekt und erhalten Sie ein vollständiges Lastenheft als PDF, bereit für einen Dienstleister. Kostenlos, ohne Konto, nichts wird gesendet.",
+    "title": "BriefKit — ein vollständiges Lastenheft für Ihr Projekt"
+  },
+  "nav": {
+    "backHome": "Zurück zur Startseite",
+    "finish": "Abschließen",
+    "next": "Weiter",
+    "previous": "Zurück",
+    "resume": "Fortsetzen",
+    "start": "Starten"
+  },
+  "notFound": {
+    "back": "Zurück zur Startseite",
+    "eyebrow": "Fehler 404",
+    "lead": "Vielleicht ist der Link unvollständig oder die Seite wurde verschoben.",
+    "title": "Diese Seite gibt es nicht."
+  },
+  "pdf": {
+    "checking": "Prüfung…",
+    "unicodePrintHint": "Beim Drucken bleiben alle Zeichen erhalten.",
+    "unicodeText": "Diese Zeichen sind von den Schriften des PDFs nicht abgedeckt und gingen verloren: {characters}. Prüfen Sie die Schreibweise von Namen und Adressen oder drucken Sie die Seite.",
+    "unicodeTitle": "Einige Zeichen erscheinen nicht im PDF"
+  },
+  "presets": {
+    "chooseFirst": "Wählen Sie oben eine Art von Website, um die passende Schätzung zu sehen.",
+    "provisionalBadge": "Vorläufige Schätzung",
+    "range": "Geschätzter Spielraum: {min} bis {max}",
+    "room": "Für eine {name}: etwa {min} bis {max}, alles inklusive, als Größenordnung.",
+    "updatedOn": "Spielräume aktualisiert am {date}",
+    "warning": "Größenordnungen für den französischen Markt, mit oder ohne Mehrwertsteuer nicht angegeben. Das Angebot Ihres Dienstleisters gilt immer."
+  },
+  "questionnaire": {
+    "addRepeat": "Eins hinzufügen",
+    "choose": "Auswählen…",
+    "customPreset": "Bei null anfangen",
+    "customPresetSummary": "Keine Vorlage: Beantworten Sie jede Frage selbst.",
+    "help": "Hilfe und Tipps",
+    "learnMore": "Offizielle Information",
+    "noMaximum": "Kein Höchstbudget",
+    "options": {
+      "contactMethods": {
+        "email": "E-Mail",
+        "phone": "Telefonanruf",
+        "sms": "Textnachricht"
+      },
+      "flexibility": {
+        "fixed": "Fest, keinen Euro mehr",
+        "flexible": "Flexibel, wenn es sich lohnt",
+        "little": "Etwas flexibel"
+      },
+      "monthlyBudgets": {
+        "0-10": "Weniger als 10 € / Monat",
+        "10-30": "10 bis 30 € / Monat",
+        "150+": "Mehr als 150 € / Monat",
+        "30-75": "30 bis 75 € / Monat",
+        "75-150": "75 bis 150 € / Monat"
+      },
+      "urgency": {
+        "3months": "Innerhalb von 3 Monaten",
+        "6months": "Innerhalb von 6 Monaten",
+        "asap": "So schnell wie möglich",
+        "later": "Kein bestimmter Termin"
+      }
+    },
+    "progress": "Schritt {current} von {total}",
+    "removeRepeat": "Entfernen",
+    "repeatItem": "Eintrag {number}",
+    "required": "Pflichtfeld",
+    "requiredNote": "* Pflichtfeld",
+    "unknown": "Ich weiß es nicht"
+  },
+  "steps": {
+    "contact": {
+      "availability": "Wann sind Sie erreichbar?",
+      "availabilityHelp": "Zum Beispiel: werktags vormittags oder dienstags und donnerstags nach 18 Uhr. Der Dienstleister weiß dann, wann er Sie zurückrufen kann.",
+      "email": "E-Mail-Adresse",
+      "fullName": "Ihr Name",
+      "intro": "Damit der Dienstleister weiß, wer schreibt und wie Sie erreichbar sind.",
+      "notice": "Nur der Name und ein Weg, Sie zu erreichen, sind Pflicht. Nichts wird an einen Server gesendet: diese Angaben bleiben 30 Tage in diesem Browser, damit ein späterer Besuch diesen Schritt überspringt.",
+      "phone": "Telefonnummer",
+      "preferredContact": "Bevorzugter Kontaktweg",
+      "remember": "Meine Kontaktdaten auf diesem Gerät speichern",
+      "rememberHelp": "30 Tage lang gespeichert, nur auf diesem Gerät, damit Sie sie nicht erneut eingeben müssen. Lassen Sie das Kästchen auf einem gemeinsam genutzten Computer leer.",
+      "structure": "Ihre Organisation (optional)",
+      "title": "Kontakt"
+    },
+    "remarks": {
+      "intro": "Freier Platz: Einschränkungen, Ideen, Fragen an Ihren Dienstleister.",
+      "text": "Sonst noch etwas, das der Dienstleister wissen sollte?",
+      "textHelp": "Einschränkungen (ein von einer Gruppe vorgegebenes Logo, eine Frist anlässlich einer Veranstaltung), Ideen, Fragen. All das kommt in den letzten Abschnitt des Lastenhefts.",
+      "title": "Sonstiges"
+    },
+    "schedule": {
+      "amount": "Welches Budget können Sie für die Erstellung der Website aufwenden?",
+      "amountHelp": "Verschieben Sie den Regler oder geben Sie einen Betrag ein. Wenn Sie es nicht wissen, kreuzen Sie „Kein Höchstbudget“ an und der Dienstleister schlägt Optionen vor. Beträge sind Größenordnungen, Mehrwertsteuer nicht angegeben.",
+      "flexibility": "Wie flexibel ist dieses Budget?",
+      "flexibilityHelp": "Offenheit hilft: Ein Dienstleister kann Phasen vorschlagen (eine erste Version jetzt, Verbesserungen später), wenn das Budget knapp ist.",
+      "intro": "Eine Größenordnung und ein Wunschtermin helfen, passende Angebote zu erhalten.",
+      "monthly": "Welches Monatsbudget können Sie für Hosting und Wartung aufwenden?",
+      "monthlyHelp": "Hosting und Wartung werden monatlich oder jährlich bezahlt. Eine Website ohne Wartung altert schlecht.",
+      "sections": {
+        "money": "Budget",
+        "timing": "Termine"
+      },
+      "targetDate": "Wann soll die Website online sein?",
+      "targetDateHelp": "Ein Monat, eine Saison, eine Veranstaltung. Ein genaues Datum hilft bei der Planung, und ein Dienstleister kann Ihnen sofort sagen, ob es realistisch ist.",
+      "title": "Budget und Zeitplan",
+      "urgency": "Wie dringend ist es?",
+      "urgencyHelp": "Dringlichkeit bedeutet oft, für dieselbe Arbeit mehr zu zahlen. Ein realistischer Zeitplan erhält meist ein besseres Angebot."
+    }
+  },
+  "summary": {
+    "back": "Zurück zum Fragebogen",
+    "clear": "Meine Daten löschen",
+    "cleared": "Ihre Daten wurden gelöscht.",
+    "copy": "Text kopieren",
+    "copyDone": "Der Text wurde kopiert.",
+    "copyFailed": "Der Text konnte nicht kopiert werden.",
+    "copyManual": "Markieren Sie den Text im Feld und kopieren Sie ihn mit Strg+C (oder Cmd+C).",
+    "createdOn": "Erstellt am {date}",
+    "downloadPdf": "PDF herunterladen",
+    "edit": "Ändern",
+    "email": "Per E-Mail senden",
+    "emailNote": "Die E-Mail enthält kein PDF: laden Sie es herunter und hängen Sie es an Ihre Nachricht an.",
+    "empty": "Noch keine Antwort.",
+    "forgetContact": "Kontaktdaten vergessen",
+    "forgetDone": "Ihre Kontaktdaten wurden entfernt.",
+    "mailAttachNote": "Das PDF wird nicht automatisch angehängt: laden Sie es herunter und hängen Sie es an diese Nachricht an.",
+    "mailCopied": "Der Text wurde in die Zwischenablage kopiert.",
+    "mailIntro": "Das Lastenheft ist lang: der Text wurde in die Zwischenablage kopiert.",
+    "mailSubject": "Mein Lastenheft",
+    "nonContractual": "Bedarfsdokument, nicht vertraglich bindend.",
+    "pdfFailed": "Das PDF konnte nicht erstellt werden. Versuchen Sie stattdessen die Druckfunktion.",
+    "pdfFooter": "Bedarfsdokument, nicht vertraglich bindend",
+    "pdfReady": "Das PDF ist bereit.",
+    "print": "Drucken",
+    "share": "Teilen",
+    "shareText": "Hier ist mein Lastenheft.",
+    "subtitle": "Prüfen Sie die Antworten und laden Sie dann das Dokument herunter.",
+    "title": "Ihr Lastenheft",
+    "yes": "Ja"
+  },
+  "validation": {
+    "email": "Geben Sie eine gültige E-Mail-Adresse an, zum Beispiel name@beispiel.de.",
+    "loadError": "Der Fragebogen konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und laden Sie die Seite neu.",
+    "oneContactRequired": "Hinterlassen Sie eine E-Mail-Adresse oder eine Telefonnummer, damit Sie erreichbar sind.",
+    "phone": "Geben Sie eine gültige Telefonnummer mit mindestens 6 Ziffern an.",
+    "preferredContactMissing": "Füllen Sie die Kontaktangabe aus, die zum gewählten Weg passt.",
+    "range": "Geben Sie einen Wert zwischen Minimum und Maximum an.",
+    "required": "Dieses Feld ist erforderlich.",
+    "summary": "Einige Antworten brauchen Ihre Aufmerksamkeit.",
+    "tooLong": "Diese Antwort ist zu lang.",
+    "url": "Ein Link muss mit http:// oder https:// beginnen."
+  }
+}

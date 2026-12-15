@@ -1,0 +1,25 @@
+{
+  "page": {
+    "title": "Skeleton brief — BriefKit",
+    "description": "A minimal brief to copy when adding a new one to BriefKit."
+  },
+  "brief": {
+    "subtitle": "Skeleton brief",
+    "description": "One question, one document section, six languages: the smallest brief that passes every check."
+  },
+  "steps": {
+    "example": {
+      "title": "Example step",
+      "intro": "Replace this step with the real questions of your brief.",
+      "question": "Your first question",
+      "questionHelp": "The help panel is optional: add a helpKey to show it."
+    }
+  },
+  "document": {
+    "title": "Skeleton brief",
+    "subtitle": "Written brief produced from the skeleton module",
+    "sections": {
+      "example": { "title": "Example" }
+    }
+  }
+}
