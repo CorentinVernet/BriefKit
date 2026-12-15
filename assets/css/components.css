@@ -54,7 +54,9 @@
 }
 
 .button--small {
-  min-height: 2.25rem;
+  /* Still a 44 px target: WCAG 2.2 target size is a requirement here, and a
+     smaller font is no reason to shrink the touch area. */
+  min-height: var(--target-size);
   padding: var(--space-1) var(--space-4);
   font-size: var(--text-sm);
 }

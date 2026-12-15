@@ -254,7 +254,10 @@ export async function createBriefPdf({
     doc.setTitle(sanitize(identity.title));
     doc.setAuthor(author);
     doc.setCreator(author);
-    doc.setProducer(`${author} (pdf-lib)`);
+    // Producer is left to pdf-lib: it writes "pdf-lib (https://github.com/Hopding/pdf-lib)"
+    // itself on save, so a value set here would be silently overwritten. The exact
+    // version is pinned in assets/vendor/manifest.json instead of being trusted
+    // from the file.
     doc.setSubject(sanitize(identity.subtitle ?? ""));
     doc.setKeywords(keywords.map((keyword) => sanitize(keyword)));
     doc.setLanguage(language);

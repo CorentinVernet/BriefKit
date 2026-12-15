@@ -349,6 +349,14 @@ export class BriefSession {
 
     this.refreshVisibility();
 
+    // The "* Required" note only means something on a step that has a required
+    // field: showing it on the free-text step would imply an obligation that does
+    // not exist.
+    const hasRequired = this.renderedFields.some(
+      (rendered) => !rendered.wrapper.hidden && rendered.field.required === true
+    );
+    this.host.requiredNote?.toggleAttribute("hidden", !hasRequired);
+
     const total = this.data.steps.length;
     const progressLabel = t("questionnaire.progress", { current: index + 1, total });
     host.progressBar.max = total;

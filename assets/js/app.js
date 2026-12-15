@@ -54,6 +54,7 @@ function cacheDom() {
   dom.prev = document.getElementById("btn-prev");
   dom.next = document.getElementById("btn-next");
   dom.announcer = document.getElementById("step-announcer");
+  dom.requiredNote = document.querySelector(".required-note");
 
   dom.summaryContent = document.getElementById("summary-content");
   dom.summaryActions = document.getElementById("summary-actions");
@@ -180,7 +181,8 @@ async function ensureSession(briefId) {
     announcer: dom.announcer,
     summaryContent: dom.summaryContent,
     summaryActions: dom.summaryActions,
-    pdfWarning: dom.pdfWarning
+    pdfWarning: dom.pdfWarning,
+    requiredNote: dom.requiredNote
   });
   await session.load();
   currentBriefId = briefId;
