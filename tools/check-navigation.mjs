@@ -150,55 +150,71 @@ try {
   install();
   await import("../assets/js/app.js");
   await tick(200);
+  const doc = dom.window.document;
 
   const home = visibleViews();
   if (home.visible !== 1 || home.names[0] !== "home") {
     report.error(`on #/ the visible view(s) are [${home.names.join(", ")}], expected [home]`);
   }
 
-  const cards = dom.window.document.querySelectorAll("#brief-list .brief-card");
-  if (cards.length !== 1) {
-    report.error(`#/ lists ${cards.length} brief card(s), expected 1`);
+  const cards = [...doc.querySelectorAll("#brief-list .brief-card")];
+  if (cards.length !== 2) {
+    report.error(`#/ lists ${cards.length} brief card(s), expected 2 active briefs`);
+  }
+  const cardLinks = cards.map((card) => card.querySelector("a")?.getAttribute("href"));
+  for (const expected of ["#/website", "#/pc"]) {
+    if (!cardLinks.includes(expected)) {
+      report.error(`#/ does not offer the brief "${expected}"`);
+    }
   }
 
-  await go("#/demo");
+  await go("#/website");
   const brief = visibleViews();
   if (brief.visible !== 1 || brief.names[0] !== "brief") {
-    report.error(`on #/demo the visible view(s) are [${brief.names.join(", ")}], expected [brief]`);
+    report.error(`on #/website the visible view(s) are [${brief.names.join(", ")}], expected [brief]`);
   }
-  const briefTitle = dom.window.document.getElementById("brief-title")?.textContent ?? "";
+  const briefTitle = doc.getElementById("brief-title")?.textContent ?? "";
   if (!briefTitle.trim()) {
-    report.error("#/demo did not fill the brief title");
+    report.error("#/website did not fill the brief title");
   }
 
-  await go("#/demo/start");
+  await go("#/website/start");
   const questionnaire = visibleViews();
   if (questionnaire.visible !== 1 || questionnaire.names[0] !== "questionnaire") {
     report.error(
-      `on #/demo/start the visible view(s) are [${questionnaire.names.join(", ")}], expected [questionnaire]`
+      `on #/website/start the visible view(s) are [${questionnaire.names.join(", ")}], expected [questionnaire]`
     );
   }
-  const firstStep = dom.window.document.getElementById("step-title")?.textContent ?? "";
+  const firstStep = doc.getElementById("step-title")?.textContent ?? "";
   if (!firstStep.trim()) {
-    report.error("#/demo/start rendered no step title");
+    report.error("#/website/start rendered no step title");
   }
-  if (dom.window.location.hash !== "#/demo/step/contact") {
-    report.error(`#/demo/start must rewrite the address to the first step, got "${dom.window.location.hash}"`);
-  }
-
-  await go("#/demo/step/need");
-  const needTitle = dom.window.document.getElementById("step-title")?.textContent ?? "";
-  if (!needTitle.trim() || needTitle === firstStep) {
-    report.error("#/demo/step/need did not render the second step");
+  if (dom.window.location.hash !== "#/website/step/contact") {
+    report.error(`#/website/start must rewrite the address to the first step, got "${dom.window.location.hash}"`);
   }
 
-  await go("#/demo/summary");
+  await go("#/website/step/project");
+  const secondStep = doc.getElementById("step-title")?.textContent ?? "";
+  if (!secondStep.trim() || secondStep === firstStep) {
+    report.error("#/website/step/project did not render the second step");
+  }
+
+  await go("#/website/summary");
   const summary = visibleViews();
   if (summary.visible !== 1 || summary.names[0] !== "summary") {
-    report.error(`on #/demo/summary the visible view(s) are [${summary.names.join(", ")}], expected [summary]`);
+    report.error(`on #/website/summary the visible view(s) are [${summary.names.join(", ")}], expected [summary]`);
   }
-  if (!dom.window.document.getElementById("summary-content")?.children.length) {
-    report.error("#/demo/summary rendered an empty recap");
+  if (!doc.getElementById("summary-content")?.children.length) {
+    report.error("#/website/summary rendered an empty recap");
+  }
+
+  await go("#/pc");
+  if (visibleViews().names[0] !== "brief" || !(doc.getElementById("brief-title")?.textContent ?? "").trim()) {
+    report.error("#/pc did not render the PC brief page");
+  }
+  await go("#/pc/start");
+  if (!dom.window.location.hash.startsWith("#/pc/step/")) {
+    report.error(`#/pc/start did not open the PC questionnaire, hash is "${dom.window.location.hash}"`);
   }
 
   await go("#/does-not-exist/step/nope");
@@ -209,7 +225,6 @@ try {
 
   /* ---------- 3. A complete journey, validation included ---------- */
 
-  const doc = dom.window.document;
   const submit = () => {
     doc.getElementById("questionnaire-form").dispatchEvent(
       new dom.window.Event("submit", { bubbles: true, cancelable: true })
@@ -224,8 +239,18 @@ try {
     element.click();
     return true;
   };
+  const fill = (id, value) => {
+    const element = doc.getElementById(id);
+    if (!element) {
+      report.error(`missing control #${id}`);
+      return false;
+    }
+    element.value = value;
+    element.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+    return true;
+  };
 
-  await go("#/demo/step/need");
+  await go("#/pc/step/contact");
 
   // Submitting an empty required step must show an error and stay put.
   submit();
@@ -234,24 +259,47 @@ try {
   if (!errorText.trim()) {
     report.error("submitting the required step with no answer showed no error message");
   }
-  if (!dom.window.location.hash.includes("/step/need")) {
+  if (!dom.window.location.hash.includes("/step/contact")) {
     report.error(`an invalid step must not navigate, hash became "${dom.window.location.hash}"`);
   }
 
-  // Answer it, accept the preset, then walk to the summary.
-  clickById("f-need-scope-goal-present");
+  fill("f-contact-identity-fullName", "Camille Martin");
+  fill("f-contact-identity-email", "camille@example.com");
+  await tick(60);
+  submit();
+  await tick(150);
+
+  if (!dom.window.location.hash.includes("/step/usage")) {
+    report.error(`after the contact step the hash is "${dom.window.location.hash}", expected the usage step`);
+  }
+
+  // A required radio group must block an empty step.
+  submit();
+  await tick(80);
+  if (!dom.window.location.hash.includes("/step/usage")) {
+    report.error(`an empty required usage step must not navigate, hash became "${dom.window.location.hash}"`);
+  }
+  clickById("f-usage-usage-primary-gaming");
+  await tick(60);
+  // The generic "I don't know" is the only mechanism left on this optional field.
+  clickById("f-usage-usage-gamingResolution-unknown");
   await tick(60);
   submit();
   await tick(150);
 
   if (!dom.window.location.hash.includes("/step/preset")) {
-    report.error(`after a valid step the hash is "${dom.window.location.hash}", expected the preset step`);
+    report.error(`after the usage step the hash is "${dom.window.location.hash}", expected the preset step`);
   }
-  clickById("f-preset-choice-preset-minimal");
+  clickById("f-preset-choice-preset-office");
   await tick(60);
   submit();
   await tick(150);
 
+  // Customise, peripherals, schedule and remarks have no required answer.
+  submit();
+  await tick(150);
+  submit();
+  await tick(150);
   submit();
   await tick(150);
   submit();
@@ -265,11 +313,14 @@ try {
     report.error(`the recap shows ${sections.length} section(s), expected the answered ones`);
   }
   const recap = doc.getElementById("summary-content")?.textContent ?? "";
-  if (!recap.includes("Minimal")) {
+  if (!recap.includes("Office and internet")) {
     report.error("the recap does not show the chosen preset by name (a raw identifier would be shown instead)");
   }
-  if (!recap.includes("Present an activity")) {
+  if (!recap.includes("Gaming")) {
     report.error("the recap does not show the option label of the answered question");
+  }
+  if (!recap.includes("Points to define with the provider")) {
+    report.error('the recap does not collect the "I don\'t know" answer in the open points section');
   }
 } catch (error) {
   report.error(`the jsdom boot failed: ${error.message}`);

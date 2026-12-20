@@ -1,0 +1,146 @@
+{
+  "updatedAt": "2026-12-05",
+  "currency": "EUR",
+  "provisional": true,
+  "note": "Indicative ranges from the former BriefMyPC repository. They remain provisional until a PC builder validates them.",
+  "presets": [
+    {
+      "id": "office",
+      "usage": "office",
+      "nameKey": "presets.office.name",
+      "summaryKey": "presets.office.summary",
+      "budgetMin": 400,
+      "budgetMax": 700,
+      "values": {
+        "cpuLevel": "basic",
+        "gpuLevel": "none",
+        "ram": "16",
+        "storageType": "ssdStandard",
+        "storageCapacity": "500",
+        "coolingLevel": "standard",
+        "caseSize": "mid",
+        "noiseLevel": "silent",
+        "wireless": [
+          "wifi",
+          "bluetooth"
+        ],
+        "upgradable": "yes"
+      }
+    },
+    {
+      "id": "gaming-1080p",
+      "usage": "gaming",
+      "nameKey": "presets.gaming1080.name",
+      "summaryKey": "presets.gaming1080.summary",
+      "budgetMin": 800,
+      "budgetMax": 1100,
+      "values": {
+        "cpuLevel": "intermediate",
+        "gpuLevel": "mid",
+        "ram": "16",
+        "storageType": "ssdFast",
+        "storageCapacity": "1000",
+        "coolingLevel": "standard",
+        "caseSize": "mid",
+        "noiseLevel": "balanced",
+        "wireless": [
+          "wifi"
+        ],
+        "upgradable": "yes"
+      }
+    },
+    {
+      "id": "gaming-1440p",
+      "usage": "gaming",
+      "nameKey": "presets.gaming1440.name",
+      "summaryKey": "presets.gaming1440.summary",
+      "budgetMin": 1200,
+      "budgetMax": 1700,
+      "values": {
+        "cpuLevel": "high",
+        "gpuLevel": "high",
+        "ram": "32",
+        "storageType": "ssdFast",
+        "storageCapacity": "1000",
+        "coolingLevel": "performance",
+        "caseSize": "mid",
+        "noiseLevel": "balanced",
+        "wireless": [
+          "wifi",
+          "bluetooth"
+        ],
+        "upgradable": "yes"
+      }
+    },
+    {
+      "id": "creation",
+      "usage": "video",
+      "nameKey": "presets.creation.name",
+      "summaryKey": "presets.creation.summary",
+      "budgetMin": 1500,
+      "budgetMax": 2500,
+      "values": {
+        "cpuLevel": "high",
+        "gpuLevel": "high",
+        "ram": "32",
+        "storageType": "ssdFast",
+        "storageCapacity": "2000",
+        "coolingLevel": "performance",
+        "caseSize": "full",
+        "noiseLevel": "silent",
+        "wireless": [
+          "wifi",
+          "bluetooth"
+        ],
+        "upgradable": "yes"
+      }
+    },
+    {
+      "id": "coding",
+      "usage": "coding",
+      "nameKey": "presets.coding.name",
+      "summaryKey": "presets.coding.summary",
+      "budgetMin": 700,
+      "budgetMax": 1200,
+      "values": {
+        "cpuLevel": "intermediate",
+        "gpuLevel": "none",
+        "ram": "32",
+        "storageType": "ssdFast",
+        "storageCapacity": "1000",
+        "coolingLevel": "standard",
+        "caseSize": "mid",
+        "noiseLevel": "silent",
+        "wireless": [
+          "wifi",
+          "bluetooth"
+        ],
+        "upgradable": "yes"
+      }
+    },
+    {
+      "id": "streaming",
+      "usage": "streaming",
+      "nameKey": "presets.streaming.name",
+      "summaryKey": "presets.streaming.summary",
+      "budgetMin": 1300,
+      "budgetMax": 2000,
+      "values": {
+        "cpuLevel": "high",
+        "gpuLevel": "high",
+        "ram": "32",
+        "storageType": "ssdFast",
+        "storageCapacity": "2000",
+        "coolingLevel": "performance",
+        "caseSize": "mid",
+        "noiseLevel": "silent",
+        "wireless": [
+          "wifi",
+          "bluetooth"
+        ],
+        "upgradable": "yes"
+      }
+    }
+  ],
+  "warningKey": "presets.hardwareWarning"
+}

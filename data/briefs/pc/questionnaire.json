@@ -1,0 +1,501 @@
+{
+  "id": "pc",
+  "schemaVersion": 1,
+  "order": [
+    "contact",
+    "usage",
+    "preset",
+    "customize",
+    "peripherals",
+    "schedule",
+    "remarks"
+  ],
+  "steps": [
+    {
+      "id": "usage",
+      "titleKey": "steps.usage.title",
+      "introKey": "steps.usage.intro",
+      "sections": [
+        {
+          "id": "usage",
+          "fields": [
+            {
+              "id": "primary",
+              "type": "radio",
+              "labelKey": "steps.usage.primary",
+              "helpKey": "steps.usage.primaryHelp",
+              "optionsKey": "questionnaire.options.usages",
+              "required": true,
+              "unknownAllowed": false
+            },
+            {
+              "id": "secondary",
+              "type": "checkbox-group",
+              "labelKey": "steps.usage.secondary",
+              "optionsKey": "questionnaire.options.usages",
+              "unknownAllowed": false
+            },
+            {
+              "id": "otherUsage",
+              "type": "text",
+              "labelKey": "steps.usage.otherUsage",
+              "maxLength": 80,
+              "showIf": {
+                "any": [
+                  {
+                    "field": "primary",
+                    "in": [
+                      "other"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "other"
+                    ]
+                  }
+                ]
+              },
+              "unknownAllowed": false
+            },
+            {
+              "id": "games",
+              "type": "text",
+              "labelKey": "steps.usage.games",
+              "helpKey": "steps.usage.gamesHelp",
+              "maxLength": 120,
+              "showIf": {
+                "any": [
+                  {
+                    "field": "primary",
+                    "in": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  }
+                ]
+              },
+              "unknownAllowed": false
+            },
+            {
+              "id": "gamingResolution",
+              "type": "radio",
+              "labelKey": "steps.usage.gamingResolution",
+              "helpKey": "steps.usage.gamingResolutionHelp",
+              "optionsKey": "questionnaire.options.resolutions",
+              "showIf": {
+                "any": [
+                  {
+                    "field": "primary",
+                    "in": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "gamingRefresh",
+              "type": "radio",
+              "labelKey": "steps.usage.gamingRefresh",
+              "helpKey": "steps.usage.gamingRefreshHelp",
+              "optionsKey": "questionnaire.options.refreshRates",
+              "showIf": {
+                "any": [
+                  {
+                    "field": "primary",
+                    "in": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "gaming",
+                      "streaming"
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              "id": "creationSoftware",
+              "type": "text",
+              "labelKey": "steps.usage.creationSoftware",
+              "helpKey": "steps.usage.creationSoftwareHelp",
+              "maxLength": 160,
+              "showIf": {
+                "any": [
+                  {
+                    "field": "primary",
+                    "in": [
+                      "video",
+                      "3d"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "video",
+                      "3d"
+                    ]
+                  }
+                ]
+              },
+              "unknownAllowed": false
+            },
+            {
+              "id": "streamingPlatform",
+              "type": "text",
+              "labelKey": "steps.usage.streamingPlatform",
+              "maxLength": 120,
+              "showIf": {
+                "any": [
+                  {
+                    "field": "primary",
+                    "in": [
+                      "streaming"
+                    ]
+                  },
+                  {
+                    "field": "secondary",
+                    "containsAny": [
+                      "streaming"
+                    ]
+                  }
+                ]
+              },
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "preset",
+      "titleKey": "steps.preset.title",
+      "introKey": "steps.preset.intro",
+      "sections": [
+        {
+          "id": "choice",
+          "fields": [
+            {
+              "id": "preset",
+              "type": "preset",
+              "labelKey": "steps.preset.choice",
+              "helpKey": "steps.preset.help",
+              "required": true,
+              "applyToStep": "customize",
+              "allowCustom": true,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customize",
+      "titleKey": "steps.customize.title",
+      "introKey": "steps.customize.intro",
+      "sections": [
+        {
+          "id": "performance",
+          "titleKey": "steps.customize.performance",
+          "fields": [
+            {
+              "id": "cpuLevel",
+              "type": "radio",
+              "labelKey": "steps.customize.cpuLevel",
+              "helpKey": "steps.customize.cpuLevelHelp",
+              "optionsKey": "questionnaire.options.cpuLevels"
+            },
+            {
+              "id": "gpuLevel",
+              "type": "radio",
+              "labelKey": "steps.customize.gpuLevel",
+              "helpKey": "steps.customize.gpuLevelHelp",
+              "optionsKey": "questionnaire.options.gpuLevels"
+            },
+            {
+              "id": "ram",
+              "type": "radio",
+              "labelKey": "steps.customize.ram",
+              "helpKey": "steps.customize.ramHelp",
+              "optionsKey": "questionnaire.options.ramSizes"
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "titleKey": "steps.customize.storage",
+          "fields": [
+            {
+              "id": "storageType",
+              "type": "radio",
+              "labelKey": "steps.customize.storageType",
+              "helpKey": "steps.customize.storageTypeHelp",
+              "optionsKey": "questionnaire.options.storageTypes"
+            },
+            {
+              "id": "storageCapacity",
+              "type": "radio",
+              "labelKey": "steps.customize.storageCapacity",
+              "optionsKey": "questionnaire.options.storageSizes"
+            },
+            {
+              "id": "extraDrives",
+              "type": "radio",
+              "labelKey": "steps.customize.extraDrives",
+              "helpKey": "steps.customize.extraDrivesHelp",
+              "optionsKey": "questionnaire.options.yesNoUnknown"
+            }
+          ]
+        },
+        {
+          "id": "cooling",
+          "titleKey": "steps.customize.cooling",
+          "fields": [
+            {
+              "id": "coolingLevel",
+              "type": "radio",
+              "labelKey": "steps.customize.coolingLevel",
+              "helpKey": "steps.customize.coolingLevelHelp",
+              "optionsKey": "questionnaire.options.coolingLevels"
+            },
+            {
+              "id": "coolingType",
+              "type": "radio",
+              "labelKey": "steps.customize.coolingType",
+              "helpKey": "steps.customize.coolingTypeHelp",
+              "optionsKey": "questionnaire.options.coolingTypes"
+            }
+          ]
+        },
+        {
+          "id": "case",
+          "titleKey": "steps.customize.case",
+          "fields": [
+            {
+              "id": "caseSize",
+              "type": "radio",
+              "labelKey": "steps.customize.caseSize",
+              "helpKey": "steps.customize.caseSizeHelp",
+              "optionsKey": "questionnaire.options.caseSizes"
+            },
+            {
+              "id": "caseStyle",
+              "type": "radio",
+              "labelKey": "steps.customize.caseStyle",
+              "optionsKey": "questionnaire.options.caseStyles"
+            },
+            {
+              "id": "rgb",
+              "type": "radio",
+              "labelKey": "steps.customize.rgb",
+              "helpKey": "steps.customize.rgbHelp",
+              "optionsKey": "questionnaire.options.yesNoIndifferent"
+            },
+            {
+              "id": "glassPanel",
+              "type": "radio",
+              "labelKey": "steps.customize.glassPanel",
+              "optionsKey": "questionnaire.options.yesNoIndifferent"
+            },
+            {
+              "id": "noiseLevel",
+              "type": "radio",
+              "labelKey": "steps.customize.noiseLevel",
+              "helpKey": "steps.customize.noiseLevelHelp",
+              "optionsKey": "questionnaire.options.noiseLevels"
+            }
+          ]
+        },
+        {
+          "id": "connectivity",
+          "titleKey": "steps.customize.connectivity",
+          "fields": [
+            {
+              "id": "wireless",
+              "type": "checkbox-group",
+              "labelKey": "steps.customize.wireless",
+              "helpKey": "steps.customize.wirelessHelp",
+              "optionsKey": "questionnaire.options.wireless"
+            },
+            {
+              "id": "usbCount",
+              "type": "radio",
+              "labelKey": "steps.customize.usbCount",
+              "helpKey": "steps.customize.usbCountHelp",
+              "optionsKey": "questionnaire.options.usbCounts"
+            },
+            {
+              "id": "cardReader",
+              "type": "radio",
+              "labelKey": "steps.customize.cardReader",
+              "optionsKey": "questionnaire.options.yesNoUnknown"
+            },
+            {
+              "id": "upgradable",
+              "type": "radio",
+              "labelKey": "steps.customize.upgradable",
+              "helpKey": "steps.customize.upgradableHelp",
+              "optionsKey": "questionnaire.options.yesNoUnknown"
+            }
+          ]
+        },
+        {
+          "id": "software",
+          "titleKey": "steps.customize.softwareSection",
+          "fields": [
+            {
+              "id": "osSystem",
+              "type": "radio",
+              "labelKey": "steps.customize.osSystem",
+              "helpKey": "steps.customize.osSystemHelp",
+              "optionsKey": "questionnaire.options.osSystems"
+            },
+            {
+              "id": "osLicense",
+              "type": "radio",
+              "labelKey": "steps.customize.osLicense",
+              "helpKey": "steps.customize.osLicenseHelp",
+              "optionsKey": "questionnaire.options.osLicenses"
+            },
+            {
+              "id": "osInstall",
+              "type": "radio",
+              "labelKey": "steps.customize.osInstall",
+              "optionsKey": "questionnaire.options.yesNoUnknown"
+            },
+            {
+              "id": "software",
+              "type": "textarea",
+              "labelKey": "steps.customize.software",
+              "helpKey": "steps.customize.softwareHelp",
+              "maxLength": 400,
+              "rows": 4,
+              "unknownAllowed": false
+            },
+            {
+              "id": "otherRequests",
+              "type": "textarea",
+              "labelKey": "steps.customize.otherRequests",
+              "maxLength": 400,
+              "rows": 3,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "peripherals",
+      "titleKey": "steps.peripherals.title",
+      "introKey": "steps.peripherals.intro",
+      "sections": [
+        {
+          "id": "peripherals",
+          "fields": [
+            {
+              "id": "noPeripherals",
+              "type": "boolean",
+              "labelKey": "steps.peripherals.noPeripherals",
+              "helpKey": "steps.peripherals.noPeripheralsHelp",
+              "unknownAllowed": false
+            },
+            {
+              "id": "list",
+              "type": "checkbox-group",
+              "labelKey": "steps.peripherals.list",
+              "optionsKey": "questionnaire.options.peripherals",
+              "showIf": {
+                "any": [
+                  {
+                    "field": "noPeripherals",
+                    "not": true
+                  }
+                ]
+              },
+              "unknownAllowed": false
+            },
+            {
+              "id": "screens",
+              "type": "repeat",
+              "labelKey": "steps.peripherals.screens",
+              "helpKey": "steps.peripherals.screensHelp",
+              "min": 1,
+              "max": 3,
+              "unknownAllowed": false,
+              "showIf": {
+                "any": [
+                  {
+                    "field": "list",
+                    "containsAny": [
+                      "monitor"
+                    ]
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "id": "size",
+                  "type": "number",
+                  "labelKey": "steps.peripherals.screenSize",
+                  "min": 13,
+                  "max": 49,
+                  "required": true,
+                  "unknownAllowed": false
+                },
+                {
+                  "id": "resolution",
+                  "type": "select",
+                  "labelKey": "steps.peripherals.screenResolution",
+                  "optionsKey": "questionnaire.options.resolutions"
+                },
+                {
+                  "id": "refresh",
+                  "type": "select",
+                  "labelKey": "steps.peripherals.screenRefresh",
+                  "optionsKey": "questionnaire.options.refreshRates"
+                }
+              ]
+            },
+            {
+              "id": "notes",
+              "type": "textarea",
+              "labelKey": "steps.peripherals.notes",
+              "helpKey": "steps.peripherals.notesHelp",
+              "maxLength": 300,
+              "rows": 3,
+              "showIf": {
+                "any": [
+                  {
+                    "field": "noPeripherals",
+                    "not": true
+                  }
+                ]
+              },
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

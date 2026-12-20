@@ -1,0 +1,366 @@
+{
+  "version": 1,
+  "titleKey": "document.title",
+  "subtitleKey": "document.subtitle",
+  "sections": [
+    {
+      "id": "contact",
+      "titleKey": "steps.contact.title",
+      "sources": [
+        "contact"
+      ],
+      "fields": [
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "fullName"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "structure"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "email"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "phone"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "preferredContact"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "availability"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "titleKey": "steps.usage.title",
+      "sources": [
+        "usage"
+      ],
+      "fields": [
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "primary"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "secondary"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "otherUsage"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "games"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "gamingResolution"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "gamingRefresh"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "creationSoftware"
+        },
+        {
+          "step": "usage",
+          "section": "usage",
+          "id": "streamingPlatform"
+        }
+      ]
+    },
+    {
+      "id": "preset",
+      "titleKey": "steps.preset.title",
+      "sources": [
+        "preset"
+      ],
+      "fields": [
+        {
+          "step": "preset",
+          "section": "choice",
+          "id": "preset"
+        }
+      ]
+    },
+    {
+      "id": "performance",
+      "titleKey": "steps.customize.performance",
+      "sources": [
+        "customize"
+      ],
+      "fields": [
+        {
+          "step": "customize",
+          "section": "performance",
+          "id": "cpuLevel"
+        },
+        {
+          "step": "customize",
+          "section": "performance",
+          "id": "gpuLevel"
+        },
+        {
+          "step": "customize",
+          "section": "performance",
+          "id": "ram"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "titleKey": "steps.customize.storage",
+      "sources": [
+        "customize"
+      ],
+      "fields": [
+        {
+          "step": "customize",
+          "section": "storage",
+          "id": "storageType"
+        },
+        {
+          "step": "customize",
+          "section": "storage",
+          "id": "storageCapacity"
+        },
+        {
+          "step": "customize",
+          "section": "storage",
+          "id": "extraDrives"
+        }
+      ]
+    },
+    {
+      "id": "cooling",
+      "titleKey": "steps.customize.cooling",
+      "sources": [
+        "customize"
+      ],
+      "fields": [
+        {
+          "step": "customize",
+          "section": "cooling",
+          "id": "coolingLevel"
+        },
+        {
+          "step": "customize",
+          "section": "cooling",
+          "id": "coolingType"
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "titleKey": "steps.customize.case",
+      "sources": [
+        "customize"
+      ],
+      "fields": [
+        {
+          "step": "customize",
+          "section": "case",
+          "id": "caseSize"
+        },
+        {
+          "step": "customize",
+          "section": "case",
+          "id": "caseStyle"
+        },
+        {
+          "step": "customize",
+          "section": "case",
+          "id": "rgb"
+        },
+        {
+          "step": "customize",
+          "section": "case",
+          "id": "glassPanel"
+        },
+        {
+          "step": "customize",
+          "section": "case",
+          "id": "noiseLevel"
+        }
+      ]
+    },
+    {
+      "id": "connectivity",
+      "titleKey": "steps.customize.connectivity",
+      "sources": [
+        "customize"
+      ],
+      "fields": [
+        {
+          "step": "customize",
+          "section": "connectivity",
+          "id": "wireless"
+        },
+        {
+          "step": "customize",
+          "section": "connectivity",
+          "id": "usbCount"
+        },
+        {
+          "step": "customize",
+          "section": "connectivity",
+          "id": "cardReader"
+        },
+        {
+          "step": "customize",
+          "section": "connectivity",
+          "id": "upgradable"
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "titleKey": "steps.customize.softwareSection",
+      "sources": [
+        "customize"
+      ],
+      "fields": [
+        {
+          "step": "customize",
+          "section": "software",
+          "id": "osSystem"
+        },
+        {
+          "step": "customize",
+          "section": "software",
+          "id": "osLicense"
+        },
+        {
+          "step": "customize",
+          "section": "software",
+          "id": "osInstall"
+        },
+        {
+          "step": "customize",
+          "section": "software",
+          "id": "software"
+        },
+        {
+          "step": "customize",
+          "section": "software",
+          "id": "otherRequests"
+        }
+      ]
+    },
+    {
+      "id": "peripherals",
+      "titleKey": "steps.peripherals.title",
+      "sources": [
+        "peripherals"
+      ],
+      "fields": [
+        {
+          "step": "peripherals",
+          "section": "peripherals",
+          "id": "noPeripherals"
+        },
+        {
+          "step": "peripherals",
+          "section": "peripherals",
+          "id": "list"
+        },
+        {
+          "step": "peripherals",
+          "section": "peripherals",
+          "id": "screens"
+        },
+        {
+          "step": "peripherals",
+          "section": "peripherals",
+          "id": "notes"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "titleKey": "steps.schedule.sections.money",
+      "sources": [
+        "schedule"
+      ],
+      "fields": [
+        {
+          "step": "schedule",
+          "section": "money",
+          "id": "amount"
+        },
+        {
+          "step": "schedule",
+          "section": "money",
+          "id": "monthly"
+        },
+        {
+          "step": "schedule",
+          "section": "money",
+          "id": "flexibility"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "titleKey": "steps.schedule.sections.timing",
+      "sources": [
+        "schedule"
+      ],
+      "fields": [
+        {
+          "step": "schedule",
+          "section": "timing",
+          "id": "targetDate"
+        },
+        {
+          "step": "schedule",
+          "section": "timing",
+          "id": "urgency"
+        }
+      ]
+    },
+    {
+      "id": "remarks",
+      "titleKey": "steps.remarks.title",
+      "sources": [
+        "remarks"
+      ],
+      "fields": [
+        {
+          "step": "remarks",
+          "section": "remarks",
+          "id": "text"
+        }
+      ]
+    },
+    {
+      "id": "open-points",
+      "titleKey": "document.openPointsTitle",
+      "sources": [],
+      "openPoints": true,
+      "fields": []
+    }
+  ]
+}

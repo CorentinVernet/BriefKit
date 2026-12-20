@@ -3,9 +3,55 @@
   "version": 1,
   "briefs": [
     {
-      "id": "demo",
+      "id": "website",
       "status": "active",
       "order": 10,
+      "minutes": 10,
+      "schemaVersion": 1,
+      "names": {
+        "en": "Website brief",
+        "fr": "Cahier des charges — site web",
+        "es": "Pliego de condiciones — sitio web",
+        "de": "Lastenheft — Website",
+        "it": "Capitolato — sito web",
+        "pt": "Caderno de encargos — site web"
+      },
+      "summaries": {
+        "en": "Describe your project, pages, features, design and technical needs to get a complete brief for a web professional.",
+        "fr": "Décrivez votre projet, ses pages, ses fonctionnalités, son design et ses besoins techniques pour obtenir un cahier des charges complet à remettre à un créateur de site.",
+        "es": "Describe tu proyecto, sus páginas, funcionalidades, diseño y necesidades técnicas para obtener un pliego completo para un creador de páginas web.",
+        "de": "Beschreibe Projekt, Seiten, Funktionen, Design und technische Anforderungen für ein vollständiges Lastenheft für eine Webagentur.",
+        "it": "Descrivi progetto, pagine, funzionalità, design e requisiti tecnici per ottenere un capitolato completo per chi realizza siti web.",
+        "pt": "Descreva o seu projeto, as suas páginas, funcionalidades, design e necessidades técnicas para obter um caderno de encargos completo para quem cria sites."
+      }
+    },
+    {
+      "id": "pc",
+      "status": "active",
+      "order": 20,
+      "minutes": 8,
+      "schemaVersion": 1,
+      "names": {
+        "en": "PC build brief",
+        "fr": "Cahier des charges — PC fixe",
+        "es": "Pliego de condiciones — PC de sobremesa",
+        "de": "Lastenheft — Desktop-PC",
+        "it": "Capitolato — PC desktop",
+        "pt": "Caderno de encargos — PC de mesa"
+      },
+      "summaries": {
+        "en": "Describe your usage, performance, storage, noise and budget for a desktop PC to hand to a builder or shop.",
+        "fr": "Décrivez vos usages, performances, stockage, silence et budget pour un PC fixe à remettre à un monteur ou à une boutique.",
+        "es": "Describe tus usos, rendimiento, almacenamiento, ruido y presupuesto para un PC de sobremesa y entrégalo a un montador o tienda.",
+        "de": "Beschreibe Nutzung, Leistung, Speicher, Lautstärke und Budget für einen Desktop-PC für PC-Bauer oder Laden.",
+        "it": "Descrivi usi, prestazioni, archiviazione, rumorosità e budget per un PC desktop da consegnare a un assemblatore o a un negozio.",
+        "pt": "Descreva usos, desempenho, armazenamento, ruído e orçamento para um PC de mesa a entregar a um montador ou loja."
+      }
+    },
+    {
+      "id": "demo",
+      "status": "draft",
+      "order": 30,
       "minutes": 2,
       "schemaVersion": 1,
       "names": {

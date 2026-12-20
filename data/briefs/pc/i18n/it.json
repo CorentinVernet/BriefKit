@@ -1,0 +1,243 @@
+{
+  "steps": {
+    "usage": {
+      "title": "A cosa ti serve il PC?",
+      "intro": "Quasi tutti hanno un uso principale e alcuni usi secondari. Inizia dal principale.",
+      "primary": "Uso principale",
+      "primaryHelp": "L'uso più importante per te: guida il livello generale del PC.",
+      "secondary": "Altri usi (più di uno possibile)",
+      "otherUsage": "Quale altro uso?",
+      "games": "Giochi a cui giochi, o tipi di gioco",
+      "gamesHelp": "Bastano alcuni titoli o generi: indicano se dare priorità alla fluidità o alla memoria grafica.",
+      "gamingResolution": "Risoluzione a cui giochi",
+      "gamingResolutionHelp": "Indica la risoluzione del tuo monitor, non quella che vorresti. Influisce molto sulla scheda grafica.",
+      "gamingRefresh": "Frequenza di aggiornamento desiderata",
+      "gamingRefreshHelp": "60 Hz è lo standard, 144 Hz è più fluido nei giochi veloci. Scegli «Non lo so» se hai dubbi.",
+      "creationSoftware": "Programmi che usi (o userai)",
+      "creationSoftwareHelp": "Per esempio Premiere Pro, DaVinci Resolve, Blender o Photoshop: mostrano dove serve potenza.",
+      "streamingPlatform": "Dove trasmetti e con cosa?"
+    },
+    "preset": {
+      "title": "Un punto di partenza",
+      "intro": "Queste fasce sono un riferimento, non un preventivo. Tutto si può cambiare nel passaggio successivo.",
+      "choice": "Quale profilo è più vicino alle tue esigenze?",
+      "help": "Scegli il profilo più vicino. Tutto resta modificabile e l'assemblatore adatterà comunque."
+    },
+    "customize": {
+      "title": "Cosa deve fare il PC per te?",
+      "intro": "Qui non ci sono riferimenti di componenti: sono esigenze che l'assemblatore traduce in pezzi. Cambia ciò che vuoi.",
+      "performance": "Prestazioni",
+      "cpuLevel": "Livello del processore",
+      "cpuLevelHelp": "Base: ufficio e web. Intermedio: multitasking comodo. Alto: programmi pesanti. Molto alto: i lavori più esigenti.",
+      "gpuLevel": "Livello della scheda grafica",
+      "gpuLevelHelp": "Nessuna scheda dedicata basta per l'ufficio. Giochi e 3D ne chiedono di più. Alto e molto alto puntano a 1440p o 4K.",
+      "ram": "Memoria RAM",
+      "ramHelp": "16 GB coprono quasi tutto. 32 GB aiutano con montaggio video, 3D, molte schede e macchine virtuali.",
+      "storage": "Archiviazione",
+      "storageType": "Tipo di archiviazione",
+      "storageTypeHelp": "Un SSD veloce accorcia avvio e caricamenti. Un SSD standard costa meno. Un disco rigido serve solo per archivi voluminosi.",
+      "storageCapacity": "Capacità totale",
+      "extraDrives": "Spazio per altri dischi in futuro?",
+      "extraDrivesHelp": "Se pensi di aggiungere dischi tra qualche anno, case e scheda madre devono avere alloggiamenti liberi.",
+      "cooling": "Raffreddamento",
+      "coolingLevel": "Livello di raffreddamento",
+      "coolingLevelHelp": "Il raffreddamento standard basta a quasi tutti. Quello prestazionale tiene più silenzioso un PC potente.",
+      "coolingType": "Aria o liquido?",
+      "coolingTypeHelp": "Il dissipatore ad aria è più semplice e dura di più. Il liquido può essere più silenzioso con processori molto potenti.",
+      "case": "Case e rumore",
+      "caseSize": "Dimensione del case",
+      "caseSizeHelp": "Mini: poco ingombro. Medio: la scelta abituale. Grande: più spazio per schede e dischi.",
+      "caseStyle": "Stile",
+      "rgb": "Illuminazione RGB",
+      "rgbHelp": "Solo decorativa: non cambia le prestazioni.",
+      "glassPanel": "Pannello laterale in vetro",
+      "noiseLevel": "Quanto deve essere silenzioso?",
+      "noiseLevelHelp": "Il silenzio costa un po' di più: ventole migliori e case più insonorizzato. «Non importa» permette di risparmiare.",
+      "connectivity": "Connettività",
+      "wireless": "Connessioni senza fili",
+      "wirelessHelp": "Wi-Fi e Bluetooth possono essere integrati nella scheda madre o aggiunti con una scheda o una chiavetta USB.",
+      "usbCount": "Quante porte USB?",
+      "usbCountHelp": "Conta cosa colleghi: tastiera, mouse, telefono, disco esterno, stampante, cuffie.",
+      "cardReader": "Lettore di schede",
+      "upgradable": "Aggiornarlo in futuro?",
+      "upgradableHelp": "Un aggiornamento facile richiede scheda madre e alimentatore un po' più cari, ma aggiornamenti successivi meno costosi.",
+      "softwareSection": "Sistema e programmi",
+      "osSystem": "Sistema operativo",
+      "osSystemHelp": "Windows 11 è la versione attuale. Linux è gratuito e va bene per molti usi, ma non per tutti i giochi.",
+      "osLicense": "Chi fornisce la licenza?",
+      "osLicenseHelp": "La licenza di Windows si paga a parte. Indicalo se ne hai già una.",
+      "osInstall": "Deve installarlo l'assemblatore?",
+      "software": "Programmi da installare",
+      "softwareHelp": "Testo libero: browser, suite per ufficio, client di gioco, driver… L'assemblatore può farlo pagare.",
+      "otherRequests": "Altro da segnalare"
+    },
+    "peripherals": {
+      "title": "Periferiche",
+      "intro": "Schermi, tastiera, mouse e il resto. Di' chiaramente se non ne vuoi: cambia molto il budget.",
+      "noPeripherals": "Non voglio nessuna periferica",
+      "noPeripheralsHelp": "Spunta se hai già tutto o se le comprerai altrove.",
+      "list": "Quali periferiche vuoi?",
+      "screens": "Schermi",
+      "screensHelp": "Indica dimensione, risoluzione e frequenza desiderate. Per due schermi, aggiungi il secondo.",
+      "screenSize": "Diagonale (pollici)",
+      "screenResolution": "Risoluzione",
+      "screenRefresh": "Frequenza di aggiornamento",
+      "notes": "Dettagli per le altre periferiche",
+      "notesHelp": "Per esempio: tastiera meccanica, mouse senza fili, webcam 1080p."
+    }
+  },
+  "questionnaire": {
+    "options": {
+      "usages": {
+        "gaming": "Videogiochi",
+        "video": "Montaggio video e foto",
+        "3d": "3D e creazione",
+        "office": "Ufficio e internet",
+        "studies": "Studi",
+        "coding": "Programmazione",
+        "streaming": "Streaming",
+        "other": "Altro"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)"
+      },
+      "refreshRates": {
+        "60": "60 Hz",
+        "144": "144 Hz",
+        "165": "165 Hz o più"
+      },
+      "cpuLevels": {
+        "basic": "Base",
+        "intermediate": "Intermedio",
+        "high": "Alto",
+        "veryHigh": "Molto alto"
+      },
+      "gpuLevels": {
+        "none": "Nessuna scheda dedicata",
+        "entry": "Fascia bassa",
+        "mid": "Fascia media",
+        "high": "Fascia alta",
+        "veryHigh": "Fascia altissima"
+      },
+      "ramSizes": {
+        "8": "8 GB",
+        "16": "16 GB",
+        "32": "32 GB",
+        "64": "64 GB"
+      },
+      "storageTypes": {
+        "ssdFast": "SSD veloce (NVMe)",
+        "ssdStandard": "SSD standard (SATA)",
+        "hdd": "Disco rigido (archivio)"
+      },
+      "storageSizes": {
+        "500": "500 GB",
+        "1000": "1 TB",
+        "2000": "2 TB",
+        "4000": "4 TB"
+      },
+      "yesNoUnknown": {
+        "yes": "Sì",
+        "no": "No"
+      },
+      "coolingLevels": {
+        "standard": "Standard",
+        "quiet": "Silenzioso",
+        "performance": "Prestazionale"
+      },
+      "coolingTypes": {
+        "air": "Dissipatore ad aria",
+        "water": "Raffreddamento a liquido",
+        "indifferent": "Non importa"
+      },
+      "caseSizes": {
+        "mini": "Mini",
+        "mid": "Medio",
+        "full": "Grande"
+      },
+      "caseStyles": {
+        "sober": "Sobrio",
+        "gaming": "Gaming",
+        "indifferent": "Non importa"
+      },
+      "yesNoIndifferent": {
+        "yes": "Sì",
+        "no": "No",
+        "indifferent": "Non importa"
+      },
+      "noiseLevels": {
+        "silent": "Il più silenzioso possibile",
+        "balanced": "Equilibrato",
+        "indifferent": "Non importa"
+      },
+      "wireless": {
+        "wifi": "Wi-Fi",
+        "bluetooth": "Bluetooth"
+      },
+      "usbCounts": {
+        "few": "Poche (4-6)",
+        "standard": "Standard (6-8)",
+        "many": "Molte (8 o più)"
+      },
+      "osSystems": {
+        "win11": "Windows 11",
+        "win10": "Windows 10",
+        "linux": "Linux",
+        "other": "Un altro sistema"
+      },
+      "osLicenses": {
+        "me": "Ho già una licenza",
+        "builder": "La fornisce l'assemblatore"
+      },
+      "peripherals": {
+        "monitor": "Schermo",
+        "keyboard": "Tastiera",
+        "mouse": "Mouse",
+        "headset": "Cuffie o microfono",
+        "webcam": "Webcam",
+        "speakers": "Casse",
+        "pad": "Tappetino",
+        "controller": "Controller",
+        "ups": "Gruppo di continuità",
+        "other": "Altro"
+      }
+    }
+  },
+  "presets": {
+    "office": {
+      "name": "Ufficio e internet",
+      "summary": "Navigare, lavorare e videoconferenze. Silenzioso, compatto ed economico."
+    },
+    "gaming1080": {
+      "name": "Giochi 1080p",
+      "summary": "Gioco in Full HD da 60 a 144 Hz senza spendere troppo."
+    },
+    "gaming1440": {
+      "name": "Giochi 1440p",
+      "summary": "Gioco in QHD con dettagli alti e margine per giochi pesanti."
+    },
+    "creation": {
+      "name": "Creazione e video",
+      "summary": "Montaggio video, 3D e foto: memoria e raffreddamento sono la cosa più importante."
+    },
+    "coding": {
+      "name": "Programmazione",
+      "summary": "Molti strumenti e container aperti insieme, in modo affidabile e silenzioso."
+    },
+    "streaming": {
+      "name": "Streaming e giochi",
+      "summary": "Giocare e trasmettere insieme senza perdere fotogrammi."
+    },
+    "hardwareWarning": "Fascia indicativa: i prezzi dell'hardware variano. L'assemblatore ti darà un preventivo preciso."
+  },
+  "brief": {
+    "subtitle": "Capitolato da consegnare a un assemblatore di PC o a un negozio",
+    "description": "Rispondi a poche domande su cosa fai con il computer. Ottieni una scheda chiara da consegnare al tuo assemblatore o al tuo negozio."
+  },
+  "document": {
+    "title": "Capitolato — PC desktop",
+    "subtitle": "Capitolato da consegnare a un assemblatore di PC o a un negozio"
+  }
+}

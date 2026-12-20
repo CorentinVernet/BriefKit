@@ -1,0 +1,243 @@
+{
+  "steps": {
+    "usage": {
+      "title": "¿Para qué usas tu PC?",
+      "intro": "Casi todo el mundo tiene un uso principal y algunos secundarios. Empieza por el principal.",
+      "primary": "Uso principal",
+      "primaryHelp": "El uso más importante para ti: marca el nivel general del PC.",
+      "secondary": "Otros usos (varios posibles)",
+      "otherUsage": "¿Cuál es el otro uso?",
+      "games": "Juegos que usas, o tipos de juego",
+      "gamesHelp": "Bastan algunos títulos o géneros: indican si hay que priorizar la fluidez o la memoria gráfica.",
+      "gamingResolution": "Resolución a la que juegas",
+      "gamingResolutionHelp": "Indica la resolución de tu monitor, no la que te gustaría. Influye mucho en la tarjeta gráfica.",
+      "gamingRefresh": "Frecuencia de refresco deseada",
+      "gamingRefreshHelp": "60 Hz es lo habitual; 144 Hz se ve más fluido en juegos rápidos. Elige «No lo sé» si dudas.",
+      "creationSoftware": "Programas que usas (o vas a usar)",
+      "creationSoftwareHelp": "Por ejemplo Premiere Pro, DaVinci Resolve, Blender o Photoshop: muestran dónde hace falta potencia.",
+      "streamingPlatform": "¿Dónde emites y con qué?"
+    },
+    "preset": {
+      "title": "Un punto de partida",
+      "intro": "Estas horquillas son una referencia, no un presupuesto. Todo se puede cambiar en el paso siguiente.",
+      "choice": "¿Qué perfil se acerca más a lo que necesitas?",
+      "help": "Elige el perfil más cercano. Todo se puede cambiar y el montador lo ajustará igualmente."
+    },
+    "customize": {
+      "title": "¿Qué debe hacer el PC por ti?",
+      "intro": "Aquí no hay referencias de componentes: son necesidades que el montador convierte en piezas. Cambia lo que quieras.",
+      "performance": "Rendimiento",
+      "cpuLevel": "Nivel de procesador",
+      "cpuLevelHelp": "Básico: ofimática y web. Intermedio: multitarea cómoda. Alto: programas pesados. Muy alto: los trabajos más exigentes.",
+      "gpuLevel": "Nivel de tarjeta gráfica",
+      "gpuLevelHelp": "Sin tarjeta dedicada basta para ofimática. Juegos y 3D necesitan más. Alto y muy alto apuntan a 1440p o 4K.",
+      "ram": "Memoria RAM",
+      "ramHelp": "16 GB cubren casi todo. 32 GB ayudan con edición de vídeo, 3D, muchas pestañas y máquinas virtuales.",
+      "storage": "Almacenamiento",
+      "storageType": "Tipo de almacenamiento",
+      "storageTypeHelp": "Un SSD rápido acorta el arranque y las cargas. Un SSD estándar cuesta menos. Un disco duro solo vale para archivos voluminosos.",
+      "storageCapacity": "Capacidad total",
+      "extraDrives": "¿Espacio para más discos después?",
+      "extraDrivesHelp": "Si piensas añadir discos en unos años, la caja y la placa deben tener huecos libres.",
+      "cooling": "Refrigeración",
+      "coolingLevel": "Nivel de refrigeración",
+      "coolingLevelHelp": "La refrigeración estándar basta para casi todo. La de alto rendimiento mantiene un PC potente más silencioso.",
+      "coolingType": "¿Aire o líquida?",
+      "coolingTypeHelp": "El disipador de aire es más sencillo y dura más. La líquida puede ser más silenciosa con procesadores muy potentes.",
+      "case": "Caja y ruido",
+      "caseSize": "Tamaño de la caja",
+      "caseSizeHelp": "Mini: poco espacio. Media: la opción habitual. Grande: más sitio para tarjetas y discos.",
+      "caseStyle": "Estilo",
+      "rgb": "Iluminación RGB",
+      "rgbHelp": "Solo decorativa: no cambia el rendimiento.",
+      "glassPanel": "Panel lateral de cristal",
+      "noiseLevel": "¿Qué nivel de silencio?",
+      "noiseLevelHelp": "El silencio cuesta un poco más: mejores ventiladores y caja más insonorizada. «Me da igual» permite ahorrar.",
+      "connectivity": "Conectividad",
+      "wireless": "Conexiones inalámbricas",
+      "wirelessHelp": "El Wi-Fi y el Bluetooth pueden venir en la placa o añadirse con una tarjeta o un adaptador USB.",
+      "usbCount": "¿Cuántos puertos USB?",
+      "usbCountHelp": "Cuenta lo que conectas: teclado, ratón, móvil, disco externo, impresora, auriculares.",
+      "cardReader": "Lector de tarjetas",
+      "upgradable": "¿Actualizarlo más adelante?",
+      "upgradableHelp": "Una actualización fácil exige una placa y una fuente algo más caras, pero actualizar después cuesta menos.",
+      "softwareSection": "Sistema y programas",
+      "osSystem": "Sistema operativo",
+      "osSystemHelp": "Windows 11 es la versión actual. Linux es gratuito y funciona bien para muchos usos, pero no con todos los juegos.",
+      "osLicense": "¿Quién aporta la licencia?",
+      "osLicenseHelp": "La licencia de Windows se paga aparte. Indícalo si ya tienes una.",
+      "osInstall": "¿Debe instalarlo el montador?",
+      "software": "Programas que hay que instalar",
+      "softwareHelp": "Texto libre: navegador, ofimática, tienda de juegos, controladores… El montador puede cobrarlo.",
+      "otherRequests": "Algo más que señalar"
+    },
+    "peripherals": {
+      "title": "Periféricos",
+      "intro": "Pantallas, teclado, ratón y lo demás. Di claramente si no quieres ninguno: cambia mucho el presupuesto.",
+      "noPeripherals": "No quiero ningún periférico",
+      "noPeripheralsHelp": "Márcalo si ya lo tienes todo o si los comprarás en otro sitio.",
+      "list": "¿Qué periféricos quieres?",
+      "screens": "Pantallas",
+      "screensHelp": "Indica el tamaño, la resolución y la frecuencia que quieres. Para dos pantallas, añade la segunda.",
+      "screenSize": "Diagonal (pulgadas)",
+      "screenResolution": "Resolución",
+      "screenRefresh": "Frecuencia de refresco",
+      "notes": "Detalles de los otros periféricos",
+      "notesHelp": "Por ejemplo: teclado mecánico, ratón inalámbrico, webcam 1080p."
+    }
+  },
+  "questionnaire": {
+    "options": {
+      "usages": {
+        "gaming": "Videojuegos",
+        "video": "Edición de vídeo y foto",
+        "3d": "3D y creación",
+        "office": "Ofimática e internet",
+        "studies": "Estudios",
+        "coding": "Programación",
+        "streaming": "Streaming",
+        "other": "Otro"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)"
+      },
+      "refreshRates": {
+        "60": "60 Hz",
+        "144": "144 Hz",
+        "165": "165 Hz o más"
+      },
+      "cpuLevels": {
+        "basic": "Básico",
+        "intermediate": "Intermedio",
+        "high": "Alto",
+        "veryHigh": "Muy alto"
+      },
+      "gpuLevels": {
+        "none": "Sin tarjeta dedicada",
+        "entry": "Gama de entrada",
+        "mid": "Gama media",
+        "high": "Gama alta",
+        "veryHigh": "Muy alta gama"
+      },
+      "ramSizes": {
+        "8": "8 GB",
+        "16": "16 GB",
+        "32": "32 GB",
+        "64": "64 GB"
+      },
+      "storageTypes": {
+        "ssdFast": "SSD rápido (NVMe)",
+        "ssdStandard": "SSD estándar (SATA)",
+        "hdd": "Disco duro (almacenamiento masivo)"
+      },
+      "storageSizes": {
+        "500": "500 GB",
+        "1000": "1 TB",
+        "2000": "2 TB",
+        "4000": "4 TB"
+      },
+      "yesNoUnknown": {
+        "yes": "Sí",
+        "no": "No"
+      },
+      "coolingLevels": {
+        "standard": "Estándar",
+        "quiet": "Silencioso",
+        "performance": "Alto rendimiento"
+      },
+      "coolingTypes": {
+        "air": "Disipador de aire",
+        "water": "Refrigeración líquida",
+        "indifferent": "Me da igual"
+      },
+      "caseSizes": {
+        "mini": "Mini",
+        "mid": "Mediana",
+        "full": "Grande"
+      },
+      "caseStyles": {
+        "sober": "Sobrio",
+        "gaming": "Gaming",
+        "indifferent": "Me da igual"
+      },
+      "yesNoIndifferent": {
+        "yes": "Sí",
+        "no": "No",
+        "indifferent": "Me da igual"
+      },
+      "noiseLevels": {
+        "silent": "Lo más silencioso posible",
+        "balanced": "Equilibrado",
+        "indifferent": "Da igual"
+      },
+      "wireless": {
+        "wifi": "Wi-Fi",
+        "bluetooth": "Bluetooth"
+      },
+      "usbCounts": {
+        "few": "Pocos (4 a 6)",
+        "standard": "Estándar (6 a 8)",
+        "many": "Muchos (8 o más)"
+      },
+      "osSystems": {
+        "win11": "Windows 11",
+        "win10": "Windows 10",
+        "linux": "Linux",
+        "other": "Otro sistema"
+      },
+      "osLicenses": {
+        "me": "Ya tengo licencia",
+        "builder": "La aporta el montador"
+      },
+      "peripherals": {
+        "monitor": "Pantalla",
+        "keyboard": "Teclado",
+        "mouse": "Ratón",
+        "headset": "Auriculares o micrófono",
+        "webcam": "Webcam",
+        "speakers": "Altavoces",
+        "pad": "Alfombrilla",
+        "controller": "Mando",
+        "ups": "SAI (protección eléctrica)",
+        "other": "Otro"
+      }
+    }
+  },
+  "presets": {
+    "office": {
+      "name": "Ofimática e internet",
+      "summary": "Navegar, trabajar y videollamadas. Silencioso, compacto y económico."
+    },
+    "gaming1080": {
+      "name": "Juegos 1080p",
+      "summary": "Juego en Full HD de 60 a 144 Hz sin gastar de más."
+    },
+    "gaming1440": {
+      "name": "Juegos 1440p",
+      "summary": "Juego en QHD con ajustes altos y margen para juegos exigentes."
+    },
+    "creation": {
+      "name": "Creación y vídeo",
+      "summary": "Edición de vídeo, 3D y foto: la memoria y la refrigeración son lo más importante."
+    },
+    "coding": {
+      "name": "Programación",
+      "summary": "Muchas herramientas y contenedores abiertos a la vez, con fiabilidad y poco ruido."
+    },
+    "streaming": {
+      "name": "Streaming y juegos",
+      "summary": "Jugar y emitir a la vez sin perder imágenes."
+    },
+    "hardwareWarning": "Horquilla indicativa: los precios del material varían. El montador te dará un presupuesto preciso."
+  },
+  "brief": {
+    "subtitle": "Pliego de condiciones para entregar a un montador de PC o a una tienda",
+    "description": "Responde a unas preguntas sencillas sobre lo que haces con el ordenador. Obtendrás una ficha clara para entregar a tu montador o a tu tienda."
+  },
+  "document": {
+    "title": "Pliego de condiciones — PC de sobremesa",
+    "subtitle": "Pliego de condiciones para entregar a un montador de PC o a una tienda"
+  }
+}

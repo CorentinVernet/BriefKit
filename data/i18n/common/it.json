@@ -47,12 +47,12 @@
     "factFree": "Gratuito",
     "factLocal": "Le tue risposte restano nel browser",
     "factNoAccount": "Senza account",
-    "howStep1Text": "Attività, obiettivi, pagine, funzionalità, design, budget: domande semplici, con un aiuto su ogni punto tecnico.",
+    "howStep1Text": "Uso, funzionalità, design, budget: domande semplici, con un aiuto su ogni punto tecnico.",
     "howStep1Title": "Descrivi il tuo progetto",
     "howStep2Text": "Un documento curato in PDF o su carta, con sezioni numerate e i punti ancora da definire con il fornitore.",
     "howStep2Title": "Ottieni un capitolato completo",
     "howStep3Text": "Risparmia tempo e risponde con un preventivo adatto, usando i propri strumenti, prezzi e tempi.",
-    "howStep3Title": "Consegnalo a chi realizza siti web",
+    "howStep3Title": "Consegnalo a un professionista",
     "howTitle": "Come funziona",
     "lead": "Ogni capitolato è un breve questionario. Ottieni un documento chiaro e redatto da consegnare a un professionista, così ogni preventivo risponde alla stessa richiesta.",
     "noBriefs": "Al momento non è disponibile alcun capitolato.",
@@ -89,7 +89,7 @@
     "unicodeTitle": "Alcuni caratteri non appariranno nel PDF"
   },
   "presets": {
-    "chooseFirst": "Scegli un tipo di sito qui sopra per vedere la stima corrispondente.",
+    "chooseFirst": "Scegli un punto di partenza qui sopra per vedere la stima corrispondente.",
     "provisionalBadge": "Stima provvisoria",
     "range": "Fascia stimata: da {min} a {max}",
     "room": "Per un {name}: circa da {min} a {max}, tutto incluso come ordine di grandezza.",
@@ -158,18 +158,18 @@
       "title": "Altro"
     },
     "schedule": {
-      "amount": "Quale budget puoi dedicare alla creazione del sito?",
+      "amount": "Quale budget puoi dedicare al tuo progetto?",
       "amountHelp": "Sposta il cursore o inserisci un importo. Se non lo sai, spunta «Nessun budget massimo» e il fornitore proporrà opzioni. Gli importi sono ordini di grandezza, IVA non specificata.",
       "flexibility": "Questo budget è flessibile?",
       "flexibilityHelp": "Essere onesti aiuta: un fornitore può proporre fasi (una prima versione ora, miglioramenti dopo) quando il budget è stretto.",
       "intro": "Un ordine di grandezza e una data desiderata aiutano a ottenere preventivi adatti.",
-      "monthly": "Quale budget mensile puoi dedicare a hosting e manutenzione?",
-      "monthlyHelp": "Hosting e manutenzione si pagano ogni mese o ogni anno. Un sito senza manutenzione invecchia male.",
+      "monthly": "Quale budget mensile puoi dedicare alla manutenzione e ai servizi?",
+      "monthlyHelp": "Manutenzione, abbonamenti e servizi si pagano ogni mese o ogni anno. Un progetto senza manutenzione invecchia male.",
       "sections": {
         "money": "Budget",
         "timing": "Tempi"
       },
-      "targetDate": "Per quando vorresti che il sito fosse online?",
+      "targetDate": "Per quando vorresti che il progetto fosse completato?",
       "targetDateHelp": "Un mese, una stagione, un evento. Una data precisa aiuta a pianificare e un fornitore può dirti subito se è realistica.",
       "title": "Budget e tempi",
       "urgency": "Quanto è urgente?",

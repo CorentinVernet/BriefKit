@@ -47,12 +47,12 @@
     "factFree": "Gratis",
     "factLocal": "Tus respuestas se quedan en tu navegador",
     "factNoAccount": "Sin cuenta",
-    "howStep1Text": "Actividad, objetivos, páginas, funcionalidades, diseño, presupuesto: preguntas sencillas, con ayuda en cada punto técnico.",
+    "howStep1Text": "Uso, funcionalidades, diseño, presupuesto: preguntas sencillas, con ayuda en cada punto técnico.",
     "howStep1Title": "Describe tu proyecto",
     "howStep2Text": "Un documento cuidado en PDF o en papel, con secciones numeradas y los puntos que aún debes decidir con tu proveedor.",
     "howStep2Title": "Obtén un pliego completo",
     "howStep3Text": "Gana tiempo y responde con un presupuesto ajustado, con sus propias herramientas, tarifas y plazos.",
-    "howStep3Title": "Entrégalo a un creador de páginas web",
+    "howStep3Title": "Entrégalo a un profesional",
     "howTitle": "Cómo funciona",
     "lead": "Cada pliego es un cuestionario breve. Obtiene un documento claro y redactado para entregar a un profesional, de modo que cada presupuesto responda a la misma solicitud.",
     "noBriefs": "Ahora mismo no hay ningún pliego disponible.",
@@ -89,7 +89,7 @@
     "unicodeTitle": "Algunos caracteres no aparecerán en el PDF"
   },
   "presets": {
-    "chooseFirst": "Elige un tipo de sitio arriba para ver la estimación correspondiente.",
+    "chooseFirst": "Elige un punto de partida arriba para ver la estimación correspondiente.",
     "provisionalBadge": "Estimación provisional",
     "range": "Rango estimado: de {min} a {max}",
     "room": "Para un {name}: unos {min} a {max}, todo incluido como orden de magnitud.",
@@ -158,18 +158,18 @@
       "title": "Algo más"
     },
     "schedule": {
-      "amount": "¿Qué presupuesto puedes dedicar a la creación del sitio?",
+      "amount": "¿Qué presupuesto puedes dedicar a tu proyecto?",
       "amountHelp": "Mueve el cursor o escribe un importe. Si no lo sabes, marca «Sin presupuesto máximo» y el proveedor propondrá opciones. Los importes son órdenes de magnitud, IVA no especificado.",
       "flexibility": "¿Es flexible este presupuesto?",
       "flexibilityHelp": "Ser honesto ayuda: un proveedor puede proponer fases (una primera versión ahora, mejoras después) cuando el presupuesto es ajustado.",
       "intro": "Un orden de magnitud y una fecha deseada ayudan a obtener presupuestos ajustados.",
-      "monthly": "¿Qué presupuesto mensual puedes dedicar al alojamiento y al mantenimiento?",
-      "monthlyHelp": "El alojamiento y el mantenimiento se pagan cada mes o cada año. Un sitio sin mantenimiento envejece mal.",
+      "monthly": "¿Qué presupuesto mensual puedes dedicar al mantenimiento y a los servicios?",
+      "monthlyHelp": "El mantenimiento, las suscripciones y los servicios se pagan cada mes o cada año. Un proyecto sin mantenimiento envejece mal.",
       "sections": {
         "money": "Presupuesto",
         "timing": "Plazos"
       },
-      "targetDate": "¿Para cuándo te gustaría que el sitio estuviera en línea?",
+      "targetDate": "¿Para cuándo te gustaría que el proyecto estuviera terminado?",
       "targetDateHelp": "Un mes, una temporada, un evento. Una fecha precisa ayuda a planificar, y un proveedor puede decirte enseguida si es realista.",
       "title": "Presupuesto y plazo",
       "urgency": "¿Qué urgencia hay?",

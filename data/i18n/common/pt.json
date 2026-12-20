@@ -47,12 +47,12 @@
     "factFree": "Gratuito",
     "factLocal": "As suas respostas ficam no seu navegador",
     "factNoAccount": "Sem conta",
-    "howStep1Text": "Atividade, objetivos, páginas, funcionalidades, design, orçamento: perguntas simples, com ajuda em cada ponto técnico.",
+    "howStep1Text": "Uso, funcionalidades, design, orçamento: perguntas simples, com ajuda em cada ponto técnico.",
     "howStep1Title": "Descreva o seu projeto",
     "howStep2Text": "Um documento cuidado em PDF ou em papel, com secções numeradas e os pontos ainda a decidir com o prestador.",
     "howStep2Title": "Receba um caderno completo",
     "howStep3Text": "Ganha tempo e responde com um orçamento adequado, usando as suas próprias ferramentas, preços e prazos.",
-    "howStep3Title": "Entregue-o a quem cria sites",
+    "howStep3Title": "Entregue-o a um profissional",
     "howTitle": "Como funciona",
     "lead": "Cada caderno é um questionário curto. Obtém um documento claro e redigido para entregar a um profissional, para que cada orçamento responda ao mesmo pedido.",
     "noBriefs": "Neste momento não há nenhum caderno disponível.",
@@ -89,7 +89,7 @@
     "unicodeTitle": "Alguns caracteres não vão aparecer no PDF"
   },
   "presets": {
-    "chooseFirst": "Escolha um tipo de site acima para ver a estimativa correspondente.",
+    "chooseFirst": "Escolha um ponto de partida acima para ver a estimativa correspondente.",
     "provisionalBadge": "Estimativa provisória",
     "range": "Intervalo estimado: de {min} a {max}",
     "room": "Para um {name}: cerca de {min} a {max}, tudo incluído como ordem de grandeza.",
@@ -158,18 +158,18 @@
       "title": "Mais alguma coisa"
     },
     "schedule": {
-      "amount": "Que orçamento pode dedicar à criação do site?",
+      "amount": "Que orçamento pode dedicar ao seu projeto?",
       "amountHelp": "Mova o cursor ou introduza um valor. Se não sabe, assinale «Sem orçamento máximo» e o prestador proporá opções. Os valores são ordens de grandeza, com IVA não especificado.",
       "flexibility": "Este orçamento é flexível?",
       "flexibilityHelp": "Ser honesto ajuda: um prestador pode propor fases (uma primeira versão agora, melhorias depois) quando o orçamento é apertado.",
       "intro": "Uma ordem de grandeza e uma data desejada ajudam a obter orçamentos adequados.",
-      "monthly": "Que orçamento mensal pode dedicar ao alojamento e à manutenção?",
-      "monthlyHelp": "O alojamento e a manutenção pagam-se todos os meses ou todos os anos. Um site sem manutenção envelhece mal.",
+      "monthly": "Que orçamento mensal pode dedicar à manutenção e aos serviços?",
+      "monthlyHelp": "A manutenção, as subscrições e os serviços pagam-se todos os meses ou todos os anos. Um projeto sem manutenção envelhece mal.",
       "sections": {
         "money": "Orçamento",
         "timing": "Prazos"
       },
-      "targetDate": "Para quando gostaria que o site estivesse online?",
+      "targetDate": "Para quando gostaria que o projeto estivesse concluído?",
       "targetDateHelp": "Um mês, uma estação, um evento. Uma data precisa ajuda a planear, e um prestador pode dizer-lhe logo se é realista.",
       "title": "Orçamento e prazo",
       "urgency": "Qual é a urgência?",

@@ -1,0 +1,392 @@
+{
+  "steps": {
+    "project": {
+      "title": "O seu projeto",
+      "intro": "O que faz, o que quer alcançar e a quem se dirige o site.",
+      "sections": {
+        "context": "A sua atividade",
+        "existing": "Site atual e concorrentes"
+      },
+      "activity": "A sua atividade, numa frase",
+      "activityHelp": "Por exemplo: «Padaria de bairro em Annecy» ou «Contabilista independente para pequenas empresas». O prestador tem de compreender o seu negócio numa linha.",
+      "description": "Em que consiste o seu projeto?",
+      "descriptionHelp": "A história do projeto, o que falta hoje, o que espera do site. Duas ou três frases bastam; este texto será o ponto de partida do caderno de encargos.",
+      "goals": "O que deve o site permitir?",
+      "goalsHelp": "Pode assinalar vários. Estes objetivos tornam-se a secção «Objetivos» do caderno de encargos, para que o prestador saiba no que trabalhar.",
+      "audience": "A quem se dirige o site?",
+      "audienceHelp": "Idade, local, hábitos, expectativas. Um site para clientes do bairro e um site para profissionais de outro lugar não se constroem da mesma forma.",
+      "isRedesign": "É um site novo ou uma reformulação?",
+      "currentUrl": "Endereço do site atual",
+      "currentUrlHelp": "O endereço completo, começando por https://. Se já não o tem, deixe vazio.",
+      "currentProblems": "O que está mal no site atual?",
+      "currentProblemsHelp": "Demasiado lento, ilegível no telemóvel, desatualizado, impossível de atualizar, sem contactos… Enumerar os problemas evita repeti-los.",
+      "competitors": "Que concorrentes tem em mente?",
+      "competitorsHelp": "Diferente dos sites de inspiração mais adiante: aqui trata-se de saber com quem se compara e o que fazem melhor ou pior. Dois ou três nomes bastam."
+    },
+    "preset": {
+      "title": "Tipo de site",
+      "intro": "Escolha um ponto de partida: só preenche as perguntas a que ainda não respondeu.",
+      "choice": "Que tipo está mais próximo do seu projeto?",
+      "help": "Escolher um tipo pré-preenche as páginas que normalmente o acompanham. Nada fica bloqueado: pode alterar cada resposta nos passos seguintes.",
+      "budgetReference": "O intervalo mostrado ao lado de cada tipo é uma ordem de grandeza para o mercado francês. É uma estimativa provisória, a confirmar com um orçamento."
+    },
+    "pages": {
+      "title": "Páginas e funcionalidades",
+      "intro": "O que o site tem de fazer. Acrescente as suas páginas se faltar alguma na lista.",
+      "sections": {
+        "structure": "Páginas",
+        "features": "Funcionalidades",
+        "shop": "Loja online"
+      },
+      "pages": "De que páginas precisa?",
+      "pagesHelp": "Assinale o que precisa. Um site com menos páginas é mais barato e mais claro; uma página pode sempre acrescentar-se depois.",
+      "otherPage": "Falta uma página na lista?",
+      "otherPageHelp": "Nomeie-a aqui, uma página por linha se necessário. O prestador irá colocá-la na estrutura.",
+      "features": "De que funcionalidades precisa?",
+      "featuresHelp": "Aparecem perguntas complementares abaixo para cada funcionalidade assinalada. Uma funcionalidade não assinalada não faz parte do caderno de encargos.",
+      "formFields": "Que campos deve ter o formulário?",
+      "formFieldsHelp": "Nome, e-mail, mensagem, telefone, data pretendida… Quanto mais simples o formulário, mais mensagens recebe.",
+      "bookingSystem": "Como deve funcionar a reserva?",
+      "bookingSystemHelp": "Uma ferramenta externa (Calendly, Planity, o seu programa de reservas) é muitas vezes mais rápida e barata do que um calendário feito por medida.",
+      "bookingPayment": "A reserva deve ser paga?",
+      "members": "O que deve conter a área de membros?",
+      "membersHelp": "Uma área de membros implica uma conta, uma palavra-passe e uma política de dados pessoais. Descreva o que os membros devem poder fazer.",
+      "newsletterTool": "Como deve funcionar a newsletter?",
+      "newsletterToolHelp": "Um serviço dedicado (Brevo, Mailchimp, MailerLite) gere o consentimento, o envio e a anulação da subscrição, como a lei exige.",
+      "languages": "Em que idiomas deve o site estar disponível?",
+      "languagesHelp": "Cada idioma adicional é conteúdo a escrever e a manter. A maioria dos pequenos sites só precisa de francês.",
+      "reviewsTool": "Como devem aparecer as opiniões dos clientes?",
+      "reviewsToolHelp": "As opiniões do Google atualizam-se sozinhas mas dependem do seu perfil Google. Os testemunhos escritos estão totalmente sob o seu controlo.",
+      "mapPlace": "Onde fica a sua atividade?",
+      "mapPlaceHelp": "O endereço ou a cidade, mostrados num mapa. Um serviço de mapas externo implica um pedido a terceiros: o prestador explicará o compromisso.",
+      "socialNetworks": "Que redes sociais devem ser ligadas?",
+      "socialNetworksHelp": "Apenas os perfis que usa realmente: um perfil vazio ou abandonado faz mais mal do que bem.",
+      "shopNotice": "Esta parte só aparece porque assinalou «pagamento online»: descreve a loja de que precisa.",
+      "productCount": "Quantos produtos terá a loja?",
+      "productCountHelp": "O número de produtos altera o trabalho: um catálogo pequeno pode ser feito à mão, um grande exige importações e categorias.",
+      "paymentMethods": "Como devem pagar os clientes?",
+      "paymentMethodsHelp": "O pagamento por cartão exige um prestador de pagamentos (Stripe, PayPal…) e um contrato com ele. A transferência e o pagamento no local exigem menos preparação.",
+      "shipping": "Como são entregues os produtos?",
+      "shippingHelp": "As regras de entrega (tarifas, zonas, prazos) fazem parte do orçamento: alteram o processo de compra e por vezes a administração.",
+      "stock": "A loja deve gerir stock?",
+      "stockHelp": "O controlo de stock evita vender um artigo esgotado. Torna a administração mais complexa e, por isso, o projeto maior.",
+      "shopNotes": "Mais alguma coisa sobre a loja?"
+    },
+    "design": {
+      "title": "Design e conteúdo",
+      "intro": "O aspeto do site e quem fornece os textos e as fotografias.",
+      "sections": {
+        "branding": "Identidade existente",
+        "style": "Estilo",
+        "content": "Textos e fotografias"
+      },
+      "hasLogo": "Já tem um logótipo?",
+      "hasLogoHelp": "Um logótipo vetorial (SVG, AI, PDF) é o ideal. Um JPEG encontrado num e-mail pode muitas vezes ser reutilizado, mas o prestador pode ter de o redesenhar.",
+      "hasBranding": "Tem um manual de identidade (cores, tipos de letra)?",
+      "hasBrandingHelp": "Um documento que descreve as cores e os tipos de letra a usar. Se não tem, um manual curto pode fazer parte do projeto.",
+      "colors": "Que cores quer, ou quer evitar?",
+      "colorsHelp": "Por exemplo: «verde e bege, sem vermelho». Uma referência precisa (uma paleta, uma cor de marca) ajuda mais do que uma impressão geral.",
+      "style": "Que estilo prefere?",
+      "styleHelp": "Sóbrio, moderno, caloroso, minimalista, baseado em fotografia: é uma direção, não uma garantia. O prestador mostrar-lhe-á uma proposta antes de construir.",
+      "inspirations": "Até três sites de que gosta",
+      "inspirationsHelp": "Endereços completos (https://). Acrescente uma nota curta sobre o que lhe agrada: a composição, as cores, o tom. São referências, nunca para copiar diretamente.",
+      "inspirationUrl": "Endereço do site",
+      "inspirationWhat": "O que lhe agrada?",
+      "textsBy": "Quem escreve os textos?",
+      "textsByHelp": "Textos escritos pelo prestador fazem parte do orçamento; os seus próprios textos são muitas vezes melhores para o seu negócio, mesmo que precisem de revisão.",
+      "photosBy": "Quem fornece as fotografias?",
+      "photosByHelp": "As fotografias de banco são gratuitas mas genéricas. As suas próprias fotografias, ou as de um fotógrafo, dão um rosto real ao site.",
+      "hasPhotos": "Tem fotografias prontas a usar?",
+      "hasPhotosHelp": "Fotografias grandes e nítidas (pelo menos 1500 px de largura) fazem a diferença. As fotografias de telemóvel servem se forem nítidas e bem iluminadas."
+    },
+    "technical": {
+      "title": "Escolhas técnicas",
+      "intro": "Nome de domínio, alojamento, manutenção, posicionamento. Há ajuda em cada ponto.",
+      "sections": {
+        "domain": "Nome de domínio e alojamento",
+        "maintenance": "Atualizações, manutenção e posicionamento",
+        "tools": "Ferramentas a ligar"
+      },
+      "securityNotice": "Nunca dê uma palavra-passe, um identificador ou uma chave API neste questionário, e nunca os envie por e-mail. O prestador indicará como transferir um acesso em segurança no momento certo.",
+      "hasDomain": "Já tem um nome de domínio?",
+      "hasDomainHelp": "Um nome de domínio é o seu endereço (por exemplo omeusite.pt). Aluga-se ao ano e pertence-lhe, nunca ao prestador.",
+      "domainName": "Que nome de domínio?",
+      "domainNameHelp": "Apenas o nome, sem https://. Se ainda não tem um, escreva o que gostaria; o prestador verificará a disponibilidade.",
+      "hosting": "Onde deve ser alojado o site?",
+      "hostingHelp": "O alojamento é um custo anual. Um alojamento no prestador ou num grande fornecedor é mais fácil de manter; um alojamento estático é barato e rápido, mas não serve para todos os sites.",
+      "emailHosting": "E os seus endereços de e-mail?",
+      "emailHostingHelp": "O correio é separado do site. Manter as caixas atuais é normalmente o mais simples; mudar de prestador implica migrar todas as caixas.",
+      "updatesBy": "Quem atualizará o site?",
+      "updatesByHelp": "Atualizar é mudar um texto, acrescentar uma notícia, publicar um produto. Um site que não pode alterar sozinho torna-se caro.",
+      "maintenance": "Que manutenção espera?",
+      "maintenanceHelp": "As atualizações de segurança e as cópias de segurança são o mínimo. Pergunte o que acontece se o site falhar ou for atacado.",
+      "seoNeeded": "O que espera do posicionamento nos motores de busca?",
+      "seoNeededHelp": "Aparecer nos resultados depende dos conteúdos, da qualidade técnica e do tempo. Seja realista: a pesquisa local é alcançável, ser primeiro num tema amplo é um trabalho longo.",
+      "accessibility": "E a acessibilidade?",
+      "accessibilityHelp": "Um site acessível funciona para todos, incluindo quem usa o teclado ou amplia o ecrã. É também uma obrigação legal para algumas organizações.",
+      "noSecretsNotice": "Indique apenas as ferramentas de que precisa. Não cole aqui identificadores, chaves API nem dados bancários.",
+      "tools": "Que ferramentas devem ser ligadas?",
+      "toolsHelp": "Estatísticas de audiência, ferramenta de reservas, serviço de newsletter… Cada ferramenta é uma conta sua, normalmente paga ao mês.",
+      "toolsDetails": "Detalhes das ferramentas a ligar",
+      "toolsDetailsHelp": "Nomes, contas atuais, o que a ligação deve permitir. Nunca escreva aqui uma palavra-passe nem uma chave API."
+    }
+  },
+  "questionnaire": {
+    "options": {
+      "goals": {
+        "inform": "Informar sobre a minha atividade",
+        "sell": "Vender online",
+        "leads": "Receber mais pedidos",
+        "book": "Aceitar reservas",
+        "recruit": "Recrutar",
+        "image": "Cuidar da minha imagem profissional",
+        "community": "Reunir uma comunidade",
+        "publish": "Publicar conteúdo com regularidade",
+        "other": "Outra coisa"
+      },
+      "siteOrigin": {
+        "new": "Um site novo",
+        "redesign": "A reformulação de um site existente"
+      },
+      "pages": {
+        "home": "Início",
+        "about": "Sobre nós",
+        "services": "Serviços ou oferta",
+        "portfolio": "Portfólio ou galeria",
+        "blog": "Blogue ou notícias",
+        "shop": "Loja",
+        "booking": "Reservas",
+        "events": "Eventos",
+        "members": "Área de membros",
+        "faq": "Perguntas frequentes",
+        "legal": "Informações legais e privacidade",
+        "contact": "Contacto"
+      },
+      "features": {
+        "form": "Um formulário de contacto",
+        "booking": "Reserva online",
+        "payment": "Pagamento online",
+        "members": "Uma área de membros",
+        "newsletter": "Uma newsletter",
+        "multilingual": "Vários idiomas",
+        "search": "Uma pesquisa",
+        "map": "Um mapa",
+        "reviews": "Opiniões de clientes",
+        "social": "Redes sociais"
+      },
+      "bookingSystems": {
+        "external": "Uma ferramenta externa (Calendly, Planity…)",
+        "builtin": "Integrada no site"
+      },
+      "paymentTypes": {
+        "online": "Pagamento online",
+        "onsite": "Pagamento no local",
+        "none": "Sem pagamento"
+      },
+      "memberAccess": {
+        "downloads": "Transferências ou documentos",
+        "training": "Formação online",
+        "community": "Uma comunidade privada",
+        "admin": "Uma área de administração privada"
+      },
+      "newsletterTools": {
+        "external": "Um serviço de newsletter (Brevo, Mailchimp…)",
+        "builtin": "Integrada no site"
+      },
+      "siteLanguages": {
+        "fr": "Francês",
+        "en": "Inglês",
+        "es": "Espanhol",
+        "de": "Alemão",
+        "it": "Italiano",
+        "pt": "Português"
+      },
+      "reviewsTools": {
+        "google": "Opiniões do Google",
+        "builtin": "Testemunhos que eu forneço",
+        "both": "Ambos"
+      },
+      "socialNetworks": {
+        "facebook": "Facebook",
+        "instagram": "Instagram",
+        "linkedin": "LinkedIn",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "x": "X (Twitter)",
+        "pinterest": "Pinterest"
+      },
+      "productCounts": {
+        "1-10": "De 1 a 10 produtos",
+        "11-50": "De 11 a 50 produtos",
+        "51-200": "De 51 a 200 produtos",
+        "200+": "Mais de 200 produtos"
+      },
+      "paymentMethods": {
+        "card": "Cartão bancário",
+        "paypal": "PayPal",
+        "transfer": "Transferência bancária",
+        "onsite": "Pagamento no local ou na entrega"
+      },
+      "shippingMethods": {
+        "pickup": "Recolha no local",
+        "parcel": "Envio por encomenda",
+        "carrier": "Transportadora",
+        "none": "Sem entrega (produtos digitais)"
+      },
+      "stockManaged": {
+        "yes": "Sim, o stock é gerido",
+        "no": "Não, sempre disponível"
+      },
+      "yesNoCreate": {
+        "yes": "Sim, já tenho",
+        "no": "Não, não tenho",
+        "create": "Gostaria que fosse criado"
+      },
+      "yesNo": {
+        "yes": "Sim",
+        "no": "Não"
+      },
+      "styles": {
+        "sober": "Sóbrio e clássico",
+        "modern": "Moderno e colorido",
+        "warm": "Caloroso e acolhedor",
+        "minimal": "Minimalista e arejado",
+        "photo": "Baseado em fotografia"
+      },
+      "contentProviders": {
+        "me": "Forneço-os eu",
+        "provider": "O prestador escreve-os",
+        "together": "Juntos, com os meus elementos"
+      },
+      "photoProviders": {
+        "me": "Forneço-as eu",
+        "provider": "O prestador procura-as",
+        "together": "Juntos, com a minha seleção"
+      },
+      "photoQuality": {
+        "professional": "Fotografias profissionais, prontas a usar",
+        "amateur": "Fotografias tiradas por mim, a melhorar",
+        "none": "Nenhuma fotografia por agora"
+      },
+      "domainStatus": {
+        "yes": "Sim, é meu",
+        "wanted": "Não, quero obter um"
+      },
+      "hostings": {
+        "provider": "O alojamento do meu prestador",
+        "cloudflare": "Cloudflare",
+        "ovh": "OVHcloud",
+        "other": "Outro alojamento"
+      },
+      "emailHostings": {
+        "keep": "Manter as caixas atuais",
+        "provider": "Caixas no prestador (@meudominio)",
+        "es": "Um serviço de correio externo"
+      },
+      "updaters": {
+        "me": "Eu mesmo",
+        "provider": "O meu prestador, a pedido",
+        "employee": "Alguém da minha equipa"
+      },
+      "maintenanceLevels": {
+        "none": "Nenhuma",
+        "security": "Segurança e cópias de segurança",
+        "full": "Manutenção completa (atualizações, correções, pequenas alterações)"
+      },
+      "seoLevels": {
+        "necessary": "Que o site seja encontrado, apenas isso",
+        "local": "Pesquisa local (clientes próximos)",
+        "ambitious": "Estratégia de posicionamento ambiciosa (conteúdos, palavras-chave)"
+      },
+      "accessibilityLevels": {
+        "standard": "Boas práticas por defeito (WCAG AA)",
+        "strong": "Exigência forte (serviço público, associação)"
+      },
+      "tools": {
+        "analytics": "Estatísticas de audiência (respeitadoras da privacidade)",
+        "search-console": "Consola de pesquisa",
+        "booking": "Uma ferramenta de reservas",
+        "newsletter": "Um serviço de newsletter",
+        "payment": "Um serviço de pagamento",
+        "crm": "Uma base de clientes (CRM)",
+        "accounting": "Um programa de contabilidade"
+      }
+    }
+  },
+  "document": {
+    "sections": {
+      "context": {
+        "title": "Contexto"
+      },
+      "objectives": {
+        "title": "Objetivos"
+      },
+      "audience": {
+        "title": "Público-alvo"
+      },
+      "scope": {
+        "title": "Âmbito funcional"
+      },
+      "shop": {
+        "title": "Loja online"
+      },
+      "structure": {
+        "title": "Estrutura do site"
+      },
+      "design": {
+        "title": "Design"
+      },
+      "content": {
+        "title": "Conteúdos"
+      },
+      "technical": {
+        "title": "Requisitos técnicos"
+      },
+      "budget": {
+        "title": "Orçamento"
+      },
+      "schedule": {
+        "title": "Calendarização"
+      },
+      "remarks": {
+        "title": "Observações"
+      }
+    },
+    "title": "Caderno de encargos — site web",
+    "subtitle": "Caderno de encargos para entregar a quem cria sites"
+  },
+  "presets": {
+    "one-page": {
+      "name": "Site de uma página",
+      "summary": "Uma única página que apresenta o essencial: a atividade, a oferta e o contacto."
+    },
+    "showcase": {
+      "name": "Site de apresentação",
+      "summary": "Várias páginas que apresentam a atividade, os seus serviços e como contactar."
+    },
+    "portfolio": {
+      "name": "Portfólio",
+      "summary": "Uma galeria dos seus trabalhos, com uma página por projeto ou por série."
+    },
+    "blog": {
+      "name": "Blogue",
+      "summary": "Artigos regulares, organizados por data e por tema."
+    },
+    "shop": {
+      "name": "Loja online",
+      "summary": "Um catálogo, um carrinho e pagamento online: o projeto mais exigente."
+    },
+    "booking": {
+      "name": "Site de reservas",
+      "summary": "Um calendário para reservar uma faixa horária, com confirmação e lembretes."
+    },
+    "association": {
+      "name": "Site de associação",
+      "summary": "Apresentar a associação, os seus eventos e os seus membros, e recolher inscrições."
+    }
+  },
+  "brief": {
+    "subtitle": "Caderno de encargos para entregar a quem cria sites",
+    "description": "Responda a algumas perguntas simples sobre o seu projeto. Recebe um caderno de encargos claro para entregar a quem cria sites, para que cada orçamento parta do mesmo pedido."
+  }
+}

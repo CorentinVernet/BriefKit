@@ -1,0 +1,243 @@
+{
+  "steps": {
+    "usage": {
+      "title": "What do you use your PC for?",
+      "intro": "Most people have one main use and a few secondary ones. Start with the main one.",
+      "primary": "Main use",
+      "primaryHelp": "The use that matters most to you: it guides the overall level of the PC.",
+      "secondary": "Other uses (several allowed)",
+      "otherUsage": "Which other use?",
+      "games": "Games you play, or types of games",
+      "gamesHelp": "A few titles or genres are enough: it tells the builder whether you need high frame rates or a lot of graphics memory.",
+      "gamingResolution": "Resolution you play at",
+      "gamingResolutionHelp": "Use the resolution of your monitor, not the one you dream about. It has a big effect on the graphics card level.",
+      "gamingRefresh": "Refresh rate you want",
+      "gamingRefreshHelp": "60 Hz is standard, 144 Hz is smoother for fast games. Choose \"I don't know\" if you are unsure.",
+      "creationSoftware": "Software you use (or plan to use)",
+      "creationSoftwareHelp": "For example Premiere Pro, DaVinci Resolve, Blender or Photoshop: it shows where the power is needed.",
+      "streamingPlatform": "Where do you stream, and with what?"
+    },
+    "preset": {
+      "title": "A starting point",
+      "intro": "These ranges are a guide, not a quote. Every choice can be changed in the next step.",
+      "choice": "Which profile is closest to your needs?",
+      "help": "Pick the closest profile. Everything stays editable, and the builder will adjust it anyway."
+    },
+    "customize": {
+      "title": "What should the PC do for you?",
+      "intro": "Nothing here is a component reference: these are needs the builder turns into parts. Change anything you like.",
+      "performance": "Performance",
+      "cpuLevel": "Processor level",
+      "cpuLevelHelp": "Basic: office and web. Intermediate: comfortable multitasking. High: heavy software. Very high: the most demanding work.",
+      "gpuLevel": "Graphics card level",
+      "gpuLevelHelp": "No dedicated card is fine for office work. Gaming and 3D need more. High and very high are for 1440p or 4K.",
+      "ram": "Memory (RAM)",
+      "ramHelp": "16 GB covers most uses. 32 GB helps with video editing, 3D, many browser tabs and virtual machines.",
+      "storage": "Storage",
+      "storageType": "Storage type",
+      "storageTypeHelp": "A fast SSD shortens start-up and loading times. A standard SSD costs less. A hard drive is only worth it for bulk archives.",
+      "storageCapacity": "Total capacity",
+      "extraDrives": "Room for extra drives later?",
+      "extraDrivesHelp": "If you plan to add disks in a few years, the case and motherboard need free slots.",
+      "cooling": "Cooling",
+      "coolingLevel": "Cooling level",
+      "coolingLevelHelp": "Standard cooling suits most PCs. Performance cooling keeps a powerful PC quieter under load.",
+      "coolingType": "Air or water?",
+      "coolingTypeHelp": "Air cooling is simpler and lasts longer. Water cooling can be quieter with very powerful processors.",
+      "case": "Case and noise",
+      "caseSize": "Case size",
+      "caseSizeHelp": "Mini: small footprint. Mid: the usual choice. Full: more room for big graphics cards and disks.",
+      "caseStyle": "Style",
+      "rgb": "RGB lighting",
+      "rgbHelp": "Purely decorative: it changes nothing about performance.",
+      "glassPanel": "Glass side panel",
+      "noiseLevel": "How quiet should it be?",
+      "noiseLevelHelp": "Silence costs a little more: better fans and a quieter case. \"Does not matter\" can save money.",
+      "connectivity": "Connections",
+      "wireless": "Wireless connections",
+      "wirelessHelp": "Wi-Fi and Bluetooth can be built into the motherboard or added with a card or a USB key.",
+      "usbCount": "How many USB ports?",
+      "usbCountHelp": "Count what you plug in: keyboard, mouse, phone, external disk, printer, headset.",
+      "cardReader": "Memory card reader",
+      "upgradable": "Upgrade it later?",
+      "upgradableHelp": "An easy upgrade path means a slightly more expensive motherboard and power supply, but cheaper upgrades later.",
+      "softwareSection": "System and software",
+      "osSystem": "Operating system",
+      "osSystemHelp": "Windows 11 is the current version. Linux is free and works well for many uses, but not for every game.",
+      "osLicense": "Who provides the licence?",
+      "osLicenseHelp": "A Windows licence is paid separately. Say so if you already own one.",
+      "osInstall": "Should the builder install it?",
+      "software": "Software to install",
+      "softwareHelp": "Plain text: browser, office suite, game launcher, drivers… The builder may charge for this.",
+      "otherRequests": "Anything else to mention"
+    },
+    "peripherals": {
+      "title": "Peripherals",
+      "intro": "Screens, keyboard, mouse and the rest. Say clearly if you need none: it changes the budget a lot.",
+      "noPeripherals": "I do not want any peripherals",
+      "noPeripheralsHelp": "Tick this if you already have everything, or if you will buy them elsewhere.",
+      "list": "Which peripherals do you want?",
+      "screens": "Screens",
+      "screensHelp": "Give the size, resolution and refresh rate you want. For two screens, add a second one.",
+      "screenSize": "Diagonal (inches)",
+      "screenResolution": "Resolution",
+      "screenRefresh": "Refresh rate",
+      "notes": "Details for the other peripherals",
+      "notesHelp": "For example: mechanical keyboard, wireless mouse, 1080p webcam."
+    }
+  },
+  "questionnaire": {
+    "options": {
+      "usages": {
+        "gaming": "Gaming",
+        "video": "Video and photo editing",
+        "3d": "3D and creation",
+        "office": "Office and internet",
+        "studies": "Studies",
+        "coding": "Programming",
+        "streaming": "Streaming",
+        "other": "Something else"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)"
+      },
+      "refreshRates": {
+        "60": "60 Hz",
+        "144": "144 Hz",
+        "165": "165 Hz or more"
+      },
+      "cpuLevels": {
+        "basic": "Basic",
+        "intermediate": "Intermediate",
+        "high": "High",
+        "veryHigh": "Very high"
+      },
+      "gpuLevels": {
+        "none": "No dedicated card",
+        "entry": "Entry level",
+        "mid": "Mid range",
+        "high": "High end",
+        "veryHigh": "Very high end"
+      },
+      "ramSizes": {
+        "8": "8 GB",
+        "16": "16 GB",
+        "32": "32 GB",
+        "64": "64 GB"
+      },
+      "storageTypes": {
+        "ssdFast": "Fast SSD (NVMe)",
+        "ssdStandard": "Standard SSD (SATA)",
+        "hdd": "Hard drive (bulk storage)"
+      },
+      "storageSizes": {
+        "500": "500 GB",
+        "1000": "1 TB",
+        "2000": "2 TB",
+        "4000": "4 TB"
+      },
+      "yesNoUnknown": {
+        "yes": "Yes",
+        "no": "No"
+      },
+      "coolingLevels": {
+        "standard": "Standard",
+        "quiet": "Silent",
+        "performance": "Performance"
+      },
+      "coolingTypes": {
+        "air": "Air cooling",
+        "water": "Water cooling",
+        "indifferent": "No preference"
+      },
+      "caseSizes": {
+        "mini": "Mini",
+        "mid": "Mid tower",
+        "full": "Full tower"
+      },
+      "caseStyles": {
+        "sober": "Sober",
+        "gaming": "Gamer",
+        "indifferent": "No preference"
+      },
+      "yesNoIndifferent": {
+        "yes": "Yes",
+        "no": "No",
+        "indifferent": "No preference"
+      },
+      "noiseLevels": {
+        "silent": "As silent as possible",
+        "balanced": "Balanced",
+        "indifferent": "Does not matter"
+      },
+      "wireless": {
+        "wifi": "Wi-Fi",
+        "bluetooth": "Bluetooth"
+      },
+      "usbCounts": {
+        "few": "A few (4 to 6)",
+        "standard": "Standard (6 to 8)",
+        "many": "Many (8 or more)"
+      },
+      "osSystems": {
+        "win11": "Windows 11",
+        "win10": "Windows 10",
+        "linux": "Linux",
+        "other": "Another system"
+      },
+      "osLicenses": {
+        "me": "I already have a licence",
+        "builder": "The builder provides it"
+      },
+      "peripherals": {
+        "monitor": "Screen",
+        "keyboard": "Keyboard",
+        "mouse": "Mouse",
+        "headset": "Headset or microphone",
+        "webcam": "Webcam",
+        "speakers": "Speakers",
+        "pad": "Mouse pad",
+        "controller": "Controller",
+        "ups": "UPS (power backup)",
+        "other": "Something else"
+      }
+    }
+  },
+  "presets": {
+    "office": {
+      "name": "Office and internet",
+      "summary": "Browsing, office work and video calls. Quiet, compact and cheap to run."
+    },
+    "gaming1080": {
+      "name": "Gaming 1080p",
+      "summary": "Full HD gaming from 60 to 144 Hz, without overspending."
+    },
+    "gaming1440": {
+      "name": "Gaming 1440p",
+      "summary": "QHD gaming on high settings, with room for heavy games."
+    },
+    "creation": {
+      "name": "Creation and video",
+      "summary": "Video editing, 3D and photo work: memory and cooling matter most."
+    },
+    "coding": {
+      "name": "Programming",
+      "summary": "Many tools and containers open at once, quietly and reliably."
+    },
+    "streaming": {
+      "name": "Streaming and gaming",
+      "summary": "Play and stream at the same time without dropping frames."
+    },
+    "hardwareWarning": "Indicative range: hardware prices vary. Your builder will give you a precise quote."
+  },
+  "brief": {
+    "subtitle": "Written brief to hand to a PC builder or shop",
+    "description": "Answer a few simple questions about what you do with your computer. You get a clear sheet to hand to your PC builder or local shop."
+  },
+  "document": {
+    "title": "PC build brief",
+    "subtitle": "Written brief to hand to a PC builder or shop"
+  }
+}

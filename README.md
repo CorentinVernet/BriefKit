@@ -3,9 +3,11 @@
 One static website that turns a short questionnaire into a **complete written
 brief** — a specification document you can hand to a professional.
 
-Today it hosts one demonstration brief. The two real ones — a **PC** build and a
-**website** project — arrive next. The architecture is built so a new brief is a
-folder of data, never a change to the engine.
+It hosts two real briefs — a **desktop PC** build (fixed configuration) and a
+**website** project — plus a hidden demonstration brief kept for engine tests.
+The visitor picks the brief that matches the project on the home page. The
+architecture is built so a new brief is a folder of data, never a change to the
+engine.
 
 The site sells nothing, uses **no AI** and sends **no data**: everything happens
 in the browser.
@@ -78,6 +80,20 @@ npm test         # routes, then a full boot in jsdom
 
 The dynamic accessibility pass (axe-core on each step) is phase 4.
 
+## Briefs
+
+| Id | Name | Source |
+|---|---|---|
+| `website` | Website brief | adapted from the former `BriefMyWebSite` questionnaire |
+| `pc` | PC build brief (desktop only) | adapted from the former `BriefMyPC` questionnaire |
+| `demo` | Demonstration brief, `draft` | engine test fixture, hidden from the home page |
+| `skeleton` | Skeleton brief, `draft` | copy target for a new brief |
+
+The two real briefs use the shared contact, budget/schedule and remarks steps.
+Their presets keep the indicative budget ranges supplied by the source
+repositories; the ranges stay marked provisional until a professional validates
+them. No price is invented.
+
 ## Rules the engine keeps
 
 - **Everything is data.** Adding a question, a section or a whole brief never
@@ -128,8 +144,8 @@ that address.
 
 - [x] Phase 0 — Scope and decisions (local notes, never pushed)
 - [x] Phase 1 — Socle: engine, routing, storage, i18n, exports, home page, checks
-- [ ] Phase 2 — The website brief
-- [ ] Phase 3 — The PC brief
+- [x] Phase 2 — The website brief
+- [x] Phase 3 — The PC brief (desktop only)
 - [ ] Phase 4 — Dynamic accessibility, PDF and Unicode, security, privacy
 - [ ] Phase 5 — Publication: README, About, legal pages, deployment
 - [ ] Phase 6 — Handover plan for the two previous sites
@@ -140,5 +156,6 @@ that address.
   the on-screen recap are the accessible alternatives.
 - Greek and Cyrillic characters are reported before the export instead of being
   rendered; the self-hosted Unicode font arrives in phase 4.
-- The demonstration brief carries **no budget range on purpose**: a price is
-  never invented.
+- The demonstration brief carries **no budget range on purpose**. The two real
+  briefs carry the indicative ranges of their source repositories; those ranges
+  are still marked provisional until a professional validates them.

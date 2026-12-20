@@ -1,0 +1,243 @@
+{
+  "steps": {
+    "usage": {
+      "title": "Wofür nutzt du deinen PC?",
+      "intro": "Die meisten haben eine Hauptnutzung und ein paar Nebennutzungen. Beginne mit der Hauptnutzung.",
+      "primary": "Hauptnutzung",
+      "primaryHelp": "Die wichtigste Nutzung für dich: sie bestimmt das allgemeine Niveau des PCs.",
+      "secondary": "Weitere Nutzungen (mehrere möglich)",
+      "otherUsage": "Welche andere Nutzung?",
+      "games": "Spiele oder Spielarten",
+      "gamesHelp": "Ein paar Titel oder Genres genügen: sie zeigen, ob Flüssigkeit oder Grafikspeicher wichtiger ist.",
+      "gamingResolution": "Auflösung, in der du spielst",
+      "gamingResolutionHelp": "Nenne die Auflösung deines Monitors, nicht die Wunschauflösung. Sie beeinflusst die Grafikkarte stark.",
+      "gamingRefresh": "Gewünschte Bildwiederholrate",
+      "gamingRefreshHelp": "60 Hz ist Standard, 144 Hz wirkt bei schnellen Spielen flüssiger. Wähle „Weiß nicht“, wenn du unsicher bist.",
+      "creationSoftware": "Verwendete (oder geplante) Programme",
+      "creationSoftwareHelp": "Zum Beispiel Premiere Pro, DaVinci Resolve, Blender oder Photoshop: sie zeigen, wo Leistung nötig ist.",
+      "streamingPlatform": "Wo und womit streamst du?"
+    },
+    "preset": {
+      "title": "Ein Startpunkt",
+      "intro": "Diese Spannen sind eine Orientierung, kein Angebot. Alles lässt sich im nächsten Schritt ändern.",
+      "choice": "Welches Profil passt am besten zu dir?",
+      "help": "Wähle das nächste Profil. Alles bleibt änderbar, und der PC-Bauer passt es ohnehin an."
+    },
+    "customize": {
+      "title": "Was soll der PC für dich tun?",
+      "intro": "Hier steht kein Bauteilname: das sind Bedürfnisse, die der PC-Bauer in Teile übersetzt. Ändere, was du willst.",
+      "performance": "Leistung",
+      "cpuLevel": "Prozessor-Niveau",
+      "cpuLevelHelp": "Einfach: Büro und Web. Mittel: bequemes Multitasking. Hoch: schwere Programme. Sehr hoch: die anspruchsvollsten Aufgaben.",
+      "gpuLevel": "Grafikkarten-Niveau",
+      "gpuLevelHelp": "Ohne eigene Karte reicht es für Büroarbeit. Spiele und 3D brauchen mehr. Hoch und sehr hoch zielen auf 1440p oder 4K.",
+      "ram": "Arbeitsspeicher (RAM)",
+      "ramHelp": "16 GB decken fast alles ab. 32 GB helfen bei Videoschnitt, 3D, vielen Tabs und virtuellen Maschinen.",
+      "storage": "Speicher",
+      "storageType": "Speicherart",
+      "storageTypeHelp": "Eine schnelle SSD verkürzt Start und Ladezeiten. Eine Standard-SSD kostet weniger. Eine Festplatte lohnt nur für große Archive.",
+      "storageCapacity": "Gesamtkapazität",
+      "extraDrives": "Platz für weitere Datenträger später?",
+      "extraDrivesHelp": "Wenn du in einigen Jahren Datenträger ergänzen willst, brauchen Gehäuse und Mainboard freie Plätze.",
+      "cooling": "Kühlung",
+      "coolingLevel": "Kühlungsniveau",
+      "coolingLevelHelp": "Standardkühlung reicht für fast alle PCs. Starke Kühlung hält einen kräftigen PC leiser.",
+      "coolingType": "Luft oder Wasser?",
+      "coolingTypeHelp": "Luftkühlung ist einfacher und hält länger. Wasserkühlung kann bei sehr starken Prozessoren leiser sein.",
+      "case": "Gehäuse und Geräusch",
+      "caseSize": "Gehäusegröße",
+      "caseSizeHelp": "Mini: wenig Platzbedarf. Mittel: die übliche Wahl. Groß: mehr Raum für große Karten und Datenträger.",
+      "caseStyle": "Stil",
+      "rgb": "RGB-Beleuchtung",
+      "rgbHelp": "Rein dekorativ: sie ändert die Leistung nicht.",
+      "glassPanel": "Glas-Seitenteil",
+      "noiseLevel": "Wie leise soll es sein?",
+      "noiseLevelHelp": "Ruhe kostet etwas mehr: bessere Lüfter und ein leiseres Gehäuse. „Egal“ spart Geld.",
+      "connectivity": "Anschlüsse",
+      "wireless": "Funkverbindungen",
+      "wirelessHelp": "WLAN und Bluetooth können im Mainboard stecken oder per Karte bzw. USB-Stick ergänzt werden.",
+      "usbCount": "Wie viele USB-Anschlüsse?",
+      "usbCountHelp": "Zähle, was du anschließt: Tastatur, Maus, Handy, externe Festplatte, Drucker, Kopfhörer.",
+      "cardReader": "Speicherkartenleser",
+      "upgradable": "Später aufrüsten?",
+      "upgradableHelp": "Ein leichter Aufrüstweg bedeutet ein etwas teureres Mainboard und Netzteil, aber günstigere Upgrades später.",
+      "softwareSection": "System und Programme",
+      "osSystem": "Betriebssystem",
+      "osSystemHelp": "Windows 11 ist die aktuelle Version. Linux ist kostenlos und für vieles geeignet, aber nicht für jedes Spiel.",
+      "osLicense": "Wer liefert die Lizenz?",
+      "osLicenseHelp": "Eine Windows-Lizenz wird separat bezahlt. Sag es, wenn du schon eine hast.",
+      "osInstall": "Soll der PC-Bauer es installieren?",
+      "software": "Zu installierende Programme",
+      "softwareHelp": "Freitext: Browser, Office, Spiel-Launcher, Treiber… Der PC-Bauer kann das berechnen.",
+      "otherRequests": "Sonst noch etwas"
+    },
+    "peripherals": {
+      "title": "Zubehör",
+      "intro": "Bildschirme, Tastatur, Maus und der Rest. Sag klar, wenn du nichts brauchst: das ändert das Budget stark.",
+      "noPeripherals": "Ich möchte kein Zubehör",
+      "noPeripheralsHelp": "Ankreuzen, wenn du schon alles hast oder es woanders kaufst.",
+      "list": "Welches Zubehör möchtest du?",
+      "screens": "Bildschirme",
+      "screensHelp": "Nenne Größe, Auflösung und Bildwiederholrate. Für zwei Bildschirme füge den zweiten hinzu.",
+      "screenSize": "Diagonale (Zoll)",
+      "screenResolution": "Auflösung",
+      "screenRefresh": "Bildwiederholrate",
+      "notes": "Details zum übrigen Zubehör",
+      "notesHelp": "Zum Beispiel: mechanische Tastatur, kabellose Maus, 1080p-Webcam."
+    }
+  },
+  "questionnaire": {
+    "options": {
+      "usages": {
+        "gaming": "Spiele",
+        "video": "Video- und Fotobearbeitung",
+        "3d": "3D und Kreation",
+        "office": "Büro und Internet",
+        "studies": "Studium",
+        "coding": "Programmierung",
+        "streaming": "Streaming",
+        "other": "Anderes"
+      },
+      "resolutions": {
+        "fhd": "Full HD (1920 × 1080)",
+        "qhd": "QHD (2560 × 1440)",
+        "uhd": "4K (3840 × 2160)"
+      },
+      "refreshRates": {
+        "60": "60 Hz",
+        "144": "144 Hz",
+        "165": "165 Hz oder mehr"
+      },
+      "cpuLevels": {
+        "basic": "Einfach",
+        "intermediate": "Mittel",
+        "high": "Hoch",
+        "veryHigh": "Sehr hoch"
+      },
+      "gpuLevels": {
+        "none": "Keine eigene Karte",
+        "entry": "Einstiegsklasse",
+        "mid": "Mittelklasse",
+        "high": "Oberklasse",
+        "veryHigh": "Spitzenklasse"
+      },
+      "ramSizes": {
+        "8": "8 GB",
+        "16": "16 GB",
+        "32": "32 GB",
+        "64": "64 GB"
+      },
+      "storageTypes": {
+        "ssdFast": "Schnelle SSD (NVMe)",
+        "ssdStandard": "Standard-SSD (SATA)",
+        "hdd": "Festplatte (Massenarchiv)"
+      },
+      "storageSizes": {
+        "500": "500 GB",
+        "1000": "1 TB",
+        "2000": "2 TB",
+        "4000": "4 TB"
+      },
+      "yesNoUnknown": {
+        "yes": "Ja",
+        "no": "Nein"
+      },
+      "coolingLevels": {
+        "standard": "Standard",
+        "quiet": "Leise",
+        "performance": "Stark"
+      },
+      "coolingTypes": {
+        "air": "Luftkühlung",
+        "water": "Wasserkühlung",
+        "indifferent": "Egal"
+      },
+      "caseSizes": {
+        "mini": "Mini",
+        "mid": "Mittel",
+        "full": "Groß"
+      },
+      "caseStyles": {
+        "sober": "Schlicht",
+        "gaming": "Gaming",
+        "indifferent": "Egal"
+      },
+      "yesNoIndifferent": {
+        "yes": "Ja",
+        "no": "Nein",
+        "indifferent": "Egal"
+      },
+      "noiseLevels": {
+        "silent": "So leise wie möglich",
+        "balanced": "Ausgewogen",
+        "indifferent": "Egal"
+      },
+      "wireless": {
+        "wifi": "WLAN",
+        "bluetooth": "Bluetooth"
+      },
+      "usbCounts": {
+        "few": "Wenige (4 bis 6)",
+        "standard": "Standard (6 bis 8)",
+        "many": "Viele (8 oder mehr)"
+      },
+      "osSystems": {
+        "win11": "Windows 11",
+        "win10": "Windows 10",
+        "linux": "Linux",
+        "other": "Ein anderes System"
+      },
+      "osLicenses": {
+        "me": "Ich habe schon eine Lizenz",
+        "builder": "Der PC-Bauer liefert sie"
+      },
+      "peripherals": {
+        "monitor": "Bildschirm",
+        "keyboard": "Tastatur",
+        "mouse": "Maus",
+        "headset": "Headset oder Mikrofon",
+        "webcam": "Webcam",
+        "speakers": "Lautsprecher",
+        "pad": "Mauspad",
+        "controller": "Controller",
+        "ups": "USV (Stromschutz)",
+        "other": "Anderes"
+      }
+    }
+  },
+  "presets": {
+    "office": {
+      "name": "Büro und Internet",
+      "summary": "Surfen, Büroarbeit und Videokonferenzen. Leise, kompakt und sparsam."
+    },
+    "gaming1080": {
+      "name": "Spiele 1080p",
+      "summary": "Full-HD-Spielen mit 60 bis 144 Hz, ohne zu viel auszugeben."
+    },
+    "gaming1440": {
+      "name": "Spiele 1440p",
+      "summary": "QHD-Spielen mit hohen Einstellungen und Reserve für schwere Spiele."
+    },
+    "creation": {
+      "name": "Kreation und Video",
+      "summary": "Videoschnitt, 3D und Foto: Speicher und Kühlung zählen am meisten."
+    },
+    "coding": {
+      "name": "Programmierung",
+      "summary": "Viele Werkzeuge und Container gleichzeitig, leise und zuverlässig."
+    },
+    "streaming": {
+      "name": "Streaming und Spiele",
+      "summary": "Spielen und streamen gleichzeitig, ohne Bildverluste."
+    },
+    "hardwareWarning": "Orientierende Spanne: Hardwarepreise schwanken. Dein PC-Bauer macht dir ein genaues Angebot."
+  },
+  "brief": {
+    "subtitle": "Lastenheft für deinen PC-Bauer oder deinen Laden",
+    "description": "Beantworte ein paar einfache Fragen zu dem, was du mit dem Computer machst. Du erhältst ein klares Blatt für deinen PC-Bauer oder deinen Laden."
+  },
+  "document": {
+    "title": "Lastenheft — Desktop-PC",
+    "subtitle": "Lastenheft für deinen PC-Bauer oder deinen Laden"
+  }
+}

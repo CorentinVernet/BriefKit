@@ -1,0 +1,410 @@
+{
+  "version": 1,
+  "titleKey": "document.title",
+  "subtitleKey": "document.subtitle",
+  "sections": [
+    {
+      "id": "context",
+      "titleKey": "document.sections.context.title",
+      "sources": [
+        "contact",
+        "project"
+      ],
+      "fields": [
+        {
+          "step": "project",
+          "section": "context",
+          "id": "activity"
+        },
+        {
+          "step": "project",
+          "section": "context",
+          "id": "description"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "structure"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "fullName"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "email"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "phone"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "preferredContact"
+        },
+        {
+          "step": "contact",
+          "section": "identity",
+          "id": "availability"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "isRedesign"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "currentUrl"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "currentProblems"
+        },
+        {
+          "step": "project",
+          "section": "existing",
+          "id": "competitors"
+        }
+      ]
+    },
+    {
+      "id": "objectives",
+      "titleKey": "document.sections.objectives.title",
+      "sources": [
+        "project"
+      ],
+      "fields": [
+        {
+          "step": "project",
+          "section": "context",
+          "id": "goals"
+        }
+      ]
+    },
+    {
+      "id": "audience",
+      "titleKey": "document.sections.audience.title",
+      "sources": [
+        "project"
+      ],
+      "fields": [
+        {
+          "step": "project",
+          "section": "context",
+          "id": "audience"
+        }
+      ]
+    },
+    {
+      "id": "scope",
+      "titleKey": "document.sections.scope.title",
+      "sources": [
+        "preset",
+        "pages"
+      ],
+      "fields": [
+        {
+          "step": "preset",
+          "section": "choice",
+          "id": "preset"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "features"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "bookingSystem"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "members"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "newsletterTool"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "languages"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "reviewsTool"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "mapPlace"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "socialNetworks"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "bookingPayment"
+        }
+      ]
+    },
+    {
+      "id": "shop",
+      "titleKey": "document.sections.shop.title",
+      "sources": [
+        "pages"
+      ],
+      "fields": [
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "productCount"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "paymentMethods"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "shipping"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "stock"
+        },
+        {
+          "step": "pages",
+          "section": "shop",
+          "id": "shopNotes"
+        }
+      ]
+    },
+    {
+      "id": "structure",
+      "titleKey": "document.sections.structure.title",
+      "sources": [
+        "pages"
+      ],
+      "fields": [
+        {
+          "step": "pages",
+          "section": "structure",
+          "id": "pages"
+        },
+        {
+          "step": "pages",
+          "section": "structure",
+          "id": "otherPage"
+        },
+        {
+          "step": "pages",
+          "section": "features",
+          "id": "formFields"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "titleKey": "document.sections.design.title",
+      "sources": [
+        "design"
+      ],
+      "fields": [
+        {
+          "step": "design",
+          "section": "branding",
+          "id": "hasLogo"
+        },
+        {
+          "step": "design",
+          "section": "branding",
+          "id": "hasBranding"
+        },
+        {
+          "step": "design",
+          "section": "branding",
+          "id": "colors"
+        },
+        {
+          "step": "design",
+          "section": "style",
+          "id": "style"
+        },
+        {
+          "step": "design",
+          "section": "style",
+          "id": "inspirations"
+        }
+      ]
+    },
+    {
+      "id": "content",
+      "titleKey": "document.sections.content.title",
+      "sources": [
+        "design"
+      ],
+      "fields": [
+        {
+          "step": "design",
+          "section": "content",
+          "id": "textsBy"
+        },
+        {
+          "step": "design",
+          "section": "content",
+          "id": "photosBy"
+        },
+        {
+          "step": "design",
+          "section": "content",
+          "id": "hasPhotos"
+        }
+      ]
+    },
+    {
+      "id": "technical",
+      "titleKey": "document.sections.technical.title",
+      "sources": [
+        "technical"
+      ],
+      "fields": [
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "hasDomain"
+        },
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "domainName"
+        },
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "hosting"
+        },
+        {
+          "step": "technical",
+          "section": "domain",
+          "id": "emailHosting"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "updatesBy"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "maintenance"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "seoNeeded"
+        },
+        {
+          "step": "technical",
+          "section": "maintenance",
+          "id": "accessibility"
+        },
+        {
+          "step": "technical",
+          "section": "tools",
+          "id": "tools"
+        },
+        {
+          "step": "technical",
+          "section": "tools",
+          "id": "toolsDetails"
+        }
+      ]
+    },
+    {
+      "id": "budget",
+      "titleKey": "document.sections.budget.title",
+      "sources": [
+        "schedule"
+      ],
+      "fields": [
+        {
+          "step": "schedule",
+          "section": "money",
+          "id": "amount"
+        },
+        {
+          "step": "schedule",
+          "section": "money",
+          "id": "monthly"
+        },
+        {
+          "step": "schedule",
+          "section": "money",
+          "id": "flexibility"
+        }
+      ]
+    },
+    {
+      "id": "schedule",
+      "titleKey": "document.sections.schedule.title",
+      "sources": [
+        "schedule"
+      ],
+      "fields": [
+        {
+          "step": "schedule",
+          "section": "timing",
+          "id": "targetDate"
+        },
+        {
+          "step": "schedule",
+          "section": "timing",
+          "id": "urgency"
+        }
+      ]
+    },
+    {
+      "id": "remarks",
+      "titleKey": "document.sections.remarks.title",
+      "sources": [
+        "remarks"
+      ],
+      "fields": [
+        {
+          "step": "remarks",
+          "section": "remarks",
+          "id": "text"
+        }
+      ]
+    },
+    {
+      "id": "open-points",
+      "titleKey": "document.openPointsTitle",
+      "sources": [
+        "technical",
+        "schedule",
+        "preset",
+        "pages",
+        "project"
+      ],
+      "fields": [],
+      "openPoints": true
+    }
+  ]
+}

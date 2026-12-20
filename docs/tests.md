@@ -7,21 +7,43 @@ automated it is listed as **to check by hand**, with what to look at.
 
 ```powershell
 npm run check   # 6 checks, all green
-npm test        # routes + a full boot in jsdom
+npm test        # routes + a full boot + one complete journey in jsdom
 ```
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 168 common keys, key parity, no brief redefining a shared key, placeholders identical |
-| Schema | 2 briefs, 3 shared steps, 3 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
-| Document | every section, source and six-language title coherent for both briefs |
+| Translations | 6 languages × 168 common keys; brief bundles website 262, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Schema | 4 briefs, 3 shared steps, 12 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
+| Document | every section, source and six-language title coherent for all four briefs |
 | Security | 14 scripts, 2 pages, 7 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
 | Accessibility (static) | 40 ids, labels, one `<h1>` per view, 9 contrast pairs × 2 themes |
-| Navigation | 17 route cases (6 malformed), one boot, one complete journey |
+| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, one complete PC journey |
 | `npm audit` | 0 vulnerabilities |
 
-## Real browser session — 15/12/2026
+## PDF export in a real browser — 20/12/2026
+
+Chrome 159.0.8154.112 on Linux, headless, site served by `node tools/serve.mjs`,
+driven through the Chrome DevTools Protocol. Both real briefs were completed
+from the first step to the summary; the "Download the PDF" button was clicked,
+the resulting blob was saved, then inspected with `pdfinfo` and `pdftotext`.
+
+| Brief | Pages | Size | Title | Subject | Header |
+|---|---|---|---|---|---|
+| PC | 3 | 3 651 bytes | PC build brief | Written brief to hand to a PC builder or shop | `%PDF-` |
+| Website | 3 | 2 960 bytes | Website brief | Written brief to hand to a web professional | `%PDF-` |
+
+Both files are A4 (595.28 × 841.89 pt), not encrypted and not tagged (PDF/UA
+remains a known limitation). The extracted text contains the numbered sections,
+the section titles and the answers. The test answers included the accented names
+"Élodie Martin" and "Boulangerie artisanale à Lyon"; both extracts preserve the
+accents.
+
+## Previous browser session — 15/12/2026 (demonstration brief)
+
+This session predates the two real briefs. It remains the record of the
+engine's accessibility, responsive and storage measurements. The demonstration
+brief is now `draft` and hidden from the home page.
 
 Chrome 158.0.8127.108 on Windows, site served by `node tools/serve.mjs`, page
 driven through the Chrome DevTools Protocol. The model used for this session

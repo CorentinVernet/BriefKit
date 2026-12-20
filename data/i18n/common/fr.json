@@ -47,12 +47,12 @@
     "factFree": "Gratuit",
     "factLocal": "Vos réponses restent dans votre navigateur",
     "factNoAccount": "Sans compte",
-    "howStep1Text": "Activité, objectifs, pages, fonctionnalités, design, budget : des questions simples, avec une aide sur chaque point technique.",
+    "howStep1Text": "Usages, fonctionnalités, design, budget : des questions simples, avec une aide sur chaque point technique.",
     "howStep1Title": "Décrivez votre projet",
     "howStep2Text": "Un document soigné, en PDF ou sur papier, avec des sections numérotées et les points à trancher avec votre prestataire.",
     "howStep2Title": "Obtenez un cahier des charges complet",
     "howStep3Text": "Il gagne du temps et répond avec un devis adapté, à partir de ses propres outils, tarifs et délais.",
-    "howStep3Title": "Remettez-le à un créateur de site web",
+    "howStep3Title": "Remettez-le à un professionnel",
     "howTitle": "Comment ça marche",
     "lead": "Chaque cahier des charges est un court questionnaire. Vous obtenez un document clair et rédigé à remettre à un professionnel, pour que chaque devis réponde à la même demande.",
     "noBriefs": "Aucun cahier des charges n'est disponible pour le moment.",
@@ -89,7 +89,7 @@
     "unicodeTitle": "Certains caractères n'apparaîtront pas dans le PDF"
   },
   "presets": {
-    "chooseFirst": "Choisissez un type de site ci-dessus pour voir l'estimation correspondante.",
+    "chooseFirst": "Choisissez un point de départ ci-dessus pour voir l'estimation correspondante.",
     "provisionalBadge": "Estimation provisoire",
     "range": "Fourchette estimée : de {min} à {max}",
     "room": "Pour un {name} : environ {min} à {max}, tout compris, en ordre de grandeur.",
@@ -158,18 +158,18 @@
       "title": "Autre chose"
     },
     "schedule": {
-      "amount": "Quel budget pouvez-vous consacrer à la création du site ?",
+      "amount": "Quel budget pouvez-vous consacrer à votre projet ?",
       "amountHelp": "Déplacez le curseur ou saisissez un montant. Si vous ne savez pas, cochez « Pas de budget maximum » et le prestataire proposera des options. Les montants sont des ordres de grandeur, HT ou TTC non précisé.",
       "flexibility": "Ce budget est-il souple ?",
       "flexibilityHelp": "Être honnête aide : un prestataire peut proposer des phases (une première version maintenant, des améliorations plus tard) quand le budget est serré.",
       "intro": "Un ordre de grandeur et une date souhaitée aident à obtenir des devis adaptés.",
-      "monthly": "Quel budget mensuel pouvez-vous consacrer à l'hébergement et à la maintenance ?",
-      "monthlyHelp": "L'hébergement et la maintenance se paient chaque mois ou chaque année. Un site sans maintenance est un site qui vieillit mal.",
+      "monthly": "Quel budget mensuel pouvez-vous consacrer à l'entretien et aux services ?",
+      "monthlyHelp": "L'entretien, les abonnements et les services se paient chaque mois ou chaque année. Un projet sans entretien vieillit mal.",
       "sections": {
         "money": "Budget",
         "timing": "Délais"
       },
-      "targetDate": "Pour quand souhaitez-vous que le site soit en ligne ?",
+      "targetDate": "Pour quand souhaitez-vous que le projet soit terminé ?",
       "targetDateHelp": "Un mois, une saison, un événement. Une date précise aide à planifier, et un prestataire peut vous dire tout de suite si elle est réaliste.",
       "title": "Budget et délai",
       "urgency": "Quelle est l'urgence ?",
