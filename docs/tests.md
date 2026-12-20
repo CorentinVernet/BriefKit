@@ -49,10 +49,10 @@ Chrome 159.0.8154.112, headless, both static pages served by
 
 | Observation | Result |
 |---|---|
-| `/legal.html?lang=fr` | title « Mentions légales — BriefKit », publisher, director, Cloudflare host and GitHub link present |
-| `/privacy.html?lang=fr` | title « Confidentialité — BriefKit », 30-day contact retention and the consent wording present |
-| Footer current link | `/legal.html` on the legal page, `/privacy.html` on the privacy page |
-| Home footer | links to `/privacy.html` and `/legal.html` |
+| `/legal?lang=fr` | title « Mentions légales — BriefKit », publisher, director, Cloudflare host and GitHub link present |
+| `/privacy?lang=fr` | title « Confidentialité — BriefKit », 30-day contact retention and the consent wording present |
+| Footer current link | `/legal` on the legal page, `/privacy` on the privacy page |
+| Home footer | links to `/privacy` and `/legal` |
 | Brand mark | new checklist symbol rendered, with different computed fills for the sheet and the checks |
 | Live language switch | the privacy page switched from French to English without a reload |
 | Theme switch | the static page switched its `data-theme` |

@@ -55,7 +55,18 @@ const server = createServer(async (request, response) => {
       target = path.join(target, "index.html");
     }
   } catch {
-    // Fall through to the 404 page below.
+    // Cloudflare's html_handling serves /legal from legal.html; mirror that
+    // locally so extensionless links work the same way in development.
+    if (!path.extname(target)) {
+      try {
+        const info = await stat(`${target}.html`);
+        if (info.isFile()) {
+          target = `${target}.html`;
+        }
+      } catch {
+        // Fall through to the 404 page below.
+      }
+    }
   }
 
   try {
