@@ -85,6 +85,8 @@ guaranteed reading order for a screen reader. Until that changes:
 
 ## Nothing is invented
 
-The legal pages are written from facts only. Every value that has to be confirmed
-by the publisher — log retention, sole-trader status, the published email
-address, the publication director — is asked for explicitly and never guessed.
+The legal pages are written from facts only. The publisher confirmed the
+identity used there — Corentin VERNET, individual project, the contact email,
+the publication director and the absence of a published postal address. Hosting
+logs are described as processed by Cloudflare under its own policies; no
+retention period is invented.

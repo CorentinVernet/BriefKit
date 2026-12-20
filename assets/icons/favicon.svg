@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="BriefKit">
   <rect width="32" height="32" rx="8" fill="#4338CA"/>
-  <path d="M11 9h5.5a4.5 4.5 0 0 1 0 9H11z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M11 18v5M18 18l3.5 5" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="9" y="6.5" width="14" height="19" rx="2.2" fill="#FFFFFF"/>
+  <g fill="#4338CA">
+    <rect x="11.5" y="10.2" width="2.2" height="2.2" rx="0.5"/>
+    <rect x="11.5" y="14.4" width="2.2" height="2.2" rx="0.5"/>
+    <rect x="11.5" y="18.6" width="2.2" height="2.2" rx="0.5"/>
+  </g>
+  <path d="M15.6 11.3h5.2M15.6 15.5h5.2M15.6 19.7h5.2" fill="none" stroke="#4338CA" stroke-width="1.5" stroke-linecap="round"/>
 </svg>

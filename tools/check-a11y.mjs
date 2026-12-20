@@ -21,96 +21,107 @@ import { ROOT, Report } from "./lib/load.mjs";
 
 const report = new Report("Accessibility");
 
-const html = await readFile(path.join(ROOT, "index.html"), "utf8");
+const pages = ["index.html", "legal.html", "privacy.html"];
+let totalIds = 0;
+let totalLabels = 0;
 
-/* ---------- Document structure ---------- */
+for (const file of pages) {
+  const html = await readFile(path.join(ROOT, file), "utf8");
 
-const mainCount = (html.match(/<main\b/g) ?? []).length;
-if (mainCount !== 1) {
-  report.error(`index.html: ${mainCount} <main> element(s), expected exactly 1`);
-}
+  /* ---------- Document structure ---------- */
 
-const staticH1 = (html.match(/<h1\b/g) ?? []).length;
-if (staticH1 === 0) {
-  report.error("index.html: no <h1> in the markup");
-}
+  const mainCount = (html.match(/<main\b/g) ?? []).length;
+  if (mainCount !== 1) {
+    report.error(`${file}: ${mainCount} <main> element(s), expected exactly 1`);
+  }
 
-// One <h1> per view, not per document: four views ship in one page and only one
-// of them is ever visible. Two <h1> in the same view would break the outline.
-const viewOwners = new Map();
-let currentView = "outside";
-for (const token of html.matchAll(/id="view-([a-z]+)"|<h1\b/g)) {
-  if (token[1]) {
-    currentView = token[1];
+  if (file === "index.html") {
+    // One <h1> per view, not per document: four views ship in one page and only
+    // one of them is ever visible. Two <h1> in the same view would break the
+    // outline.
+    const viewOwners = new Map();
+    let currentView = "outside";
+    for (const token of html.matchAll(/id="view-([a-z]+)"|<h1\b/g)) {
+      if (token[1]) {
+        currentView = token[1];
+      } else {
+        viewOwners.set(currentView, (viewOwners.get(currentView) ?? 0) + 1);
+      }
+    }
+    for (const [view, count] of viewOwners) {
+      if (count > 1) {
+        report.error(`${file}: view "${view}" has ${count} <h1> elements, expected at most 1`);
+      }
+    }
+    for (const view of ["home", "brief"]) {
+      if (!viewOwners.get(view)) {
+        report.error(`${file}: view "${view}" has no <h1>`);
+      }
+    }
   } else {
-    viewOwners.set(currentView, (viewOwners.get(currentView) ?? 0) + 1);
+    const h1Count = (html.match(/<h1\b/g) ?? []).length;
+    if (h1Count !== 1) {
+      report.error(`${file}: ${h1Count} <h1> element(s), expected exactly 1`);
+    }
   }
-}
-for (const [view, count] of viewOwners) {
-  if (count > 1) {
-    report.error(`index.html: view "${view}" has ${count} <h1> elements, expected at most 1`);
+
+  if (!/<html[^>]+\blang="[a-zA-Z-]+"/.test(html)) {
+    report.error(`${file}: <html> has no lang attribute`);
   }
-}
-for (const view of ["home", "brief"]) {
-  if (!viewOwners.get(view)) {
-    report.error(`index.html: view "${view}" has no <h1>`);
+  if (!/<title[^>]*>[^<\s]/.test(html)) {
+    report.error(`${file}: <title> is empty`);
   }
-}
-
-if (!/<html[^>]+\blang="[a-zA-Z-]+"/.test(html)) {
-  report.error("index.html: <html> has no lang attribute");
-}
-if (!/<title[^>]*>[^<\s]/.test(html)) {
-  report.error("index.html: <title> is empty");
-}
-if (!/class="skip-link"/.test(html)) {
-  report.error("index.html: no skip link");
-}
-
-/* ---------- Ids ---------- */
-
-const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
-const seen = new Map();
-for (const id of ids) {
-  seen.set(id, (seen.get(id) ?? 0) + 1);
-}
-for (const [id, count] of seen) {
-  if (count > 1) {
-    report.error(`index.html: id "${id}" appears ${count} times`);
+  if (!/class="skip-link"/.test(html)) {
+    report.error(`${file}: no skip link`);
   }
-}
 
-/* ---------- Labelled controls ---------- */
+  /* ---------- Ids ---------- */
 
-const forIds = new Set([...html.matchAll(/<label[^>]+for="([^"]+)"/g)].map((match) => match[1]));
-for (const id of forIds) {
-  if (!seen.has(id)) {
-    report.error(`index.html: a <label for="${id}"> targets an id that does not exist`);
+  const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
+  totalIds += ids.length;
+  const seen = new Map();
+  for (const id of ids) {
+    seen.set(id, (seen.get(id) ?? 0) + 1);
   }
-}
-
-const controlPattern = /<(input|select|textarea)\b([^>]*)>/g;
-for (const match of html.matchAll(controlPattern)) {
-  const attributes = match[2];
-  const type = /type="([^"]+)"/.exec(attributes)?.[1] ?? "";
-  if (["hidden", "submit", "button"].includes(type)) {
-    continue;
+  for (const [id, count] of seen) {
+    if (count > 1) {
+      report.error(`${file}: id "${id}" appears ${count} times`);
+    }
   }
-  const id = /id="([^"]+)"/.exec(attributes)?.[1];
-  const labelled =
-    (id && forIds.has(id)) ||
-    /aria-label(?:ledby)?="/.test(attributes) ||
-    /disabled/.test(attributes);
-  if (!labelled) {
-    report.error(`index.html: <${match[1]}> without an associated label (${attributes.trim().slice(0, 60)}…)`);
+
+  /* ---------- Labelled controls ---------- */
+
+  const forIds = new Set([...html.matchAll(/<label[^>]+for="([^"]+)"/g)].map((match) => match[1]));
+  totalLabels += forIds.size;
+  for (const id of forIds) {
+    if (!seen.has(id)) {
+      report.error(`${file}: a <label for="${id}"> targets an id that does not exist`);
+    }
   }
-}
 
-/* ---------- Images ---------- */
+  const controlPattern = /<(input|select|textarea)\b([^>]*)>/g;
+  for (const match of html.matchAll(controlPattern)) {
+    const attributes = match[2];
+    const type = /type="([^"]+)"/.exec(attributes)?.[1] ?? "";
+    if (["hidden", "submit", "button"].includes(type)) {
+      continue;
+    }
+    const id = /id="([^"]+)"/.exec(attributes)?.[1];
+    const labelled =
+      (id && forIds.has(id)) ||
+      /aria-label(?:ledby)?="/.test(attributes) ||
+      /disabled/.test(attributes);
+    if (!labelled) {
+      report.error(`${file}: <${match[1]}> without an associated label (${attributes.trim().slice(0, 60)}…)`);
+    }
+  }
 
-for (const match of html.matchAll(/<img\b([^>]*)>/g)) {
-  if (!/\balt="/.test(match[1])) {
-    report.error(`index.html: <img> without alt (${match[1].trim().slice(0, 60)}…)`);
+  /* ---------- Images ---------- */
+
+  for (const match of html.matchAll(/<img\b([^>]*)>/g)) {
+    if (!/\balt="/.test(match[1])) {
+      report.error(`${file}: <img> without alt (${match[1].trim().slice(0, 60)}…)`);
+    }
   }
 }
 
@@ -193,5 +204,5 @@ for (const theme of themes) {
 }
 
 report.finish(
-  `${ids.length} id(s), ${forIds.size} <label for>, ${pairs.length} contrast pair(s) x ${themes.length} themes`
+  `${pages.length} page(s), ${totalIds} id(s), ${totalLabels} <label for>, ${pairs.length} contrast pair(s) x ${themes.length} themes`
 );

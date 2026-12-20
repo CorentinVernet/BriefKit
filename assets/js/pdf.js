@@ -25,12 +25,21 @@ const PAGE_HEIGHT = 841.89;
 const MARGIN = 52;
 const BOTTOM_LIMIT = 62;
 const CONTENT_WIDTH = PAGE_WIDTH - 2 * MARGIN;
-const TITLE_SIZE = 26;
+const TITLE_SIZE = 30;
 const H1_SIZE = 16;
 const H2_SIZE = 11;
 const BODY_SIZE = 10;
 const SMALL_SIZE = 8.5;
 const LIBRARY_URL = "/assets/vendor/pdf-lib.esm.min.js";
+
+/* Palette of the exported document: the indigo of the site, plus a soft tint
+   used for the cover decoration. Kept in one place so the cover, the table of
+   contents and the body stay coherent. */
+const ACCENT = [0.2627, 0.2196, 0.7922];
+const ACCENT_SOFT = [0.9137, 0.9176, 0.9843];
+const INK = [0.0863, 0.0941, 0.1216];
+const MUTED = [0.3529, 0.3765, 0.4392];
+const BORDER = [0.8471, 0.8549, 0.8941];
 
 let libraryPromise = null;
 
@@ -125,6 +134,48 @@ function sanitize(value) {
   return result;
 }
 
+/** Splits a text into lines that fit `maxWidth`, cutting words that are too long. */
+function wrapText(text, font, size, maxWidth) {
+  const safe = sanitize(text);
+  const lines = [];
+  for (const paragraph of safe.split("\n")) {
+    const words = paragraph.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      lines.push("");
+      continue;
+    }
+    let line = "";
+    for (const word of words) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (font.widthOfTextAtSize(candidate, size) <= maxWidth) {
+        line = candidate;
+        continue;
+      }
+      if (line) {
+        lines.push(line);
+        line = "";
+      }
+      if (font.widthOfTextAtSize(word, size) <= maxWidth) {
+        line = word;
+        continue;
+      }
+      let rest = word;
+      while (rest.length > 0) {
+        let chunk = rest;
+        while (chunk.length > 1 && font.widthOfTextAtSize(chunk, size) > maxWidth) {
+          chunk = chunk.slice(0, -1);
+        }
+        lines.push(chunk);
+        rest = rest.slice(chunk.length);
+      }
+    }
+    if (line) {
+      lines.push(line);
+    }
+  }
+  return lines;
+}
+
 /* ---------- Layout ---------- */
 
 class Writer {
@@ -157,44 +208,7 @@ class Writer {
 
   /** Splits a text into lines that fit `maxWidth`, cutting words that are too long. */
   wrap(text, size, maxWidth, font = this.font) {
-    const safe = sanitize(text);
-    const lines = [];
-    for (const paragraph of safe.split("\n")) {
-      const words = paragraph.split(/\s+/).filter(Boolean);
-      if (words.length === 0) {
-        lines.push("");
-        continue;
-      }
-      let line = "";
-      for (const word of words) {
-        const candidate = line ? `${line} ${word}` : word;
-        if (font.widthOfTextAtSize(candidate, size) <= maxWidth) {
-          line = candidate;
-          continue;
-        }
-        if (line) {
-          lines.push(line);
-          line = "";
-        }
-        if (font.widthOfTextAtSize(word, size) <= maxWidth) {
-          line = word;
-          continue;
-        }
-        let rest = word;
-        while (rest.length > 0) {
-          let chunk = rest;
-          while (chunk.length > 1 && font.widthOfTextAtSize(chunk, size) > maxWidth) {
-            chunk = chunk.slice(0, -1);
-          }
-          lines.push(chunk);
-          rest = rest.slice(chunk.length);
-        }
-      }
-      if (line) {
-        lines.push(line);
-      }
-    }
-    return lines;
+    return wrapText(text, font, size, maxWidth);
   }
 
   text(content, { size = BODY_SIZE, bold = false, indent = 0, color = [0.06, 0.07, 0.09], lineGap = 0 } = {}) {
@@ -214,16 +228,28 @@ class Writer {
     this.y -= height;
   }
 
-  rule(color = [0.72, 0.74, 0.78]) {
+  rule(color = [0.72, 0.74, 0.78], width = CONTENT_WIDTH, thickness = 0.6) {
     this.ensure(12);
     this.page.drawLine({
       start: { x: MARGIN, y: this.y },
-      end: { x: PAGE_WIDTH - MARGIN, y: this.y },
-      thickness: 0.6,
+      end: { x: MARGIN + width, y: this.y },
+      thickness,
       color: this.rgb(...color)
     });
     this.y -= 10;
   }
+}
+
+/** Draws wrapped text on a fixed page and returns the next baseline. */
+function drawWrappedText(page, text, { x, y, size, font, color, maxWidth, lineHeight }) {
+  let cursor = y;
+  for (const line of wrapText(text, font, size, maxWidth)) {
+    if (line) {
+      page.drawText(line, { x, y: cursor, size, font, color });
+    }
+    cursor -= lineHeight ?? size * 1.3;
+  }
+  return cursor;
 }
 
 /* ---------- Public API ---------- */
@@ -264,6 +290,27 @@ export async function createBriefPdf({
     doc.setCreationDate(new Date());
   };
 
+  // One body layout is used by both passes, so the page numbers of the table
+  // of contents always match the final document.
+  const writeBody = (writer, onGroup) => {
+    for (const group of groups) {
+      writer.ensure(100);
+      onGroup?.(group, writer.pageIndex);
+      writer.space(2);
+      writer.rule(ACCENT, 44, 2.2);
+      writer.space(6);
+      writer.text(group.title, { size: H1_SIZE, bold: true, lineGap: 2, color: INK });
+      writer.space(4);
+      for (const row of group.rows) {
+        writer.ensure(46);
+        writer.text(row.label, { size: H2_SIZE, bold: true, color: MUTED });
+        writer.text(row.value, { size: BODY_SIZE, color: INK });
+        writer.space(6);
+      }
+      writer.space(10);
+    }
+  };
+
   // Pass 1: body only, to learn where each section starts.
   const draft = await PDFDocument.create();
   const draftFont = await draft.embedFont(StandardFonts.Helvetica);
@@ -272,19 +319,7 @@ export async function createBriefPdf({
   body.newPage();
 
   const sectionPage = new Map();
-  for (const group of groups) {
-    body.ensure(90);
-    sectionPage.set(group.title, body.pageIndex);
-    body.text(group.title, { size: H1_SIZE, bold: true, lineGap: 2 });
-    body.space(4);
-    for (const row of group.rows) {
-      body.ensure(46);
-      body.text(row.label, { size: H2_SIZE, bold: true, color: [0.32, 0.34, 0.38] });
-      body.text(row.value, { size: BODY_SIZE });
-      body.space(6);
-    }
-    body.space(10);
-  }
+  writeBody(body, (group, page) => sectionPage.set(group.title, page));
 
   // Pass 2: a fresh document, so the table of contents can hold real numbers.
   const finalDoc = await PDFDocument.create();
@@ -294,68 +329,142 @@ export async function createBriefPdf({
 
   // Cover page.
   const cover = finalDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
-  cover.drawText(sanitize(identity.title), {
+  const COVER_BAND = 96;
+  const COVER_TEXT_WIDTH = 340;
+
+  // A soft decorative disc behind the title block, then the accent band.
+  cover.drawCircle({ x: 560, y: 600, size: 165, color: rgb(...ACCENT_SOFT), opacity: 0.9 });
+  cover.drawRectangle({
+    x: 0,
+    y: PAGE_HEIGHT - COVER_BAND,
+    width: PAGE_WIDTH,
+    height: COVER_BAND,
+    color: rgb(...ACCENT)
+  });
+
+  // Brand mark and wordmark in the band.
+  const markY = PAGE_HEIGHT - COVER_BAND / 2;
+  const markTop = markY + 16;
+  cover.drawRectangle({
+    x: MARGIN + 9,
+    y: markTop - 25.5,
+    width: 14,
+    height: 19,
+    color: rgb(1, 1, 1)
+  });
+  for (const top of [10.2, 14.4, 18.6]) {
+    cover.drawRectangle({
+      x: MARGIN + 11.5,
+      y: markTop - top - 2.2,
+      width: 2.2,
+      height: 2.2,
+      color: rgb(...ACCENT)
+    });
+  }
+  for (const top of [11.3, 15.5, 19.7]) {
+    cover.drawLine({
+      start: { x: MARGIN + 15.6, y: markTop - top },
+      end: { x: MARGIN + 20.8, y: markTop - top },
+      thickness: 1.5,
+      color: rgb(...ACCENT)
+    });
+  }
+  cover.drawText(sanitize(SITE.name), {
+    x: MARGIN + 44,
+    y: markY - 5,
+    size: 15,
+    font: finalBold,
+    color: rgb(1, 1, 1)
+  });
+
+  // Title, subtitle and date.
+  cover.drawRectangle({ x: MARGIN, y: 542, width: 64, height: 4, color: rgb(...ACCENT) });
+  let coverY = 500;
+  coverY = drawWrappedText(cover, identity.title, {
     x: MARGIN,
-    y: PAGE_HEIGHT - 220,
+    y: coverY,
     size: TITLE_SIZE,
     font: finalBold,
-    color: rgb(0.06, 0.07, 0.09)
+    color: rgb(...INK),
+    maxWidth: COVER_TEXT_WIDTH,
+    lineHeight: 36
   });
-  cover.drawText(sanitize(identity.subtitle), {
+  coverY -= 12;
+  coverY = drawWrappedText(cover, identity.subtitle, {
     x: MARGIN,
-    y: PAGE_HEIGHT - 250,
-    size: 12,
+    y: coverY,
+    size: 12.5,
     font: finalFont,
-    color: rgb(0.35, 0.37, 0.41)
+    color: rgb(...MUTED),
+    maxWidth: COVER_TEXT_WIDTH,
+    lineHeight: 18
   });
+  coverY -= 22;
+  cover.drawRectangle({ x: MARGIN, y: coverY - 2, width: 8, height: 8, color: rgb(...ACCENT) });
   cover.drawText(sanitize(identity.date), {
-    x: MARGIN,
-    y: PAGE_HEIGHT - 300,
+    x: MARGIN + 16,
+    y: coverY - 2,
     size: 10,
     font: finalFont,
-    color: rgb(0.35, 0.37, 0.41)
+    color: rgb(...MUTED)
   });
-  cover.drawText(sanitize(identity.disclaimer), {
+
+  // Cover footer.
+  cover.drawLine({
+    start: { x: MARGIN, y: 118 },
+    end: { x: PAGE_WIDTH - MARGIN, y: 118 },
+    thickness: 0.6,
+    color: rgb(...BORDER)
+  });
+  drawWrappedText(cover, identity.disclaimer, {
     x: MARGIN,
-    y: 120,
+    y: 98,
     size: SMALL_SIZE,
     font: finalFont,
-    color: rgb(0.35, 0.37, 0.41)
-  });
-  cover.drawLine({
-    start: { x: MARGIN, y: PAGE_HEIGHT - 200 },
-    end: { x: PAGE_WIDTH - MARGIN, y: PAGE_HEIGHT - 200 },
-    thickness: 0.8,
-    color: rgb(0.26, 0.22, 0.84)
+    color: rgb(...MUTED),
+    maxWidth: CONTENT_WIDTH,
+    lineHeight: 12
   });
 
   // Table of contents.
   const tocPage = finalDoc.addPage([PAGE_WIDTH, PAGE_HEIGHT]);
   let tocY = PAGE_HEIGHT - MARGIN;
+  tocPage.drawRectangle({ x: MARGIN, y: tocY - 4, width: 8, height: 8, color: rgb(...ACCENT) });
   tocPage.drawText(sanitize(contentsLabel), {
-    x: MARGIN,
+    x: MARGIN + 16,
     y: tocY,
     size: H1_SIZE,
     font: finalBold,
-    color: rgb(0.06, 0.07, 0.09)
+    color: rgb(...INK)
   });
   tocY -= 30;
   for (const group of groups) {
     const page = (sectionPage.get(group.title) ?? 1) + 2;
-    tocPage.drawText(sanitize(group.title), {
+    const title = sanitize(group.title);
+    tocPage.drawText(title, {
       x: MARGIN,
       y: tocY,
       size: BODY_SIZE,
       font: finalFont,
-      color: rgb(0.1, 0.1, 0.12)
+      color: rgb(...INK)
     });
-    const width = finalFont.widthOfTextAtSize(String(page), BODY_SIZE);
-    tocPage.drawText(String(page), {
-      x: PAGE_WIDTH - MARGIN - width,
+    const pageLabel = String(page);
+    const pageWidth = finalFont.widthOfTextAtSize(pageLabel, BODY_SIZE);
+    const pageX = PAGE_WIDTH - MARGIN - pageWidth;
+    const titleWidth = finalFont.widthOfTextAtSize(title, BODY_SIZE);
+    const dotsStart = MARGIN + titleWidth + 8;
+    const dotsEnd = pageX - 8;
+    if (dotsEnd > dotsStart) {
+      for (let x = dotsStart; x < dotsEnd; x += 7) {
+        tocPage.drawCircle({ x, y: tocY + 2.5, size: 0.55, color: rgb(...MUTED) });
+      }
+    }
+    tocPage.drawText(pageLabel, {
+      x: pageX,
       y: tocY,
       size: BODY_SIZE,
       font: finalFont,
-      color: rgb(0.35, 0.37, 0.41)
+      color: rgb(...MUTED)
     });
     tocY -= 20;
     if (tocY < BOTTOM_LIMIT) {
@@ -366,18 +475,7 @@ export async function createBriefPdf({
   // Body.
   const finalBody = new Writer(finalDoc, finalFont, finalBold, rgb);
   finalBody.newPage();
-  for (const group of groups) {
-    finalBody.ensure(90);
-    finalBody.text(group.title, { size: H1_SIZE, bold: true, lineGap: 2 });
-    finalBody.space(4);
-    for (const row of group.rows) {
-      finalBody.ensure(46);
-      finalBody.text(row.label, { size: H2_SIZE, bold: true, color: [0.32, 0.34, 0.38] });
-      finalBody.text(row.value, { size: BODY_SIZE });
-      finalBody.space(6);
-    }
-    finalBody.space(10);
-  }
+  writeBody(finalBody);
 
   // Header, footer and page numbers on every body page.
   const totalPages = 2 + finalBody.pageIndex;

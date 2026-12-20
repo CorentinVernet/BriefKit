@@ -12,8 +12,7 @@ engine.
 The site sells nothing, uses **no AI** and sends **no data**: everything happens
 in the browser.
 
-- **Live site:** not deployed yet. When it is:
-  `https://briefkit.corentin-informatique89.workers.dev/`
+- **Live site:** <https://briefkit.corentin-informatique89.workers.dev/>
 - **Licence:** MIT.
 - No backend, no database, no account, no build step.
 
@@ -33,6 +32,7 @@ in the browser.
 ```
 .
 ├─ index.html                the four views: home, brief, questionnaire, summary
+├─ privacy.html  legal.html  static information pages, linked from the footer
 ├─ 404.html                  error page, assets loaded from the root
 ├─ _headers                  CSP and the other security headers
 ├─ robots.txt  sitemap.xml   indexing, one address to change
@@ -40,10 +40,10 @@ in the browser.
 ├─ wrangler.jsonc            deployment (Worker name, published directory)
 ├─ .assetsignore             what is never published
 ├─ assets/
-│  ├─ css/                   tokens, base, layout, components, form, summary, print
+│  ├─ css/                   tokens, base, layout, components, form, summary, pages, print
 │  ├─ js/                    theme, language, i18n, router, store, migrate, fields,
-│  │                         questionnaire, document, pdf, briefs, app
-│  ├─ icons/  vendor/        favicon; pdf-lib with its licence and manifest
+│  │                         questionnaire, document, pdf, briefs, app, pages
+│  ├─ icons/  vendor/        favicon and logo; pdf-lib with its licence and manifest
 ├─ data/
 │  ├─ briefs.json            the list of briefs (the only list)
 │  ├─ socle.json             the shared steps: contact, budget/schedule, remarks
@@ -147,7 +147,7 @@ that address.
 - [x] Phase 2 — The website brief
 - [x] Phase 3 — The PC brief (desktop only)
 - [ ] Phase 4 — Dynamic accessibility, PDF and Unicode, security, privacy
-- [ ] Phase 5 — Publication: README, About, legal pages, deployment
+- [ ] Phase 5 — Publication: README, About, legal pages, deployment (legal pages done)
 - [ ] Phase 6 — Handover plan for the two previous sites
 
 ## Known limitations

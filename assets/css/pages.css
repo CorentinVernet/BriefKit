@@ -1,0 +1,37 @@
+/* Long-form pages: privacy and legal notice. */
+
+.prose {
+  padding-block: var(--space-7) var(--space-8);
+  max-width: 46rem;
+}
+
+.prose__title {
+  font-size: var(--text-3xl);
+  margin-block-end: var(--space-3);
+}
+
+.prose__lead {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin-block-end: var(--space-6);
+}
+
+.prose h2 {
+  font-size: var(--text-xl);
+  margin-block: var(--space-6) var(--space-2);
+}
+
+.prose p {
+  margin-block-end: var(--space-3);
+  max-width: var(--measure);
+}
+
+.prose__meta {
+  margin-top: var(--space-7);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.prose__actions {
+  margin-top: var(--space-5);
+}

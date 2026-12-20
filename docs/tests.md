@@ -12,12 +12,12 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 168 common keys; brief bundles website 262, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Translations | 6 languages × 214 common keys; brief bundles website 262, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
 | Schema | 4 briefs, 3 shared steps, 12 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
-| Security | 14 scripts, 2 pages, 7 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
+| Security | 15 scripts, 4 pages, 8 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
-| Accessibility (static) | 40 ids, labels, one `<h1>` per view, 9 contrast pairs × 2 themes |
+| Accessibility (static) | 3 pages, 49 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
 | Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, one complete PC journey |
 | `npm audit` | 0 vulnerabilities |
 
@@ -27,17 +27,37 @@ Chrome 159.0.8154.112 on Linux, headless, site served by `node tools/serve.mjs`,
 driven through the Chrome DevTools Protocol. Both real briefs were completed
 from the first step to the summary; the "Download the PDF" button was clicked,
 the resulting blob was saved, then inspected with `pdfinfo` and `pdftotext`.
+The cover has an indigo band, the BriefKit logo mark, a title block and a
+footer; the table of contents uses dot leaders and the body sections start with
+a short accent rule.
 
 | Brief | Pages | Size | Title | Subject | Header |
 |---|---|---|---|---|---|
-| PC | 3 | 3 651 bytes | PC build brief | Written brief to hand to a PC builder or shop | `%PDF-` |
-| Website | 3 | 2 960 bytes | Website brief | Written brief to hand to a web professional | `%PDF-` |
+| PC | 4 | 23 805 bytes | PC build brief | Written brief to hand to a PC builder or shop | `%PDF-` |
+| Website | 3 | 12 833 bytes | Website brief | Written brief to hand to a web professional | `%PDF-` |
 
 Both files are A4 (595.28 × 841.89 pt), not encrypted and not tagged (PDF/UA
 remains a known limitation). The extracted text contains the numbered sections,
 the section titles and the answers. The test answers included the accented names
 "Élodie Martin" and "Boulangerie artisanale à Lyon"; both extracts preserve the
 accents.
+
+## Legal and privacy pages in a real browser — 20/12/2026
+
+Chrome 159.0.8154.112, headless, both static pages served by
+`node tools/serve.mjs` and driven through the Chrome DevTools Protocol.
+
+| Observation | Result |
+|---|---|
+| `/legal.html?lang=fr` | title « Mentions légales — BriefKit », publisher, director, Cloudflare host and GitHub link present |
+| `/privacy.html?lang=fr` | title « Confidentialité — BriefKit », 30-day contact retention and the consent wording present |
+| Footer current link | `/legal.html` on the legal page, `/privacy.html` on the privacy page |
+| Home footer | links to `/privacy.html` and `/legal.html` |
+| Brand mark | new checklist symbol rendered, with different computed fills for the sheet and the checks |
+| Live language switch | the privacy page switched from French to English without a reload |
+| Theme switch | the static page switched its `data-theme` |
+| Logo assets | `logo.svg`, `logo-white.svg` and `favicon.svg` served with HTTP 200 |
+| JavaScript exceptions | **0** |
 
 ## Previous browser session — 15/12/2026 (demonstration brief)
 
