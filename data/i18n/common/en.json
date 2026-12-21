@@ -377,6 +377,10 @@
     "fullscreenRealSize": "Real size (100 %)",
     "close": "Close",
     "settings": "Settings",
-    "inspectorTitle": "Block settings"
+    "inspectorTitle": "Block settings",
+    "resetAll": "Reset everything",
+    "resetConfirm": "Delete all pages and return to an empty home page?",
+    "canvasLabel": "Mockup canvas",
+    "keyboardHint": "Keyboard: arrow keys move the selected block (Shift for a bigger step); Delete or Backspace removes it."
   }
 }

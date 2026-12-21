@@ -12,7 +12,7 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 312 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Translations | 6 languages × 316 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
 | Schema | 4 briefs, 3 shared steps, 13 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
 | Security | 16 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
@@ -71,6 +71,7 @@ DevTools Protocol.
 | Desktop layout | no horizontal overflow; the sticky inspector is beside the scrollable canvas pane; the colour dialog fits the viewport |
 | Blocks | a hero block and its edited title are stored; the background colour is set to `#FF0000` through the colour wheel |
 | Canvas | real pointer drag changes the block position; the bottom-right handle changes its size; hover cursors are `move`, `nwse-resize` and `grab` |
+| Keyboard | selecting a block from the list keeps keyboard focus; the Right arrow moves it by 8 px; Delete removes it |
 | Width handle | a pointer drag reduces the viewport width; keyboard arrows cross the 1024 px and 600 px thresholds and switch to the tablet, then mobile layout |
 | Zoom | 50 % is stored and "Fit" is restored; the width handle remains visible in fit mode |
 | Responsive layouts | switching to Mobile and adding a text block leaves the desktop layout untouched; the mobile viewport stays at 390 px |
@@ -80,6 +81,7 @@ DevTools Protocol.
 | Recap | three mockup figures: two desktop pages and the Mobile home page |
 | PDF | 5 pages, about 334 KB, 3 embedded images: 2880 × 1800 (Home — Desktop), 2880 × 4064 (Page 2 — Desktop, tall page scaled to fit) and 780 × 1688 (Home — Mobile), plus the row "Page 2 — Gallery" |
 | Narrow inspector | below 1024 px the settings panel is a fixed bottom sheet, hidden behind a Settings toggle; selecting a block opens it automatically; closing and reopening with the toggle works |
+| Reset | "Reset everything" returns to a single empty home page, template blank, desktop viewport at 1440 px and fit zoom |
 | Narrow viewport | no horizontal overflow at 320 px in the editor, the bottom-sheet inspector or the recap |
 | Optional step | unchecking the switch lets the visitor move from Design and content to Technical choices without filling the mockup |
 | JavaScript exceptions | **0** |

@@ -1214,7 +1214,15 @@ export function createMockupEditor({ value, onChange }) {
     palette.append(button);
   }
 
-  const canvas = el("canvas", { class: "mockup-canvas", "aria-hidden": "true" });
+  const canvasHintId = uniqueId("canvas-hint");
+  const keyboardHintId = uniqueId("keyboard-hint");
+  const canvas = el("canvas", {
+    class: "mockup-canvas",
+    tabindex: "0",
+    role: "application",
+    "aria-label": t("mockup.canvasLabel"),
+    "aria-describedby": `${canvasHintId} ${keyboardHintId}`
+  });
   const canvasFallback = el("p", {
     class: "notice mockup-canvas-fallback",
     hidden: true,
@@ -1236,12 +1244,22 @@ export function createMockupEditor({ value, onChange }) {
   });
   const canvasStage = el("div", { class: "mockup-canvas-stage" }, [canvasWrap, widthHandle]);
   const canvasScroll = el("div", { class: "mockup-canvas-scroll" }, [canvasStage]);
-  const canvasHint = el("p", { class: "mockup-hint", text: t("mockup.canvasHint") });
+  const canvasHint = el("p", {
+    class: "mockup-hint",
+    id: canvasHintId,
+    text: t("mockup.canvasHint")
+  });
+  const keyboardHint = el("p", {
+    class: "mockup-hint",
+    id: keyboardHintId,
+    text: t("mockup.keyboardHint")
+  });
 
   const canvasColumn = el("div", { class: "mockup-canvas-column" }, [
     palette,
     canvasScroll,
-    canvasHint
+    canvasHint,
+    keyboardHint
   ]);
 
   const inspector = el("div", { class: "mockup-inspector" });
@@ -1405,6 +1423,18 @@ export function createMockupEditor({ value, onChange }) {
     selectedId = null;
     commit();
     renderAll();
+  }
+
+  function resetMockup() {
+    if (!window.confirm(t("mockup.resetConfirm"))) {
+      return;
+    }
+    model = emptyMockup();
+    selectedId = null;
+    commit();
+    renderAll();
+    setInspectorOpen(false);
+    canvas.focus({ preventScroll: true });
   }
 
   function addBlock(type) {
@@ -1649,6 +1679,19 @@ export function createMockupEditor({ value, onChange }) {
     return button;
   }
 
+  function updatePositionInputs() {
+    const block = selectedBlock();
+    if (!block) {
+      return;
+    }
+    for (const input of inspector.querySelectorAll("[data-mockup-position]")) {
+      const property = input.dataset.mockupPosition;
+      if (input.value !== String(block[property])) {
+        input.value = String(block[property]);
+      }
+    }
+  }
+
   function renderInspector() {
     inspector.replaceChildren();
     const closeInspector = el("button", {
@@ -1686,6 +1729,12 @@ export function createMockupEditor({ value, onChange }) {
       disabled: model.pages.length <= 1
     });
     deletePageButton.addEventListener("click", deletePage);
+    const resetButton = el("button", {
+      class: "button button--danger button--small",
+      type: "button",
+      text: t("mockup.resetAll")
+    });
+    resetButton.addEventListener("click", resetMockup);
 
     inspector.append(
       el("div", { class: "mockup-section" }, [
@@ -1694,7 +1743,7 @@ export function createMockupEditor({ value, onChange }) {
           el("label", { for: pageNameId, text: t("mockup.pageName") }),
           pageNameInput
         ]),
-        el("div", { class: "mockup-actions" }, [deletePageButton])
+        el("div", { class: "mockup-actions" }, [deletePageButton, resetButton])
       ])
     );
 
@@ -1708,12 +1757,14 @@ export function createMockupEditor({ value, onChange }) {
           class: "mockup-block-button",
           type: "button",
           "aria-pressed": block.id === selectedId ? "true" : "false",
+          dataset: { blockId: block.id },
           text: `${index + 1}. ${blockLabel(block)}`
         });
         button.addEventListener("click", () => {
           selectedId = block.id;
           renderCanvas();
           renderInspector();
+          inspector.querySelector(`[data-block-id="${block.id}"]`)?.focus();
         });
         blockList.append(button);
       });
@@ -1789,6 +1840,7 @@ export function createMockupEditor({ value, onChange }) {
         min: String(minimum),
         max: String(maximum),
         step: String(GRID),
+        dataset: { mockupPosition: property },
         value: String(block[property])
       });
       input.addEventListener("input", () => {
@@ -2093,6 +2145,7 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function startDrag(event) {
+    canvas.focus({ preventScroll: true });
     const rect = canvas.getBoundingClientRect();
     const height = mockupPageHeight(currentPage(), model.activeBreakpoint);
     const point = pointFromEvent(event, rect, height);
@@ -2278,6 +2331,51 @@ export function createMockupEditor({ value, onChange }) {
     }
     commit();
     renderAll();
+    event.preventDefault();
+  });
+
+  root.addEventListener("keydown", (event) => {
+    const target = event.target;
+    const onCanvas = target === canvas;
+    const onBlockButton = Boolean(target?.classList?.contains("mockup-block-button"));
+    if (!onCanvas && !onBlockButton) {
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    const block = selectedBlock();
+    if (!block) {
+      return;
+    }
+    if (event.key === "Delete" || event.key === "Backspace") {
+      const index = currentBlocks().findIndex((item) => item.id === block.id);
+      if (index >= 0) {
+        currentBlocks().splice(index, 1);
+      }
+      selectedId = null;
+      commit();
+      renderAll();
+      canvas.focus({ preventScroll: true });
+      event.preventDefault();
+      return;
+    }
+    const step = event.shiftKey ? GRID * 5 : GRID;
+    if (event.key === "ArrowLeft") {
+      block.x -= step;
+    } else if (event.key === "ArrowRight") {
+      block.x += step;
+    } else if (event.key === "ArrowUp") {
+      block.y -= step;
+    } else if (event.key === "ArrowDown") {
+      block.y += step;
+    } else {
+      return;
+    }
+    clampBlock(block);
+    commit();
+    renderCanvas();
+    updatePositionInputs();
     event.preventDefault();
   });
 

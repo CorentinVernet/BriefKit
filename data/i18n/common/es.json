@@ -377,6 +377,10 @@
     "fullscreenRealSize": "Tamaño real (100 %)",
     "close": "Cerrar",
     "settings": "Ajustes",
-    "inspectorTitle": "Ajustes del bloque"
+    "inspectorTitle": "Ajustes del bloque",
+    "resetAll": "Restablecer todo",
+    "resetConfirm": "¿Eliminar todas las páginas y volver a una página de inicio vacía?",
+    "canvasLabel": "Lienzo de la maqueta",
+    "keyboardHint": "Teclado: las flechas mueven el bloque seleccionado (Mayús para un paso mayor); Supr o Retroceso lo elimina."
   }
 }

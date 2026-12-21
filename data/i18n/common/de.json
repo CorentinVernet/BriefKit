@@ -377,6 +377,10 @@
     "fullscreenRealSize": "Originalgröße (100 %)",
     "close": "Schließen",
     "settings": "Einstellungen",
-    "inspectorTitle": "Blockeinstellungen"
+    "inspectorTitle": "Blockeinstellungen",
+    "resetAll": "Alles zurücksetzen",
+    "resetConfirm": "Alle Seiten löschen und zu einer leeren Startseite zurückkehren?",
+    "canvasLabel": "Maquette-Canvas",
+    "keyboardHint": "Tastatur: Pfeiltasten verschieben den ausgewählten Block (Umschalt für einen größeren Schritt); Entf oder Rücktaste löscht ihn."
   }
 }

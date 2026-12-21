@@ -377,6 +377,10 @@
     "fullscreenRealSize": "Tamanho real (100 %)",
     "close": "Fechar",
     "settings": "Definições",
-    "inspectorTitle": "Definições do bloco"
+    "inspectorTitle": "Definições do bloco",
+    "resetAll": "Repor tudo",
+    "resetConfirm": "Eliminar todas as páginas e voltar a uma página de início vazia?",
+    "canvasLabel": "Tela da maquete",
+    "keyboardHint": "Teclado: as setas movem o bloco selecionado (Shift para um passo maior); Delete ou Backspace elimina-o."
   }
 }
