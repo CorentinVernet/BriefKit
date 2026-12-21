@@ -18,7 +18,7 @@ npm test        # routes + a full boot + one complete journey in jsdom
 | Security | 16 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
 | Accessibility (static) | 3 pages, 49 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
-| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, mockup step rendered, one complete PC journey |
+| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, mockup step rendered, French/English step and recap language changes, one complete PC journey |
 | `npm audit` | 0 vulnerabilities |
 
 ## PDF export in a real browser — 20/12/2026
@@ -81,6 +81,23 @@ DevTools Protocol.
 
 The images were listed with `pdfimages -list` and the captions with `pdftotext`.
 The standard PDF measurements above remain unchanged when no mockup is made.
+
+## Language switch in a real browser — 21/12/2026
+
+Chrome 159.0.8154.112, headless, local server, driven through the Chrome DevTools
+Protocol. The home page and the website brief page were opened in French, the
+mockup step was filled in French, then the language was switched to English, to
+German, and the recap was switched back to French while visible.
+
+| Observation | Result |
+|---|---|
+| Home page | French title and two brief cards; no raw translation key |
+| Website brief page | French title "Cahier des charges — site web"; no raw key |
+| Mockup step | step title, create switch, palette, templates, breakpoints and inspector labels follow French → English → German |
+| Brief bundle | German palette "Navigationsleiste" and step title "Maquette (optional)" loaded from the brief bundle, not only the common bundle |
+| Recap | the website recap switched to French while visible (title "Cahier des charges — site web", "1. Maquette", "Modifier") |
+| Raw keys | **none** in the home page, brief page, mockup step, German summary or French summary |
+| JavaScript exceptions | **0** |
 
 ## Previous browser session — 15/12/2026 (demonstration brief)
 

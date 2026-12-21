@@ -31,6 +31,7 @@ const dom = {};
 /** @type {BriefSession | null} */
 let session = null;
 let currentBriefId = null;
+let stopSessionLanguage = null;
 let confirmation = null;
 
 function cacheDom() {
@@ -169,6 +170,8 @@ async function ensureSession(briefId) {
     return session;
   }
   if (session) {
+    stopSessionLanguage?.();
+    stopSessionLanguage = null;
     session = null;
   }
   await loadBrief(briefId);
@@ -185,6 +188,7 @@ async function ensureSession(briefId) {
     requiredNote: dom.requiredNote
   });
   await session.load();
+  stopSessionLanguage = session.listenForLanguageChange();
   currentBriefId = briefId;
   return session;
 }

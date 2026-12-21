@@ -406,7 +406,14 @@ export async function setLanguage(language) {
   const target = isSupported(language) ? language : FALLBACK_LANGUAGE;
   const previous = activeLanguage;
 
-  await loadLanguage(target);
+  if (activeBrief) {
+    // A brief bundle must be loaded for the new language too: otherwise its
+    // step titles and labels fall back to English while the common bundle has
+    // already switched.
+    await loadBrief(activeBrief, target);
+  } else {
+    await loadLanguage(target);
+  }
   const available = Boolean(bundles.get(`common:${target}`));
   const applied = available ? target : FALLBACK_LANGUAGE;
 

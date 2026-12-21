@@ -819,7 +819,17 @@ export class BriefSession {
 
   /** Subscribes the session to the language event. Returns an unsubscribe. */
   listenForLanguageChange() {
-    const handler = () => this.refresh();
+    const handler = () => {
+      const questionnaire = document.getElementById("view-questionnaire");
+      const summary = document.getElementById("view-summary");
+      const visible = (node) => Boolean(node && !node.hidden);
+      // The same session survives a trip to the home or brief page; do not
+      // repaint a hidden questionnaire there.
+      if (!visible(questionnaire) && !visible(summary)) {
+        return;
+      }
+      this.refresh();
+    };
     document.addEventListener(LANGUAGE_CHANGE_EVENT, handler);
     return () => document.removeEventListener(LANGUAGE_CHANGE_EVENT, handler);
   }

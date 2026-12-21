@@ -220,6 +220,31 @@ try {
     report.error("#/website/step/mockup did not render the mockup editor");
   }
 
+  // A language change must re-render the visible step and load the brief's
+  // bundle for the new language, not only the shared bundle.
+  const switchLanguage = async (code, expectedTitle) => {
+    const select = doc.getElementById("language-select");
+    if (!select) {
+      return false;
+    }
+    select.value = code;
+    select.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    const started = Date.now();
+    while (Date.now() - started < 2500) {
+      if ((doc.getElementById("step-title")?.textContent ?? "") === expectedTitle) {
+        return true;
+      }
+      await tick(50);
+    }
+    return false;
+  };
+  if (!(await switchLanguage("fr", "Maquette (facultatif)"))) {
+    report.error("the questionnaire step did not follow a language change to French");
+  }
+  if (!(await switchLanguage("en", "Mockup (optional)"))) {
+    report.error("the questionnaire step did not follow a language change back to English");
+  }
+
   await go("#/website/summary");
   const summary = visibleViews();
   if (summary.visible !== 1 || summary.names[0] !== "summary") {
@@ -342,6 +367,30 @@ try {
   }
   if (!recap.includes("Points to define with the provider")) {
     report.error('the recap does not collect the "I don\'t know" answer in the open points section');
+  }
+
+  // The recap must follow a language change too, using the brief's new bundle.
+  const switchLanguageOnSummary = async (code, expectedTitle) => {
+    const select = doc.getElementById("language-select");
+    if (!select) {
+      return false;
+    }
+    select.value = code;
+    select.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    const started = Date.now();
+    while (Date.now() - started < 2500) {
+      if ((doc.querySelector(".summary__title")?.textContent ?? "") === expectedTitle) {
+        return true;
+      }
+      await tick(50);
+    }
+    return false;
+  };
+  if (!(await switchLanguageOnSummary("fr", "Cahier des charges — PC fixe"))) {
+    report.error("the recap did not follow a language change to French");
+  }
+  if (!(await switchLanguageOnSummary("en", "PC build brief"))) {
+    report.error("the recap did not follow a language change back to English");
   }
 } catch (error) {
   report.error(`the jsdom boot failed: ${error.message}`);

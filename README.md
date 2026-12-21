@@ -132,6 +132,12 @@ Two kinds of bundle, loaded in parallel and only when needed:
 Lookup order: brief, then common, then both in English, then the key. Opening the
 home page never downloads a brief's strings.
 
+Changing the language reloads the common bundle and the active brief's bundle,
+then re-renders the visible questionnaire step or recap without losing the
+answers. Mockup text (page names, block content, template sample text) is the
+visitor's content: it stays in the language it was written in, while the editor
+labels and document captions follow the active language.
+
 ## Accessibility
 
 WCAG 2.2 AA is the target. Required fields carry `required` and `aria-required`,
