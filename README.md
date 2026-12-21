@@ -96,9 +96,10 @@ them. No price is invented.
 
 The website brief also has an optional **mockup** step: a page editor with
 desktop, tablet and mobile layouts, draggable and resizable blocks, a colour
-wheel per block, three starting templates and image placeholders. The rendered
-pages are added to the recap and to the PDF. The mockup is a plain JSON answer;
-no image is uploaded.
+wheel per block, a resizable responsive viewport, auto-extending pages, cursor
+feedback, three starting templates, image placeholders and a full-screen 100 %
+preview. The rendered pages are added to the recap and to the PDF. The mockup is
+a plain JSON answer; no image is uploaded.
 
 ## Rules the engine keeps
 
@@ -150,8 +151,9 @@ respected and touch targets are at least 44 px.
 
 The mockup editor uses a canvas for the visual preview. The block list, the
 inspector fields and the hex field of the colour dialog are the keyboard path;
-the colour wheel also responds to arrow keys. The canvas itself is hidden from
-assistive technologies.
+the colour wheel and the responsive width handle also respond to arrow keys.
+The canvas itself is hidden from assistive technologies; the full-screen preview
+is a labelled image in a modal dialog.
 
 ## Deployment
 

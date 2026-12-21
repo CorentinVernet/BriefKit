@@ -277,6 +277,10 @@
   padding-block: var(--space-5) var(--space-7);
 }
 
+.questionnaire.questionnaire--wide {
+  max-width: 96rem;
+}
+
 .questionnaire__head {
   display: grid;
   gap: var(--space-2);

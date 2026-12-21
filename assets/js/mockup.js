@@ -19,6 +19,11 @@ const GRID = 8;
 const MIN_WIDTH = 40;
 const MIN_HEIGHT = 30;
 const PDF_SCALE = 2;
+const PAGE_BOTTOM_MARGIN = 80;
+const MAX_PAGE_HEIGHT = 6000;
+const MIN_PREVIEW_WIDTH = 280;
+const MAX_PREVIEW_WIDTH = 1920;
+const MAX_CANVAS_PIXELS = 30_000_000;
 
 export const MOCKUP_BREAKPOINTS = {
   desktop: { width: 1440, height: 900, labelKey: "mockup.breakpoint.desktop" },
@@ -27,6 +32,33 @@ export const MOCKUP_BREAKPOINTS = {
 };
 
 export const MOCKUP_BREAKPOINT_IDS = ["desktop", "tablet", "mobile"];
+
+/** Width thresholds used by the live responsive viewport. */
+export function mockupBreakpointForWidth(width) {
+  const value = Number(width) || 0;
+  if (value >= 1024) {
+    return "desktop";
+  }
+  if (value >= 600) {
+    return "tablet";
+  }
+  return "mobile";
+}
+
+/** The page grows when a block extends below its breakpoint's base height. */
+export function mockupPageHeight(page, breakpoint) {
+  const bp = MOCKUP_BREAKPOINTS[breakpoint] ?? MOCKUP_BREAKPOINTS.desktop;
+  const blocks = page?.layouts?.[breakpoint] ?? [];
+  const bottom = blocks.reduce((maximum, block) => Math.max(maximum, block.y + block.h), 0);
+  if (bottom <= bp.height) {
+    return bp.height;
+  }
+  return clamp(
+    Math.ceil(Math.max(bp.height, bottom + PAGE_BOTTOM_MARGIN)),
+    bp.height,
+    MAX_PAGE_HEIGHT
+  );
+}
 
 export const MOCKUP_BLOCK_TYPES = [
   "header",
@@ -86,6 +118,8 @@ export function emptyMockup() {
     template: "blank",
     activePageId: id,
     activeBreakpoint: "desktop",
+    previewWidth: MOCKUP_BREAKPOINTS.desktop.width,
+    zoom: "fit",
     pages: [{ id, name: pageName(1), layouts: emptyLayouts() }]
   };
 }
@@ -197,9 +231,9 @@ function normalizeBlock(raw, breakpoint) {
     fg: isValidHex(raw.fg) ? raw.fg : DEFAULT_COLORS[raw.type].fg
   };
   block.w = clamp(block.w, MIN_WIDTH, bp.width);
-  block.h = clamp(block.h, MIN_HEIGHT, bp.height);
+  block.h = clamp(block.h, MIN_HEIGHT, MAX_PAGE_HEIGHT);
   block.x = clamp(block.x, 0, bp.width - block.w);
-  block.y = clamp(block.y, 0, bp.height - block.h);
+  block.y = clamp(block.y, 0, MAX_PAGE_HEIGHT - block.h);
   for (const key of ["site", "links", "title", "subtitle", "button", "text", "description"]) {
     if (typeof block[key] !== "string") {
       block[key] = "";
@@ -240,11 +274,31 @@ export function normalizeMockup(value) {
     return fresh;
   }
 
+  let activeBreakpoint = MOCKUP_BREAKPOINT_IDS.includes(value.activeBreakpoint)
+    ? value.activeBreakpoint
+    : "desktop";
+  let previewWidth = Number.isFinite(Number(value.previewWidth))
+    ? clamp(Math.round(Number(value.previewWidth)), MIN_PREVIEW_WIDTH, MAX_PREVIEW_WIDTH)
+    : MOCKUP_BREAKPOINTS[activeBreakpoint].width;
+  if (Number.isFinite(Number(value.previewWidth))) {
+    activeBreakpoint = mockupBreakpointForWidth(previewWidth);
+  }
+  const storedZoom = value.zoom;
+  const numericZoom = Number(storedZoom);
+  const zoom =
+    storedZoom === "fit"
+      ? "fit"
+      : [0.5, 0.75, 1].includes(numericZoom)
+        ? numericZoom
+        : "fit";
+
   return {
     version: 1,
     template: TEMPLATE_IDS.includes(value.template) ? value.template : "blank",
     activePageId: pages.some((page) => page.id === value.activePageId) ? value.activePageId : pages[0].id,
-    activeBreakpoint: MOCKUP_BREAKPOINT_IDS.includes(value.activeBreakpoint) ? value.activeBreakpoint : "desktop",
+    activeBreakpoint,
+    previewWidth,
+    zoom,
     pages
   };
 }
@@ -265,6 +319,11 @@ function templateBlock(type, breakpoint, x, y, w, h, overrides = {}) {
   return createMockupBlock(type, breakpoint, { x: snap(x), y: snap(y), w, h, ...overrides });
 }
 
+/** Keeps the template footer inside the base artboard after grid snapping. */
+function templateFooterY(breakpoint) {
+  return MOCKUP_BREAKPOINTS[breakpoint].height - 88;
+}
+
 function onePageTemplate(breakpoint) {
   if (breakpoint === "desktop") {
     return [
@@ -273,7 +332,7 @@ function onePageTemplate(breakpoint) {
       templateBlock("heading", breakpoint, 120, 480, 560, 60),
       templateBlock("text", breakpoint, 120, 550, 560, 120),
       templateBlock("image", breakpoint, 720, 480, 600, 240),
-      templateBlock("footer", breakpoint, 0, 820, 1440, 80)
+      templateBlock("footer", breakpoint, 0, templateFooterY(breakpoint), MOCKUP_BREAKPOINTS[breakpoint].width, 80)
     ];
   }
   if (breakpoint === "tablet") {
@@ -283,7 +342,7 @@ function onePageTemplate(breakpoint) {
       templateBlock("heading", breakpoint, 48, 440, 672, 60),
       templateBlock("text", breakpoint, 48, 510, 672, 120),
       templateBlock("image", breakpoint, 48, 650, 672, 220),
-      templateBlock("footer", breakpoint, 0, 944, 768, 80)
+      templateBlock("footer", breakpoint, 0, templateFooterY(breakpoint), MOCKUP_BREAKPOINTS[breakpoint].width, 80)
     ];
   }
   return [
@@ -292,7 +351,7 @@ function onePageTemplate(breakpoint) {
     templateBlock("heading", breakpoint, 24, 392, 342, 60),
     templateBlock("text", breakpoint, 24, 460, 342, 110),
     templateBlock("image", breakpoint, 24, 590, 342, 160),
-    templateBlock("footer", breakpoint, 0, 764, 390, 80)
+    templateBlock("footer", breakpoint, 0, templateFooterY(breakpoint), MOCKUP_BREAKPOINTS[breakpoint].width, 80)
   ];
 }
 
@@ -311,7 +370,7 @@ function showcaseTemplate(breakpoint) {
         text: t("mockup.sample.cardText")
       }),
       templateBlock("text", breakpoint, 120, 720, 1200, 80),
-      templateBlock("footer", breakpoint, 0, 820, 1440, 80)
+      templateBlock("footer", breakpoint, 0, templateFooterY(breakpoint), MOCKUP_BREAKPOINTS[breakpoint].width, 80)
     ];
   }
   if (breakpoint === "tablet") {
@@ -322,7 +381,7 @@ function showcaseTemplate(breakpoint) {
       templateBlock("card", breakpoint, 279, 420, 210, 180),
       templateBlock("card", breakpoint, 510, 420, 210, 180),
       templateBlock("text", breakpoint, 48, 640, 672, 100),
-      templateBlock("footer", breakpoint, 0, 944, 768, 80)
+      templateBlock("footer", breakpoint, 0, templateFooterY(breakpoint), MOCKUP_BREAKPOINTS[breakpoint].width, 80)
     ];
   }
   return [
@@ -331,7 +390,7 @@ function showcaseTemplate(breakpoint) {
     templateBlock("card", breakpoint, 24, 370, 342, 120),
     templateBlock("card", breakpoint, 24, 505, 342, 120),
     templateBlock("card", breakpoint, 24, 640, 342, 120),
-    templateBlock("footer", breakpoint, 0, 764, 390, 80)
+    templateBlock("footer", breakpoint, 0, templateFooterY(breakpoint), MOCKUP_BREAKPOINTS[breakpoint].width, 80)
   ];
 }
 
@@ -841,9 +900,14 @@ function drawSelection(ctx, block) {
 
 export function renderMockupPage(page, breakpoint, scale = PDF_SCALE) {
   const bp = MOCKUP_BREAKPOINTS[breakpoint] ?? MOCKUP_BREAKPOINTS.desktop;
+  const height = mockupPageHeight(page, breakpoint);
+  const renderScale = Math.min(
+    scale,
+    Math.max(1, Math.sqrt(MAX_CANVAS_PIXELS / (bp.width * height)))
+  );
   const canvas = document.createElement("canvas");
-  canvas.width = bp.width * scale;
-  canvas.height = bp.height * scale;
+  canvas.width = Math.max(1, Math.round(bp.width * renderScale));
+  canvas.height = Math.max(1, Math.round(height * renderScale));
   let ctx = null;
   try {
     ctx = canvas.getContext("2d");
@@ -853,9 +917,9 @@ export function renderMockupPage(page, breakpoint, scale = PDF_SCALE) {
   if (!ctx) {
     return canvas;
   }
-  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(0, 0, bp.width, bp.height);
+  ctx.fillRect(0, 0, bp.width, height);
   for (const block of page.layouts?.[breakpoint] ?? []) {
     drawBlock(ctx, block);
   }
@@ -990,11 +1054,14 @@ export function createMockupEditor({ value, onChange }) {
   let model = normalizeMockup(value);
   let selectedId = null;
   let drag = null;
+  let pan = null;
+  let widthDrag = null;
   let colorTarget = null;
   let wheelDragging = false;
   let fieldCounter = 0;
   let wheelState = { h: 220, s: 0.65, v: 0.85 };
   let wheelBase = null;
+  let currentZoom = 1;
 
   const root = el("div", { class: "mockup-editor" });
 
@@ -1025,9 +1092,9 @@ export function createMockupEditor({ value, onChange }) {
   function clampBlock(block) {
     const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
     block.w = clamp(snap(block.w), MIN_WIDTH, bp.width);
-    block.h = clamp(snap(block.h), MIN_HEIGHT, bp.height);
+    block.h = clamp(snap(block.h), MIN_HEIGHT, MAX_PAGE_HEIGHT);
     block.x = clamp(snap(block.x), 0, bp.width - block.w);
-    block.y = clamp(snap(block.y), 0, bp.height - block.h);
+    block.y = clamp(snap(block.y), 0, MAX_PAGE_HEIGHT - block.h);
   }
 
   /* ---------- Static toolbar ---------- */
@@ -1073,10 +1140,50 @@ export function createMockupEditor({ value, onChange }) {
   });
   addPageButton.addEventListener("click", addPage);
 
+  const widthValue = el("span", {
+    class: "mockup-width-value",
+    text: t("mockup.widthValue", { width: model.previewWidth })
+  });
+
+  const zoomSelect = el("select", {
+    class: "mockup-select",
+    id: uniqueId("zoom"),
+    "aria-label": t("mockup.zoomLabel")
+  });
+  for (const [value, labelKey] of [
+    ["fit", "mockup.zoom.fit"],
+    ["0.5", "mockup.zoom.50"],
+    ["0.75", "mockup.zoom.75"],
+    ["1", "mockup.zoom.100"]
+  ]) {
+    zoomSelect.append(el("option", { value, text: t(labelKey) }));
+  }
+  zoomSelect.value = String(model.zoom);
+  zoomSelect.addEventListener("change", () => {
+    model.zoom = zoomSelect.value === "fit" ? "fit" : Number(zoomSelect.value);
+    commit();
+    renderCanvas();
+  });
+
+  const zoomLabel = el("label", { class: "mockup-field mockup-field--inline" }, [
+    el("span", { text: t("mockup.zoomLabel") }),
+    zoomSelect
+  ]);
+
+  const fullscreenButton = el("button", {
+    class: "button button--ghost button--small",
+    type: "button",
+    text: t("mockup.fullscreen")
+  });
+  fullscreenButton.addEventListener("click", openFullscreen);
+
   const toolbar = el("div", { class: "mockup-toolbar" }, [
     templateLabel,
     breakpointGroup,
-    addPageButton
+    widthValue,
+    zoomLabel,
+    addPageButton,
+    fullscreenButton
   ]);
 
   const tabs = el("div", { class: "mockup-tabs", role: "group", "aria-label": t("mockup.pages") });
@@ -1102,15 +1209,27 @@ export function createMockupEditor({ value, onChange }) {
     hidden: true,
     text: t("mockup.canvasUnavailable")
   });
-  const canvasWrap = el("div", { class: "mockup-canvas-wrap mockup-canvas-wrap--desktop" }, [
+  const canvasWrap = el("div", { class: "mockup-canvas-wrap" }, [
     canvas,
     canvasFallback
   ]);
+  const widthHandle = el("div", {
+    class: "mockup-width-handle",
+    role: "separator",
+    "aria-orientation": "vertical",
+    tabindex: "0",
+    "aria-label": t("mockup.widthHandle"),
+    "aria-valuemin": String(MIN_PREVIEW_WIDTH),
+    "aria-valuemax": String(MAX_PREVIEW_WIDTH),
+    "aria-valuenow": String(model.previewWidth)
+  });
+  const canvasStage = el("div", { class: "mockup-canvas-stage" }, [canvasWrap, widthHandle]);
+  const canvasScroll = el("div", { class: "mockup-canvas-scroll" }, [canvasStage]);
   const canvasHint = el("p", { class: "mockup-hint", text: t("mockup.canvasHint") });
 
   const canvasColumn = el("div", { class: "mockup-canvas-column" }, [
     palette,
-    canvasWrap,
+    canvasScroll,
     canvasHint
   ]);
 
@@ -1195,6 +1314,56 @@ export function createMockupEditor({ value, onChange }) {
     ]
   );
 
+  /* ---------- Full-screen preview ---------- */
+
+  const fullscreenTitleId = uniqueId("fullscreen-title");
+  const fullscreenTitle = el("h2", {
+    class: "mockup-fullscreen__title",
+    id: fullscreenTitleId,
+    text: t("mockup.fullscreenTitle")
+  });
+  const fullscreenPages = el("div", {
+    class: "mockup-fullscreen__pages",
+    role: "group",
+    "aria-label": t("mockup.pages")
+  });
+  const fullscreenBreakpoints = el("div", {
+    class: "mockup-fullscreen__breakpoints",
+    role: "group",
+    "aria-label": t("mockup.breakpointLabel")
+  });
+  const fullscreenCanvasArea = el("div", { class: "mockup-fullscreen__canvas-area" });
+  const fullscreenClose = el("button", {
+    class: "button button--ghost",
+    type: "button",
+    text: t("mockup.close")
+  });
+  const fullscreenDialog = el(
+    "dialog",
+    {
+      class: "mockup-fullscreen",
+      "aria-labelledby": fullscreenTitleId
+    },
+    [
+      el("div", { class: "mockup-fullscreen__header" }, [
+        el("div", { class: "mockup-fullscreen__title-row" }, [
+          fullscreenTitle,
+          el("span", {
+            class: "mockup-fullscreen__meta",
+            text: t("mockup.fullscreenRealSize")
+          })
+        ]),
+        el("div", { class: "mockup-fullscreen__controls" }, [
+          fullscreenPages,
+          fullscreenBreakpoints,
+          fullscreenClose
+        ])
+      ]),
+      fullscreenCanvasArea
+    ]
+  );
+  fullscreenClose.addEventListener("click", () => fullscreenDialog.close());
+
   /* ---------- Page and block actions ---------- */
 
   function addPage() {
@@ -1228,20 +1397,96 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function addBlock(type) {
-    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
     const block = createMockupBlock(type, model.activeBreakpoint);
     if (type !== "header" && type !== "footer") {
       const blocks = currentBlocks();
       const bottom = blocks.reduce((maximum, item) => Math.max(maximum, item.y + item.h), 0);
-      block.y = snap(Math.min(bottom + 24, bp.height - block.h - 24));
-      if (block.y < 24) {
-        block.y = 24;
-      }
+      block.y = snap(bottom + 24);
     }
+    clampBlock(block);
     currentBlocks().push(block);
     selectedId = block.id;
     commit();
     renderAll();
+  }
+
+  function setPreviewWidth(value) {
+    const next = clamp(Math.round(value), MIN_PREVIEW_WIDTH, MAX_PREVIEW_WIDTH);
+    if (next === model.previewWidth) {
+      return;
+    }
+    model.previewWidth = next;
+    const nextBreakpoint = mockupBreakpointForWidth(next);
+    const changedBreakpoint = nextBreakpoint !== model.activeBreakpoint;
+    if (changedBreakpoint) {
+      model.activeBreakpoint = nextBreakpoint;
+      selectedId = null;
+    }
+    widthHandle.setAttribute("aria-valuenow", String(next));
+    widthValue.textContent = t("mockup.widthValue", { width: next });
+    renderBreakpoints();
+    renderCanvas();
+    if (changedBreakpoint) {
+      renderInspector();
+    }
+  }
+
+  function renderFullscreen() {
+    fullscreenPages.replaceChildren();
+    fullscreenBreakpoints.replaceChildren();
+    for (const page of model.pages) {
+      const button = el("button", {
+        class: "mockup-fullscreen__button",
+        type: "button",
+        "aria-pressed": page.id === model.activePageId ? "true" : "false",
+        text: page.name || t("mockup.page")
+      });
+      button.addEventListener("click", () => {
+        model.activePageId = page.id;
+        selectedId = null;
+        commit();
+        renderFullscreen();
+        renderAll();
+      });
+      fullscreenPages.append(button);
+    }
+    for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+      const button = el("button", {
+        class: "mockup-fullscreen__button",
+        type: "button",
+        "aria-pressed": breakpoint === model.activeBreakpoint ? "true" : "false",
+        text: t(MOCKUP_BREAKPOINTS[breakpoint].labelKey)
+      });
+      button.addEventListener("click", () => {
+        model.activeBreakpoint = breakpoint;
+        model.previewWidth = MOCKUP_BREAKPOINTS[breakpoint].width;
+        selectedId = null;
+        commit();
+        renderFullscreen();
+        renderAll();
+      });
+      fullscreenBreakpoints.append(button);
+    }
+    fullscreenCanvasArea.replaceChildren();
+    const page = currentPage();
+    const canvas = renderMockupPage(page, model.activeBreakpoint, 1);
+    canvas.className = "mockup-fullscreen__canvas";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute(
+      "aria-label",
+      t("mockup.pdfCaption", {
+        page: page.name || t("mockup.page"),
+        view: t(MOCKUP_BREAKPOINTS[model.activeBreakpoint].labelKey)
+      })
+    );
+    fullscreenCanvasArea.append(canvas);
+  }
+
+  function openFullscreen() {
+    renderFullscreen();
+    if (!fullscreenDialog.open) {
+      fullscreenDialog.showModal();
+    }
   }
 
   /* ---------- Tabs, breakpoints, canvas ---------- */
@@ -1276,6 +1521,7 @@ export function createMockupEditor({ value, onChange }) {
       });
       button.addEventListener("click", () => {
         model.activeBreakpoint = breakpoint;
+        model.previewWidth = MOCKUP_BREAKPOINTS[breakpoint].width;
         selectedId = null;
         commit();
         renderAll();
@@ -1286,9 +1532,31 @@ export function createMockupEditor({ value, onChange }) {
 
   function renderCanvas() {
     const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
-    canvasWrap.className = `mockup-canvas-wrap mockup-canvas-wrap--${model.activeBreakpoint}`;
-    canvas.width = bp.width * 2;
-    canvas.height = bp.height * 2;
+    const page = currentPage();
+    const pageHeightValue = mockupPageHeight(page, model.activeBreakpoint);
+    const scrollStyle = window.getComputedStyle?.(canvasScroll);
+    const horizontalPadding = scrollStyle
+      ? (Number.parseFloat(scrollStyle.paddingLeft) || 0) +
+        (Number.parseFloat(scrollStyle.paddingRight) || 0)
+      : 0;
+    const availableWidth = Math.max(0, canvasScroll.clientWidth - horizontalPadding - 18);
+    const zoomValue =
+      model.zoom === "fit"
+        ? availableWidth > 0
+          ? Math.min(1, availableWidth / model.previewWidth)
+          : 1
+        : clamp(Number(model.zoom) || 1, 0.25, 2);
+    currentZoom = zoomValue;
+    const displayWidth = Math.max(200, Math.round(model.previewWidth * zoomValue));
+    canvasWrap.style.width = `${displayWidth}px`;
+    widthHandle.setAttribute("aria-valuenow", String(model.previewWidth));
+    widthValue.textContent = t("mockup.widthValue", { width: model.previewWidth });
+    const renderScale = Math.min(
+      2,
+      Math.max(1, Math.sqrt(MAX_CANVAS_PIXELS / (bp.width * pageHeightValue)))
+    );
+    canvas.width = Math.max(1, Math.round(bp.width * renderScale));
+    canvas.height = Math.max(1, Math.round(pageHeightValue * renderScale));
     let ctx = null;
     try {
       ctx = canvas.getContext("2d");
@@ -1302,11 +1570,11 @@ export function createMockupEditor({ value, onChange }) {
     }
     canvas.hidden = false;
     canvasFallback.hidden = true;
-    ctx.setTransform(2, 0, 0, 2, 0, 0);
-    ctx.clearRect(0, 0, bp.width, bp.height);
+    ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
+    ctx.clearRect(0, 0, bp.width, pageHeightValue);
     ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, bp.width, bp.height);
-    drawGrid(ctx, bp.width, bp.height);
+    ctx.fillRect(0, 0, bp.width, pageHeightValue);
+    drawGrid(ctx, bp.width, pageHeightValue);
     for (const block of currentBlocks()) {
       drawBlock(ctx, block);
     }
@@ -1473,9 +1741,9 @@ export function createMockupEditor({ value, onChange }) {
     const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
     const fields = [
       ["x", "mockup.x", 0, bp.width],
-      ["y", "mockup.y", 0, bp.height],
+      ["y", "mockup.y", 0, MAX_PAGE_HEIGHT],
       ["w", "mockup.width", MIN_WIDTH, bp.width],
-      ["h", "mockup.height", MIN_HEIGHT, bp.height]
+      ["h", "mockup.height", MIN_HEIGHT, MAX_PAGE_HEIGHT]
     ];
     for (const [property, labelKey, minimum, maximum] of fields) {
       const id = uniqueId(property);
@@ -1720,13 +1988,42 @@ export function createMockupEditor({ value, onChange }) {
 
   /* ---------- Canvas pointer interactions ---------- */
 
-  function pointFromEvent(event) {
+  function pointFromEvent(
+    event,
+    rect = canvas.getBoundingClientRect(),
+    height = mockupPageHeight(currentPage(), model.activeBreakpoint)
+  ) {
     const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
-    const rect = canvas.getBoundingClientRect();
     return {
       x: ((event.clientX - rect.left) / rect.width) * bp.width,
-      y: ((event.clientY - rect.top) / rect.height) * bp.height
+      y: ((event.clientY - rect.top) / rect.height) * height
     };
+  }
+
+  function setCanvasCursor(cursor) {
+    if (cursor) {
+      canvas.dataset.cursor = cursor;
+    } else {
+      delete canvas.dataset.cursor;
+    }
+  }
+
+  function hoverCursor(point) {
+    const selected = selectedBlock();
+    if (selected) {
+      const handle = handleAt(selected, point);
+      if (handle) {
+        return handle === "nw" || handle === "se" ? "nwse-resize" : "nesw-resize";
+      }
+    }
+    return blockAt(point) ? "move" : "grab";
+  }
+
+  function updateHoverCursor(event) {
+    if (drag || pan) {
+      return;
+    }
+    setCanvasCursor(hoverCursor(pointFromEvent(event)));
   }
 
   function blockAt(point) {
@@ -1761,7 +2058,9 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function startDrag(event) {
-    const point = pointFromEvent(event);
+    const rect = canvas.getBoundingClientRect();
+    const height = mockupPageHeight(currentPage(), model.activeBreakpoint);
+    const point = pointFromEvent(event, rect, height);
     const selected = selectedBlock();
     if (selected) {
       const handle = handleAt(selected, point);
@@ -1772,9 +2071,12 @@ export function createMockupEditor({ value, onChange }) {
           handle,
           startX: point.x,
           startY: point.y,
-          original: { x: selected.x, y: selected.y, w: selected.w, h: selected.h }
+          original: { x: selected.x, y: selected.y, w: selected.w, h: selected.h },
+          rect,
+          pageHeight: height
         };
         canvas.setPointerCapture?.(event.pointerId);
+        setCanvasCursor(handle === "nw" || handle === "se" ? "nwse-resize" : "nesw-resize");
         event.preventDefault();
         return;
       }
@@ -1786,29 +2088,49 @@ export function createMockupEditor({ value, onChange }) {
         mode: "move",
         block,
         offsetX: point.x - block.x,
-        offsetY: point.y - block.y
+        offsetY: point.y - block.y,
+        rect,
+        pageHeight: height
       };
       canvas.setPointerCapture?.(event.pointerId);
+      setCanvasCursor("grabbing");
       renderCanvas();
       renderInspector();
       event.preventDefault();
       return;
     }
     selectedId = null;
+    pan = {
+      startX: event.clientX,
+      startY: event.clientY,
+      left: canvasScroll.scrollLeft,
+      top: canvasScroll.scrollTop
+    };
+    canvas.setPointerCapture?.(event.pointerId);
+    setCanvasCursor("grabbing");
     renderCanvas();
     renderInspector();
+    event.preventDefault();
   }
 
   function moveDrag(event) {
-    if (!drag) {
+    if (pan) {
+      canvasScroll.scrollLeft = pan.left - (event.clientX - pan.startX);
+      canvasScroll.scrollTop = pan.top - (event.clientY - pan.startY);
+      event.preventDefault();
       return;
     }
-    const point = pointFromEvent(event);
+    if (!drag) {
+      updateHoverCursor(event);
+      return;
+    }
+    const point = pointFromEvent(event, drag.rect, drag.pageHeight);
     const block = drag.block;
     if (drag.mode === "move") {
       block.x = snap(point.x - drag.offsetX);
       block.y = snap(point.y - drag.offsetY);
       clampBlock(block);
+      setCanvasCursor("grabbing");
       renderCanvas();
       event.preventDefault();
       return;
@@ -1840,11 +2162,18 @@ export function createMockupEditor({ value, onChange }) {
     block.w = snap(w);
     block.h = snap(h);
     clampBlock(block);
+    setCanvasCursor(drag.handle === "nw" || drag.handle === "se" ? "nwse-resize" : "nesw-resize");
     renderCanvas();
     event.preventDefault();
   }
 
   function endDrag(event) {
+    if (pan) {
+      canvas.releasePointerCapture?.(event.pointerId);
+      pan = null;
+      updateHoverCursor(event);
+      return;
+    }
     if (!drag) {
       return;
     }
@@ -1853,24 +2182,104 @@ export function createMockupEditor({ value, onChange }) {
     commit();
     renderCanvas();
     renderInspector();
+    updateHoverCursor(event);
   }
 
   canvas.addEventListener("pointerdown", startDrag);
   canvas.addEventListener("pointermove", moveDrag);
   canvas.addEventListener("pointerup", endDrag);
   canvas.addEventListener("pointercancel", endDrag);
+  canvas.addEventListener("pointerleave", () => {
+    if (!drag && !pan) {
+      setCanvasCursor("grab");
+    }
+  });
+
+  widthHandle.addEventListener("pointerdown", (event) => {
+    widthDrag = { startX: event.clientX, startWidth: model.previewWidth, zoom: currentZoom || 1 };
+    widthHandle.setPointerCapture?.(event.pointerId);
+    event.preventDefault();
+  });
+  widthHandle.addEventListener("pointermove", (event) => {
+    if (!widthDrag) {
+      return;
+    }
+    setPreviewWidth(widthDrag.startWidth + (event.clientX - widthDrag.startX) / (widthDrag.zoom || 1));
+    event.preventDefault();
+  });
+  widthHandle.addEventListener("pointerup", (event) => {
+    if (!widthDrag) {
+      return;
+    }
+    widthHandle.releasePointerCapture?.(event.pointerId);
+    widthDrag = null;
+    commit();
+    renderAll();
+  });
+  widthHandle.addEventListener("pointercancel", (event) => {
+    if (!widthDrag) {
+      return;
+    }
+    widthHandle.releasePointerCapture?.(event.pointerId);
+    widthDrag = null;
+    commit();
+    renderAll();
+  });
+  widthHandle.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 50 : 10;
+    if (event.key === "ArrowLeft") {
+      setPreviewWidth(model.previewWidth - step);
+    } else if (event.key === "ArrowRight") {
+      setPreviewWidth(model.previewWidth + step);
+    } else {
+      return;
+    }
+    commit();
+    renderAll();
+    event.preventDefault();
+  });
 
   /* ---------- Boot ---------- */
 
   function renderAll() {
     templateSelect.value = model.template;
+    zoomSelect.value = String(model.zoom);
     renderTabs();
     renderBreakpoints();
     renderCanvas();
     renderInspector();
   }
 
-  root.append(toolbar, tabs, body, dialog);
+  root.append(toolbar, tabs, body, dialog, fullscreenDialog);
   renderAll();
+
+  if (typeof ResizeObserver === "function") {
+    let resizeFrame = 0;
+    const observer = new ResizeObserver(() => {
+      if (!canvasScroll.isConnected) {
+        observer.disconnect();
+        return;
+      }
+      if (resizeFrame) {
+        return;
+      }
+      const schedule = () => {
+        resizeFrame = 0;
+        if (canvasScroll.isConnected) {
+          renderCanvas();
+        }
+      };
+      resizeFrame =
+        typeof window.requestAnimationFrame === "function"
+          ? window.requestAnimationFrame(schedule)
+          : window.setTimeout(schedule, 0);
+    });
+    observer.observe(canvasScroll);
+  }
+  window.setTimeout(() => {
+    if (canvasScroll.isConnected) {
+      renderCanvas();
+    }
+  }, 0);
   return root;
 }

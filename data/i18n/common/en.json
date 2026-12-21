@@ -324,7 +324,7 @@
     "hex": "Hex colour",
     "apply": "Apply",
     "cancel": "Cancel",
-    "canvasHint": "Drag blocks to move them and use the corner handles to resize them. The block list and the fields below also edit everything with the keyboard.",
+    "canvasHint": "Drag blocks to move them and use the corner handles to resize them. Drag empty space to scroll the page. The block list and the fields below also edit everything with the keyboard.",
     "canvasUnavailable": "The visual preview is not available in this browser. The block list and the fields below still edit the mockup.",
     "imagePlaceholder": "Image",
     "formName": "Name",
@@ -362,6 +362,19 @@
       "galleryDescription": "Describe the images you want here."
     },
     "galleryTitle": "Gallery title",
-    "galleryDescription": "Describe the future images"
+    "galleryDescription": "Describe the future images",
+    "widthValue": "Width: {width} px",
+    "widthHandle": "Resize the site width",
+    "zoomLabel": "Zoom",
+    "zoom": {
+      "50": "50 %",
+      "75": "75 %",
+      "100": "100 %",
+      "fit": "Fit"
+    },
+    "fullscreen": "Full-screen preview",
+    "fullscreenTitle": "Preview",
+    "fullscreenRealSize": "Real size (100 %)",
+    "close": "Close"
   }
 }

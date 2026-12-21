@@ -299,6 +299,12 @@ export class BriefSession {
     this.renderedFields = [];
     this.renderedSections = [];
     host.content.replaceChildren();
+    const hasMockup = step.sections?.some((section) =>
+      section.fields?.some((field) => field.type === "mockup")
+    );
+    document
+      .getElementById("view-questionnaire")
+      ?.classList.toggle("questionnaire--wide", Boolean(hasMockup));
 
     const heading = createElement("h1", {
       class: "step__title",

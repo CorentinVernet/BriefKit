@@ -324,7 +324,7 @@
     "hex": "Color hexadecimal",
     "apply": "Aplicar",
     "cancel": "Cancelar",
-    "canvasHint": "Arrastra los bloques para moverlos y usa los tiradores de las esquinas para redimensionarlos. La lista de bloques y los campos de abajo también permiten editarlo todo con el teclado.",
+    "canvasHint": "Arrastra los bloques para moverlos y usa los tiradores de las esquinas para redimensionarlos. Arrastra el espacio vacío para desplazar la página. La lista de bloques y los campos de abajo también permiten editarlo todo con el teclado.",
     "canvasUnavailable": "La vista previa gráfica no está disponible en este navegador. La lista de bloques y los campos de abajo siguen permitiendo editar la maqueta.",
     "imagePlaceholder": "Imagen",
     "formName": "Nombre",
@@ -362,6 +362,19 @@
       "galleryDescription": "Describe aquí las imágenes que quieres."
     },
     "galleryTitle": "Título de la galería",
-    "galleryDescription": "Describe las imágenes previstas"
+    "galleryDescription": "Describe las imágenes previstas",
+    "widthValue": "Ancho: {width} px",
+    "widthHandle": "Cambiar el ancho del sitio",
+    "zoomLabel": "Zoom",
+    "zoom": {
+      "50": "50 %",
+      "75": "75 %",
+      "100": "100 %",
+      "fit": "Ajustar"
+    },
+    "fullscreen": "Vista previa a pantalla completa",
+    "fullscreenTitle": "Vista previa",
+    "fullscreenRealSize": "Tamaño real (100 %)",
+    "close": "Cerrar"
   }
 }

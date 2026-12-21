@@ -349,8 +349,13 @@ export async function createBriefPdf({
         if (!image.dataUrl) {
           continue;
         }
-        const displayWidth = Math.min(CONTENT_WIDTH * (image.maxWidthRatio ?? 1), CONTENT_WIDTH);
-        const displayHeight = displayWidth * (image.height / image.width);
+        let displayWidth = Math.min(CONTENT_WIDTH * (image.maxWidthRatio ?? 1), CONTENT_WIDTH);
+        let displayHeight = displayWidth * (image.height / image.width);
+        const maxImageHeight = PAGE_HEIGHT - MARGIN - BOTTOM_LIMIT - 42;
+        if (displayHeight > maxImageHeight) {
+          displayHeight = maxImageHeight;
+          displayWidth = displayHeight * (image.width / image.height);
+        }
         writer.imageBlock(image, displayWidth, displayHeight, drawImages);
       }
       for (const row of group.rows) {
