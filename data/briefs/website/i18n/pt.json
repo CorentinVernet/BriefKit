@@ -129,6 +129,14 @@
       "toolsHelp": "Estatísticas de audiência, ferramenta de reservas, serviço de newsletter… Cada ferramenta é uma conta sua, normalmente paga ao mês.",
       "toolsDetails": "Detalhes das ferramentas a ligar",
       "toolsDetailsHelp": "Nomes, contas atuais, o que a ligação deve permitir. Nunca escreva aqui uma palavra-passe nem uma chave API."
+    },
+    "mockup": {
+      "title": "Maquete (opcional)",
+      "intro": "Se quiser, crie uma maquete visual do seu site. Será adicionada ao PDF.",
+      "create": "Quero criar uma maquete",
+      "createHelp": "Adicione blocos, mova-os, redimensione-os, escolha as cores e encontre o resultado no PDF.",
+      "design": "Maquete do site",
+      "designHelp": "Arraste os blocos, redimensione-os, escolha as cores e descreva as imagens previstas."
     }
   },
   "questionnaire": {
@@ -350,6 +358,9 @@
       },
       "remarks": {
         "title": "Observações"
+      },
+      "mockup": {
+        "title": "Maquete"
       }
     },
     "title": "Caderno de encargos — site web",

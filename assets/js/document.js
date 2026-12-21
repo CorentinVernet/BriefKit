@@ -10,6 +10,7 @@
  */
 
 import { t, tRaw, formatDate, formatCurrency } from "./i18n.js";
+import { hasMockupContent, mockupSummaryRows, normalizeMockup } from "./mockup.js";
 
 /** Identity block at the top of the document. */
 export function briefIdentity() {
@@ -80,6 +81,8 @@ export function answerText(field, answer, presetName) {
         })
         .filter(Boolean)
         .join("\n");
+    case "mockup":
+      return "";
     default:
       return String(answer.value);
   }
@@ -101,6 +104,7 @@ export function buildBriefSections({ document, steps, answers, isVisible, preset
 
   for (const declared of document.sections ?? []) {
     const rows = [];
+    let mockup = null;
 
     if (declared.openPoints === true) {
       for (const step of steps) {
@@ -121,7 +125,16 @@ export function buildBriefSections({ document, steps, answers, isVisible, preset
         if (!step || !section || !field || !isVisible(step, section, field)) {
           continue;
         }
-        const text = answerText(field, answers[`${step.id}.${section.id}.${field.id}`], (id) => presetName(presets, id));
+        const answer = answers[`${step.id}.${section.id}.${field.id}`];
+        if (field.type === "mockup") {
+          if (!hasMockupContent(answer?.value)) {
+            continue;
+          }
+          mockup = normalizeMockup(answer.value);
+          rows.push(...mockupSummaryRows(mockup));
+          continue;
+        }
+        const text = answerText(field, answer, (id) => presetName(presets, id));
         if (text === "") {
           continue;
         }
@@ -129,10 +142,16 @@ export function buildBriefSections({ document, steps, answers, isVisible, preset
       }
     }
 
-    if (rows.length === 0) {
+    if (rows.length === 0 && !mockup) {
       continue;
     }
-    sections.push({ number: sections.length + 1, id: declared.id, title: t(declared.titleKey), rows });
+    sections.push({
+      number: sections.length + 1,
+      id: declared.id,
+      title: t(declared.titleKey),
+      rows,
+      ...(mockup ? { mockup } : {})
+    });
   }
 
   return sections;
@@ -182,5 +201,9 @@ export function briefFileName(briefId, date = new Date()) {
 
 /** Sections ready for the PDF writer, numbered in the title. */
 export function briefGroups(sections) {
-  return sections.map((section) => ({ title: `${section.number}. ${section.title}`, rows: section.rows }));
+  return sections.map((section) => ({
+    title: `${section.number}. ${section.title}`,
+    rows: section.rows,
+    images: section.images ?? []
+  }));
 }

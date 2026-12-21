@@ -7,6 +7,7 @@
     "preset",
     "pages",
     "design",
+    "mockup",
     "technical",
     "schedule",
     "remarks"
@@ -622,6 +623,39 @@
               "helpKey": "steps.technical.toolsDetailsHelp",
               "maxLength": 600,
               "rows": 3,
+              "unknownAllowed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mockup",
+      "titleKey": "steps.mockup.title",
+      "introKey": "steps.mockup.intro",
+      "sections": [
+        {
+          "id": "choice",
+          "fields": [
+            {
+              "id": "create",
+              "type": "boolean",
+              "labelKey": "steps.mockup.create",
+              "helpKey": "steps.mockup.createHelp",
+              "unknownAllowed": false,
+              "notPrinted": true
+            }
+          ]
+        },
+        {
+          "id": "builder",
+          "showIf": "mockup.choice.create",
+          "fields": [
+            {
+              "id": "design",
+              "type": "mockup",
+              "labelKey": "steps.mockup.design",
+              "helpKey": "steps.mockup.designHelp",
               "unknownAllowed": false
             }
           ]

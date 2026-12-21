@@ -278,6 +278,20 @@
       ]
     },
     {
+      "id": "mockup",
+      "titleKey": "document.sections.mockup.title",
+      "sources": [
+        "mockup"
+      ],
+      "fields": [
+        {
+          "step": "mockup",
+          "section": "builder",
+          "id": "design"
+        }
+      ]
+    },
+    {
       "id": "technical",
       "titleKey": "document.sections.technical.title",
       "sources": [

@@ -129,6 +129,14 @@
       "toolsHelp": "Statistiques d'audience, outil de réservation, service de newsletter… Chaque outil est un compte qui vous appartient, généralement payé au mois.",
       "toolsDetails": "Précisions sur les outils à connecter",
       "toolsDetailsHelp": "Noms, comptes actuels, ce que la connexion doit permettre. N'écrivez jamais de mot de passe ni de clé API ici."
+    },
+    "mockup": {
+      "title": "Maquette (facultatif)",
+      "intro": "Si vous le souhaitez, créez une maquette visuelle de votre site. Elle sera ajoutée au PDF.",
+      "create": "Je veux créer une maquette",
+      "createHelp": "Ajoutez des blocs, déplacez-les, redimensionnez-les, choisissez leurs couleurs et retrouvez le rendu dans le PDF.",
+      "design": "Maquette du site",
+      "designHelp": "Glissez les blocs, redimensionnez-les, choisissez leurs couleurs et décrivez les images à prévoir."
     }
   },
   "questionnaire": {
@@ -350,6 +358,9 @@
       },
       "remarks": {
         "title": "Remarques"
+      },
+      "mockup": {
+        "title": "Maquette"
       }
     },
     "title": "Cahier des charges — site web",

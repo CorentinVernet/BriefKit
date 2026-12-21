@@ -129,6 +129,14 @@
       "toolsHelp": "Reichweitenstatistik, Buchungstool, Newsletter-Dienst… Jedes Werkzeug ist ein Konto, das Ihnen gehört und meist monatlich bezahlt wird.",
       "toolsDetails": "Details zu den zu verbindenden Werkzeugen",
       "toolsDetailsHelp": "Namen, bestehende Konten, was die Verbindung können soll. Schreiben Sie hier niemals ein Passwort oder einen API-Schlüssel."
+    },
+    "mockup": {
+      "title": "Maquette (optional)",
+      "intro": "Wenn Sie möchten, erstellen Sie eine visuelle Maquette Ihrer Website. Sie wird dem PDF hinzugefügt.",
+      "create": "Ich möchte eine Maquette erstellen",
+      "createHelp": "Fügen Sie Blöcke hinzu, verschieben und skalieren Sie sie, wählen Sie Farben und finden Sie das Ergebnis im PDF.",
+      "design": "Maquette der Website",
+      "designHelp": "Ziehen Sie Blöcke, ändern Sie ihre Größe, wählen Sie Farben und beschreiben Sie die geplanten Bilder."
     }
   },
   "questionnaire": {
@@ -350,6 +358,9 @@
       },
       "remarks": {
         "title": "Anmerkungen"
+      },
+      "mockup": {
+        "title": "Maquette"
       }
     },
     "title": "Lastenheft — Website",

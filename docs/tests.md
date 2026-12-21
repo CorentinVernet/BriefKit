@@ -12,13 +12,13 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 214 common keys; brief bundles website 262, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
-| Schema | 4 briefs, 3 shared steps, 12 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
+| Translations | 6 languages × 299 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Schema | 4 briefs, 3 shared steps, 13 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
-| Security | 15 scripts, 4 pages, 8 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
+| Security | 16 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
 | Accessibility (static) | 3 pages, 49 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
-| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, one complete PC journey |
+| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, mockup step rendered, one complete PC journey |
 | `npm audit` | 0 vulnerabilities |
 
 ## PDF export in a real browser — 20/12/2026
@@ -58,6 +58,29 @@ Chrome 159.0.8154.112, headless, both static pages served by
 | Theme switch | the static page switched its `data-theme` |
 | Logo assets | `logo.svg`, `logo-white.svg` and `favicon.svg` served with HTTP 200 |
 | JavaScript exceptions | **0** |
+
+## Mockup editor in a real browser — 21/12/2026
+
+Chrome 159.0.8154.112 on Linux, headless, viewport 1440 × 1200 then
+320 × 800, site served by `node tools/serve.mjs` and driven through the Chrome
+DevTools Protocol.
+
+| Observation | Result |
+|---|---|
+| Activation | the builder section stays hidden until "I want to create a mockup" is ticked |
+| Desktop layout | no horizontal overflow; the inspector is beside the canvas; the colour dialog fits the viewport |
+| Blocks | a hero block and its edited title are stored; the background colour is set to `#FF0000` through the colour wheel |
+| Canvas | real pointer drag changes the block position; the bottom-right handle changes its size |
+| Responsive layouts | switching to Mobile and adding a text block leaves the desktop layout untouched; the mobile canvas stays under 330 px wide |
+| Pages | a second page is stored; the one-page template fills desktop, tablet and mobile; a second page with a gallery block added afterwards reaches the recap |
+| Recap | three mockup figures: two desktop pages and the Mobile home page |
+| PDF | 4 pages, 241 732 bytes, 3 embedded images: two 2880 × 1800 desktop pages and one 780 × 1688 mobile page, with the captions "Home — Desktop", "Page 2 — Desktop" and "Home — Mobile", plus the row "Page 2 — Gallery" |
+| Narrow viewport | no horizontal overflow at 320 px in the editor or the recap |
+| Optional step | unchecking the switch lets the visitor move from Design and content to Technical choices without filling the mockup |
+| JavaScript exceptions | **0** |
+
+The images were listed with `pdfimages -list` and the captions with `pdftotext`.
+The standard PDF measurements above remain unchanged when no mockup is made.
 
 ## Previous browser session — 15/12/2026 (demonstration brief)
 
@@ -179,6 +202,13 @@ which is the consent behaviour the privacy page will describe.
 - **Visual design**: the palette, spacing and dark/light rendering were verified
   through computed styles, not by looking at pixels. A human eye should confirm
   the result on the deployed site.
+- **Mockup visuals**: the editor, its colour wheel and the rendered PDF pages were
+  verified through DOM geometry, stored data and the PDF structure, not by
+  looking at screenshots. A human should check the canvas readability and the
+  touch drag on a phone.
+- **Mockup accessibility**: the canvas is hidden from assistive technologies and
+  the block list, inspector and hex field are the keyboard path, but axe-core
+  was not run on this dynamic editor.
 - **PDF appearance**: the file is structurally valid and paginates, but its
   visual layout (cover, table of contents, headers) was not inspected as an
   image.

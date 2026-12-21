@@ -66,6 +66,10 @@ and the strict CSP (`script-src 'self'`) allows it because it is same-origin.
 | Contact details | `localStorage` **only if the visitor ticked "Remember my contact details"**; otherwise `sessionStorage` | 30 days when remembered, otherwise the tab |
 | Theme, language | `localStorage` | until erased |
 
+The mockup editor stores only its JSON model (pages, blocks, text and colours)
+in the brief's `sessionStorage` entry. The PNG images are rendered on demand for
+the recap and the PDF; they are never uploaded or stored separately.
+
 The choice itself is stored with the details, so reopening a brief never turns
 persistence back on by itself. Two buttons exist, in the footer and on the
 recap: **Forget my contact details** removes only the contact details, **Delete
@@ -82,6 +86,8 @@ guaranteed reading order for a screen reader. Until that changes:
 - characters the standard PDF font cannot encode are reported **before** the
   export, never dropped silently. Phase 4 adds a self-hosted Unicode font
   (Noto Sans, OFL) that removes the limitation for Greek and Cyrillic.
+- a mockup is embedded as a PNG: its text is not selectable, but the page list
+  and the descriptions of the future images remain in the PDF text.
 
 ## Nothing is invented
 

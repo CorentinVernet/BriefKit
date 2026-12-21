@@ -129,6 +129,14 @@
       "toolsHelp": "Statistiche di pubblico, strumento di prenotazione, servizio di newsletter… Ogni strumento è un account tuo, di solito a pagamento mensile.",
       "toolsDetails": "Dettagli sugli strumenti da collegare",
       "toolsDetailsHelp": "Nomi, account attuali, cosa deve permettere il collegamento. Non scrivere mai qui una password o una chiave API."
+    },
+    "mockup": {
+      "title": "Maquette (facoltativa)",
+      "intro": "Se vuoi, crea una maquette visiva del tuo sito. Verrà aggiunta al PDF.",
+      "create": "Voglio creare una maquette",
+      "createHelp": "Aggiungi blocchi, spostali, ridimensionali, scegli i colori e ritrova il risultato nel PDF.",
+      "design": "Maquette del sito",
+      "designHelp": "Trascina i blocchi, ridimensionali, scegli i colori e descrivi le immagini previste."
     }
   },
   "questionnaire": {
@@ -350,6 +358,9 @@
       },
       "remarks": {
         "title": "Osservazioni"
+      },
+      "mockup": {
+        "title": "Maquette"
       }
     },
     "title": "Capitolato — sito web",

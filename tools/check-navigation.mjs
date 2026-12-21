@@ -14,7 +14,7 @@
 
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { JSDOM } from "jsdom";
+import { JSDOM, VirtualConsole } from "jsdom";
 import { ROOT, Report } from "./lib/load.mjs";
 
 const report = new Report("Navigation");
@@ -79,10 +79,22 @@ for (const [key, value] of Object.entries(expectedRoutes)) {
 /* ---------- 2. Boot in jsdom ---------- */
 
 const html = await readFile(path.join(ROOT, "index.html"), "utf8");
+const virtualConsole = new VirtualConsole();
+virtualConsole.on("jsdomError", (error) => {
+  // jsdom has no canvas implementation; the mockup editor's fallback path is
+  // what the static test exercises, and the browser session covers the drawing.
+  if (String(error?.message ?? "").includes("HTMLCanvasElement")) {
+    return;
+  }
+  console.error(error);
+});
+virtualConsole.on("error", (...args) => console.error(...args));
+virtualConsole.on("warn", (...args) => console.warn(...args));
 const dom = new JSDOM(html, {
   url: "https://briefkit.test/",
   runScripts: "outside-only",
-  pretendToBeVisual: true
+  pretendToBeVisual: true,
+  virtualConsole
 });
 
 dom.window.scrollTo = () => {};
@@ -197,6 +209,15 @@ try {
   const secondStep = doc.getElementById("step-title")?.textContent ?? "";
   if (!secondStep.trim() || secondStep === firstStep) {
     report.error("#/website/step/project did not render the second step");
+  }
+
+  // The optional mockup step must render its editor in the static test too.
+  await go("#/website/step/mockup");
+  if (!doc.getElementById("f-mockup-choice-create")) {
+    report.error("#/website/step/mockup did not render the mockup activation control");
+  }
+  if (!doc.querySelector(".mockup-editor")) {
+    report.error("#/website/step/mockup did not render the mockup editor");
   }
 
   await go("#/website/summary");

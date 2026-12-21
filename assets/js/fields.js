@@ -23,6 +23,7 @@
  */
 
 import { t, tRaw, formatCurrency } from "./i18n.js";
+import { createMockupEditor } from "./mockup.js";
 
 /** Tiny DOM helper. */
 export function createElement(tag, props = {}, children = []) {
@@ -128,6 +129,9 @@ export function isValidUrl(value) {
  * @returns {string | null} an i18n key describing the problem, or null
  */
 export function validateField(field, answer) {
+  if (field.type === "mockup") {
+    return null;
+  }
   if (field.type === "repeat") {
     const items = Array.isArray(answer?.value) ? answer.value : [];
     if (items.length < (field.min ?? 0)) {
@@ -592,12 +596,15 @@ export function renderField(field, path, api, options = {}) {
   const describedBy = [field.helpKey ? helpId : null, errorId].filter(Boolean).join(" ");
 
   const wrapper = createElement("div", {
-    class: `field${options.compact ? " field--compact" : ""}`,
+    class: `field${options.compact ? " field--compact" : ""}${
+      field.type === "mockup" ? " field--mockup" : ""
+    }`,
     dataset: { path }
   });
 
   const labelText = t(field.labelKey);
-  const isGroup = field.type === "radio" || field.type === "checkbox-group";
+  const isGroup =
+    field.type === "radio" || field.type === "checkbox-group" || field.type === "mockup";
   const inlineLabel = field.type === "boolean";
   const marker = field.required
     ? createElement("span", { class: "field__required", "aria-hidden": "true", text: "*" })
@@ -682,6 +689,12 @@ export function renderField(field, path, api, options = {}) {
       break;
     case "preset":
       control = presetControl(field, path, api, options);
+      break;
+    case "mockup":
+      control = createMockupEditor({
+        value: api.get().value,
+        onChange: (value) => api.set({ value, unknown: false })
+      });
       break;
     default:
       control = createElement("p", { class: "field__error", text: `${t("validation.loadError")} (${field.type})` });

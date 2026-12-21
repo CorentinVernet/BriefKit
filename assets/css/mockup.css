@@ -1,0 +1,369 @@
+/* Mockup editor and recap renders.
+   The editor is canvas-based (the CSP forbids inline styles); the DOM around
+   it remains the accessible editing path. */
+
+.mockup-editor {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.field--mockup,
+.field--mockup .field__group,
+.field--mockup .field__control-slot {
+  min-width: 0;
+}
+
+.field--mockup .field__group {
+  width: 100%;
+}
+
+.mockup-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.mockup-field {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.mockup-field label,
+.mockup-field > span {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.mockup-field--inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mockup-select {
+  min-height: var(--target-size);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+}
+
+.mockup-breakpoints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.mockup-breakpoint,
+.mockup-palette__button,
+.mockup-block-button,
+.mockup-tab {
+  min-height: var(--target-size);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.mockup-breakpoint[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.mockup-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding-bottom: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mockup-tab {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.mockup-tab[aria-pressed="true"] {
+  border-bottom-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.mockup-body {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .mockup-body {
+    grid-template-columns: minmax(0, 1.55fr) minmax(18rem, 1fr);
+    align-items: start;
+  }
+}
+
+.mockup-canvas-column {
+  min-width: 0;
+}
+
+.mockup-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.mockup-palette__button {
+  background: var(--color-surface);
+}
+
+.mockup-canvas-wrap {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.mockup-canvas-wrap--desktop {
+  max-width: 47.5rem;
+}
+
+.mockup-canvas-wrap--tablet {
+  max-width: 32.5rem;
+}
+
+.mockup-canvas-wrap--mobile {
+  max-width: 20rem;
+}
+
+.mockup-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.mockup-canvas-fallback {
+  margin: 0;
+}
+
+.mockup-hint {
+  max-width: var(--measure);
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.mockup-inspector {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.mockup-section {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.mockup-section__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+
+.mockup-block-list {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.mockup-block-button {
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.mockup-block-button[aria-pressed="true"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.mockup-empty {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.mockup-inspector__block {
+  margin: 0;
+  padding: var(--space-3);
+}
+
+.mockup-subtitle {
+  margin: var(--space-4) 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.mockup-color-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mockup-color-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--target-size);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.mockup-swatch {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+}
+
+.mockup-position-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.mockup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.mockup-color-dialog {
+  max-width: min(92vw, 22rem);
+  padding: 0;
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.mockup-color-dialog::backdrop {
+  background: rgba(11, 16, 32, 0.55);
+}
+
+.mockup-color {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.mockup-color__title {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.mockup-color__wheel {
+  display: flex;
+  justify-content: center;
+}
+
+.mockup-wheel {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 50%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.mockup-wheel:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.mockup-color__controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.mockup-color__hex {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mockup-color__hex .field__control {
+  flex: 1;
+}
+
+.mockup-color__preview {
+  flex: none;
+  border-radius: var(--radius-sm);
+}
+
+.mockup-color__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* ----- Mockup renders in the recap ----- */
+
+.summary__mockups {
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.summary__mockup {
+  margin: 0;
+}
+
+.summary__mockup--mobile {
+  max-width: 16rem;
+}
+
+.summary__mockup-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.summary__mockup-caption {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}

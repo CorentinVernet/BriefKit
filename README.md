@@ -40,9 +40,9 @@ in the browser.
 ├─ wrangler.jsonc            deployment (Worker name, published directory)
 ├─ .assetsignore             what is never published
 ├─ assets/
-│  ├─ css/                   tokens, base, layout, components, form, summary, pages, print
+│  ├─ css/                   tokens, base, layout, components, form, summary, mockup, pages, print
 │  ├─ js/                    theme, language, i18n, router, store, migrate, fields,
-│  │                         questionnaire, document, pdf, briefs, app, pages
+│  │                         questionnaire, document, pdf, mockup, briefs, app, pages
 │  ├─ icons/  vendor/        favicon and logo; pdf-lib with its licence and manifest
 ├─ data/
 │  ├─ briefs.json            the list of briefs (the only list)
@@ -94,6 +94,12 @@ Their presets keep the indicative budget ranges supplied by the source
 repositories; the ranges stay marked provisional until a professional validates
 them. No price is invented.
 
+The website brief also has an optional **mockup** step: a page editor with
+desktop, tablet and mobile layouts, draggable and resizable blocks, a colour
+wheel per block, three starting templates and image placeholders. The rendered
+pages are added to the recap and to the PDF. The mockup is a plain JSON answer;
+no image is uploaded.
+
 ## Rules the engine keeps
 
 - **Everything is data.** Adding a question, a section or a whole brief never
@@ -107,6 +113,9 @@ them. No price is invented.
   provider".
 - **A preset only fills what is still empty**: a deliberate answer is never
   overwritten, and a checkbox group only gains options.
+- **A mockup is an answer, not an upload**: its pages are rendered in the
+  browser and embedded as PNG in the PDF; the model stays in `sessionStorage`
+  with the other answers.
 - **No raw identifier ever reaches the document.** `check-schema.mjs` fails the
   build when a value has no label.
 
@@ -133,6 +142,11 @@ decorative (the number input is the keyboard path), the confirmation uses the
 native `<dialog>`, focus moves to the step title, `prefers-reduced-motion` is
 respected and touch targets are at least 44 px.
 
+The mockup editor uses a canvas for the visual preview. The block list, the
+inspector fields and the hex field of the colour dialog are the keyboard path;
+the colour wheel also responds to arrow keys. The canvas itself is hidden from
+assistive technologies.
+
 ## Deployment
 
 Cloudflare Workers serves the repository root as static assets; Workers Builds
@@ -154,6 +168,9 @@ that address.
 
 - The PDF is **not tagged** (PDF/UA): `pdf-lib` cannot produce one. Printing and
   the on-screen recap are the accessible alternatives.
+- The mockup is a **static rendering**: the PDF embeds it as an image, not a
+  clickable prototype. The descriptions of the future images stay in the text
+  of the PDF.
 - Greek and Cyrillic characters are reported before the export instead of being
   rendered; the self-hosted Unicode font arrives in phase 4.
 - The demonstration brief carries **no budget range on purpose**. The two real

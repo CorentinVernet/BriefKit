@@ -129,6 +129,14 @@
       "toolsHelp": "Audience statistics, a booking tool, a newsletter service… Each tool is an account you own, usually paid monthly.",
       "toolsDetails": "Details of the tools to connect",
       "toolsDetailsHelp": "Names, current accounts, what the connection should do. Never write a password or an API key here."
+    },
+    "mockup": {
+      "title": "Mockup (optional)",
+      "intro": "If you want, create a visual mockup of your site. It will be added to the PDF.",
+      "create": "I want to create a mockup",
+      "createHelp": "Add blocks, move and resize them, choose their colours and find the result in the PDF.",
+      "design": "Website mockup",
+      "designHelp": "Drag blocks, resize them, choose their colours and describe the future images."
     }
   },
   "questionnaire": {
@@ -350,6 +358,9 @@
       },
       "remarks": {
         "title": "Remarks"
+      },
+      "mockup": {
+        "title": "Mockup"
       }
     },
     "title": "Website brief",

@@ -1,0 +1,1876 @@
+/**
+ * The optional website mockup.
+ *
+ * The data model is deliberately plain JSON: it is stored with the other
+ * answers in sessionStorage and rendered again for the recap and the PDF. A
+ * mockup has pages; a page has one layout per breakpoint; a layout is a list of
+ * positioned blocks.
+ *
+ * The visual editor is a canvas, because the CSP forbids inline styles and
+ * because the same renderer is used to produce the PNG embedded in the PDF. The
+ * accessible editing path is the block list and the inspector: the canvas is a
+ * visual accelerator, not the only way to move or resize a block.
+ */
+
+import { t } from "./i18n.js";
+
+const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
+const GRID = 8;
+const MIN_WIDTH = 40;
+const MIN_HEIGHT = 30;
+const PDF_SCALE = 2;
+
+export const MOCKUP_BREAKPOINTS = {
+  desktop: { width: 1440, height: 900, labelKey: "mockup.breakpoint.desktop" },
+  tablet: { width: 768, height: 1024, labelKey: "mockup.breakpoint.tablet" },
+  mobile: { width: 390, height: 844, labelKey: "mockup.breakpoint.mobile" }
+};
+
+export const MOCKUP_BREAKPOINT_IDS = ["desktop", "tablet", "mobile"];
+
+export const MOCKUP_BLOCK_TYPES = [
+  "header",
+  "hero",
+  "heading",
+  "text",
+  "image",
+  "gallery",
+  "button",
+  "card",
+  "form",
+  "footer"
+];
+
+const TEMPLATE_IDS = ["blank", "one-page", "showcase", "shop"];
+
+const DEFAULT_COLORS = {
+  header: { bg: "#FFFFFF", fg: "#16181F" },
+  hero: { bg: "#E9EAFB", fg: "#16181F" },
+  heading: { bg: "#FFFFFF", fg: "#16181F" },
+  text: { bg: "#FFFFFF", fg: "#5A6070" },
+  image: { bg: "#F2F3F8", fg: "#5A6070" },
+  gallery: { bg: "#F2F3F8", fg: "#5A6070" },
+  button: { bg: "#4338CA", fg: "#FFFFFF" },
+  card: { bg: "#FFFFFF", fg: "#16181F" },
+  form: { bg: "#F2F3F8", fg: "#16181F" },
+  footer: { bg: "#16181F", fg: "#FFFFFF" }
+};
+
+function clamp(value, minimum, maximum) {
+  return Math.min(maximum, Math.max(minimum, value));
+}
+
+function snap(value) {
+  return Math.round(value / GRID) * GRID;
+}
+
+let identifier = 0;
+
+function newId(prefix = "block") {
+  identifier += 1;
+  return `${prefix}-${Date.now().toString(36)}-${identifier}`;
+}
+
+function pageName(number) {
+  return number > 1 ? t("mockup.pageNameNumber", { number }) : t("mockup.defaultPageName");
+}
+
+function emptyLayouts() {
+  return { desktop: [], tablet: [], mobile: [] };
+}
+
+export function emptyMockup() {
+  const id = newId("page");
+  return {
+    version: 1,
+    template: "blank",
+    activePageId: id,
+    activeBreakpoint: "desktop",
+    pages: [{ id, name: pageName(1), layouts: emptyLayouts() }]
+  };
+}
+
+function sizeFor(type, breakpoint) {
+  const bp = MOCKUP_BREAKPOINTS[breakpoint];
+  if (type === "header") {
+    return [bp.width, breakpoint === "mobile" ? 64 : breakpoint === "tablet" ? 72 : 80];
+  }
+  if (type === "footer") {
+    return [bp.width, breakpoint === "mobile" ? 80 : breakpoint === "tablet" ? 80 : 80];
+  }
+  if (type === "hero") {
+    return breakpoint === "mobile" ? [342, 280] : breakpoint === "tablet" ? [672, 300] : [1200, 320];
+  }
+  if (type === "image") {
+    return breakpoint === "mobile" ? [342, 180] : breakpoint === "tablet" ? [672, 260] : [600, 240];
+  }
+  if (type === "gallery") {
+    return breakpoint === "mobile" ? [342, 260] : breakpoint === "tablet" ? [672, 240] : [1200, 240];
+  }
+  if (type === "card") {
+    return breakpoint === "mobile" ? [342, 150] : breakpoint === "tablet" ? [210, 180] : [360, 220];
+  }
+  if (type === "form") {
+    return breakpoint === "mobile" ? [342, 380] : breakpoint === "tablet" ? [600, 360] : [600, 360];
+  }
+  if (type === "button") {
+    return breakpoint === "mobile" ? [180, 48] : [220, 56];
+  }
+  if (type === "heading") {
+    return breakpoint === "mobile" ? [342, 60] : breakpoint === "tablet" ? [672, 70] : [600, 80];
+  }
+  return breakpoint === "mobile" ? [342, 120] : breakpoint === "tablet" ? [672, 140] : [600, 140];
+}
+
+function defaultContent(type) {
+  if (type === "header") {
+    return { site: t("mockup.sample.site"), links: t("mockup.sample.links") };
+  }
+  if (type === "hero") {
+    return {
+      title: t("mockup.sample.heroTitle"),
+      subtitle: t("mockup.sample.heroText"),
+      button: t("mockup.sample.cta")
+    };
+  }
+  if (type === "heading") {
+    return { text: t("mockup.sample.heading") };
+  }
+  if (type === "text") {
+    return { text: t("mockup.sample.text") };
+  }
+  if (type === "image") {
+    return { description: t("mockup.sample.imageDescription") };
+  }
+  if (type === "gallery") {
+    return {
+      title: t("mockup.sample.galleryTitle"),
+      description: t("mockup.sample.galleryDescription")
+    };
+  }
+  if (type === "button") {
+    return { text: t("mockup.sample.cta") };
+  }
+  if (type === "card") {
+    return { title: t("mockup.sample.cardTitle"), text: t("mockup.sample.cardText") };
+  }
+  if (type === "form") {
+    return { title: t("mockup.sample.formTitle"), button: t("mockup.sample.cta") };
+  }
+  return { text: t("mockup.sample.footer") };
+}
+
+export function createMockupBlock(type, breakpoint, overrides = {}) {
+  const [width, height] = sizeFor(type, breakpoint);
+  const bp = MOCKUP_BREAKPOINTS[breakpoint];
+  const colors = DEFAULT_COLORS[type] ?? DEFAULT_COLORS.text;
+  return {
+    id: newId(),
+    type,
+    x: type === "header" || type === "footer" ? 0 : snap(Math.max(24, (bp.width - width) / 2)),
+    y: type === "header" ? 0 : type === "footer" ? bp.height - height : 120,
+    w: Math.min(width, bp.width),
+    h: Math.min(height, bp.height),
+    bg: colors.bg,
+    fg: colors.fg,
+    ...defaultContent(type),
+    ...overrides
+  };
+}
+
+function normalizeBlock(raw, breakpoint) {
+  if (!raw || typeof raw !== "object" || !MOCKUP_BLOCK_TYPES.includes(raw.type)) {
+    return null;
+  }
+  const [defaultWidth, defaultHeight] = sizeFor(raw.type, breakpoint);
+  const bp = MOCKUP_BREAKPOINTS[breakpoint];
+  const block = {
+    ...createMockupBlock(raw.type, breakpoint),
+    ...raw,
+    id: String(raw.id || newId()),
+    type: raw.type,
+    x: Number.isFinite(Number(raw.x)) ? Number(raw.x) : 0,
+    y: Number.isFinite(Number(raw.y)) ? Number(raw.y) : 0,
+    w: Number.isFinite(Number(raw.w)) ? Number(raw.w) : defaultWidth,
+    h: Number.isFinite(Number(raw.h)) ? Number(raw.h) : defaultHeight,
+    bg: isValidHex(raw.bg) ? raw.bg : DEFAULT_COLORS[raw.type].bg,
+    fg: isValidHex(raw.fg) ? raw.fg : DEFAULT_COLORS[raw.type].fg
+  };
+  block.w = clamp(block.w, MIN_WIDTH, bp.width);
+  block.h = clamp(block.h, MIN_HEIGHT, bp.height);
+  block.x = clamp(block.x, 0, bp.width - block.w);
+  block.y = clamp(block.y, 0, bp.height - block.h);
+  for (const key of ["site", "links", "title", "subtitle", "button", "text", "description"]) {
+    if (typeof block[key] !== "string") {
+      block[key] = "";
+    }
+  }
+  return block;
+}
+
+export function normalizeMockup(value) {
+  const fresh = emptyMockup();
+  if (!value || typeof value !== "object" || !Array.isArray(value.pages) || value.pages.length === 0) {
+    return fresh;
+  }
+
+  const pages = value.pages
+    .filter((page) => page && typeof page === "object")
+    .map((page, index) => {
+      const id = String(page.id || newId("page"));
+      const layouts = page.layouts && typeof page.layouts === "object" ? page.layouts : {};
+      return {
+        id,
+        name: typeof page.name === "string" && page.name.trim() ? page.name.trim() : pageName(index + 1),
+        layouts: {
+          desktop: (Array.isArray(layouts.desktop) ? layouts.desktop : [])
+            .map((block) => normalizeBlock(block, "desktop"))
+            .filter(Boolean),
+          tablet: (Array.isArray(layouts.tablet) ? layouts.tablet : [])
+            .map((block) => normalizeBlock(block, "tablet"))
+            .filter(Boolean),
+          mobile: (Array.isArray(layouts.mobile) ? layouts.mobile : [])
+            .map((block) => normalizeBlock(block, "mobile"))
+            .filter(Boolean)
+        }
+      };
+    });
+
+  if (pages.length === 0) {
+    return fresh;
+  }
+
+  return {
+    version: 1,
+    template: TEMPLATE_IDS.includes(value.template) ? value.template : "blank",
+    activePageId: pages.some((page) => page.id === value.activePageId) ? value.activePageId : pages[0].id,
+    activeBreakpoint: MOCKUP_BREAKPOINT_IDS.includes(value.activeBreakpoint) ? value.activeBreakpoint : "desktop",
+    pages
+  };
+}
+
+export function hasMockupContent(mockup) {
+  const model = normalizeMockup(mockup);
+  return model.pages.some((page) =>
+    MOCKUP_BREAKPOINT_IDS.some((breakpoint) => page.layouts[breakpoint].length > 0)
+  );
+}
+
+export function activeMockupPage(mockup) {
+  const model = normalizeMockup(mockup);
+  return model.pages.find((page) => page.id === model.activePageId) ?? model.pages[0];
+}
+
+function templateBlock(type, breakpoint, x, y, w, h, overrides = {}) {
+  return createMockupBlock(type, breakpoint, { x: snap(x), y: snap(y), w, h, ...overrides });
+}
+
+function onePageTemplate(breakpoint) {
+  if (breakpoint === "desktop") {
+    return [
+      templateBlock("header", breakpoint, 0, 0, 1440, 80),
+      templateBlock("hero", breakpoint, 120, 120, 1200, 320),
+      templateBlock("heading", breakpoint, 120, 480, 560, 60),
+      templateBlock("text", breakpoint, 120, 550, 560, 120),
+      templateBlock("image", breakpoint, 720, 480, 600, 240),
+      templateBlock("footer", breakpoint, 0, 820, 1440, 80)
+    ];
+  }
+  if (breakpoint === "tablet") {
+    return [
+      templateBlock("header", breakpoint, 0, 0, 768, 72),
+      templateBlock("hero", breakpoint, 48, 100, 672, 300),
+      templateBlock("heading", breakpoint, 48, 440, 672, 60),
+      templateBlock("text", breakpoint, 48, 510, 672, 120),
+      templateBlock("image", breakpoint, 48, 650, 672, 220),
+      templateBlock("footer", breakpoint, 0, 944, 768, 80)
+    ];
+  }
+  return [
+    templateBlock("header", breakpoint, 0, 0, 390, 64),
+    templateBlock("hero", breakpoint, 24, 88, 342, 280),
+    templateBlock("heading", breakpoint, 24, 392, 342, 60),
+    templateBlock("text", breakpoint, 24, 460, 342, 110),
+    templateBlock("image", breakpoint, 24, 590, 342, 160),
+    templateBlock("footer", breakpoint, 0, 764, 390, 80)
+  ];
+}
+
+function showcaseTemplate(breakpoint) {
+  if (breakpoint === "desktop") {
+    return [
+      templateBlock("header", breakpoint, 0, 0, 1440, 80),
+      templateBlock("hero", breakpoint, 120, 120, 1200, 300),
+      templateBlock("card", breakpoint, 120, 460, 360, 220),
+      templateBlock("card", breakpoint, 540, 460, 360, 220, {
+        title: t("mockup.sample.cardTitle"),
+        text: t("mockup.sample.cardText")
+      }),
+      templateBlock("card", breakpoint, 960, 460, 360, 220, {
+        title: t("mockup.sample.cardTitle"),
+        text: t("mockup.sample.cardText")
+      }),
+      templateBlock("text", breakpoint, 120, 720, 1200, 80),
+      templateBlock("footer", breakpoint, 0, 820, 1440, 80)
+    ];
+  }
+  if (breakpoint === "tablet") {
+    return [
+      templateBlock("header", breakpoint, 0, 0, 768, 72),
+      templateBlock("hero", breakpoint, 48, 100, 672, 280),
+      templateBlock("card", breakpoint, 48, 420, 210, 180),
+      templateBlock("card", breakpoint, 279, 420, 210, 180),
+      templateBlock("card", breakpoint, 510, 420, 210, 180),
+      templateBlock("text", breakpoint, 48, 640, 672, 100),
+      templateBlock("footer", breakpoint, 0, 944, 768, 80)
+    ];
+  }
+  return [
+    templateBlock("header", breakpoint, 0, 0, 390, 64),
+    templateBlock("hero", breakpoint, 24, 88, 342, 260),
+    templateBlock("card", breakpoint, 24, 370, 342, 120),
+    templateBlock("card", breakpoint, 24, 505, 342, 120),
+    templateBlock("card", breakpoint, 24, 640, 342, 120),
+    templateBlock("footer", breakpoint, 0, 764, 390, 80)
+  ];
+}
+
+function shopTemplate(breakpoint) {
+  const base = showcaseTemplate(breakpoint);
+  return base.map((block) => {
+    if (block.type !== "card") {
+      return block;
+    }
+    return {
+      ...block,
+      title: t("mockup.sample.productTitle"),
+      text: t("mockup.sample.productText")
+    };
+  });
+}
+
+export function createTemplateMockup(templateId) {
+  const model = emptyMockup();
+  model.template = TEMPLATE_IDS.includes(templateId) ? templateId : "blank";
+  if (model.template === "blank") {
+    return model;
+  }
+  const generator =
+    model.template === "one-page"
+      ? onePageTemplate
+      : model.template === "shop"
+        ? shopTemplate
+        : showcaseTemplate;
+  model.pages[0].layouts = {
+    desktop: generator("desktop"),
+    tablet: generator("tablet"),
+    mobile: generator("mobile")
+  };
+  return model;
+}
+
+/* ---------- Colour and text helpers ---------- */
+
+function hexToRgb(hex) {
+  const match = /^#?([0-9a-f]{6})$/i.exec(String(hex ?? ""));
+  if (!match) {
+    return { r: 0, g: 0, b: 0 };
+  }
+  const value = parseInt(match[1], 16);
+  return { r: (value >> 16) & 255, g: (value >> 8) & 255, b: value & 255 };
+}
+
+function rgbToHex(r, g, b) {
+  return `#${[r, g, b]
+    .map((value) => clamp(Math.round(value), 0, 255).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+function withAlpha(hex, alpha) {
+  const { r, g, b } = hexToRgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+function hsvToRgb(h, s, v) {
+  const hue = ((h % 360) + 360) % 360;
+  const saturation = clamp(s, 0, 1);
+  const value = clamp(v, 0, 1);
+  const chroma = value * saturation;
+  const section = hue / 60;
+  const second = chroma * (1 - Math.abs((section % 2) - 1));
+  let red = 0;
+  let green = 0;
+  let blue = 0;
+  if (section < 1) [red, green, blue] = [chroma, second, 0];
+  else if (section < 2) [red, green, blue] = [second, chroma, 0];
+  else if (section < 3) [red, green, blue] = [0, chroma, second];
+  else if (section < 4) [red, green, blue] = [0, second, chroma];
+  else if (section < 5) [red, green, blue] = [second, 0, chroma];
+  else [red, green, blue] = [chroma, 0, second];
+  const match = value - chroma;
+  return { r: (red + match) * 255, g: (green + match) * 255, b: (blue + match) * 255 };
+}
+
+function rgbToHsv(r, g, b) {
+  const red = r / 255;
+  const green = g / 255;
+  const blue = b / 255;
+  const maximum = Math.max(red, green, blue);
+  const minimum = Math.min(red, green, blue);
+  const delta = maximum - minimum;
+  let hue = 0;
+  if (delta !== 0) {
+    if (maximum === red) hue = 60 * (((green - blue) / delta) % 6);
+    else if (maximum === green) hue = 60 * ((blue - red) / delta + 2);
+    else hue = 60 * ((red - green) / delta + 4);
+  }
+  if (hue < 0) hue += 360;
+  return { h: hue, s: maximum === 0 ? 0 : delta / maximum, v: maximum };
+}
+
+function hexToHsv(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  return rgbToHsv(r, g, b);
+}
+
+function hsvToHex(h, s, v) {
+  const { r, g, b } = hsvToRgb(h, s, v);
+  return rgbToHex(r, g, b);
+}
+
+function setFont(ctx, size, weight = 400) {
+  ctx.font = `${weight} ${Math.max(8, Math.round(size))}px ${FONT}`;
+}
+
+function roundedRect(ctx, x, y, width, height, radius = 0) {
+  const r = Math.min(radius, width / 2, height / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + width, y, x + width, y + height, r);
+  ctx.arcTo(x + width, y + height, x, y + height, r);
+  ctx.arcTo(x, y + height, x, y, r);
+  ctx.arcTo(x, y, x + width, y, r);
+  ctx.closePath();
+}
+
+function wrapLines(ctx, text, maxWidth) {
+  const lines = [];
+  for (const paragraph of String(text ?? "").split("\n")) {
+    const words = paragraph.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      lines.push("");
+      continue;
+    }
+    let line = "";
+    for (const word of words) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (ctx.measureText(candidate).width <= maxWidth) {
+        line = candidate;
+        continue;
+      }
+      if (line) {
+        lines.push(line);
+        line = "";
+      }
+      if (ctx.measureText(word).width <= maxWidth) {
+        line = word;
+        continue;
+      }
+      let rest = word;
+      while (rest.length > 0) {
+        let chunk = rest;
+        while (chunk.length > 1 && ctx.measureText(chunk).width > maxWidth) {
+          chunk = chunk.slice(0, -1);
+        }
+        lines.push(chunk);
+        rest = rest.slice(chunk.length);
+      }
+    }
+    if (line) {
+      lines.push(line);
+    }
+  }
+  return lines;
+}
+
+function drawWrapped(ctx, text, x, y, maxWidth, lineHeight, maxLines = 99) {
+  let cursor = y;
+  const lines = wrapLines(ctx, text, maxWidth);
+  for (const line of lines.slice(0, maxLines)) {
+    if (line) {
+      ctx.fillText(line, x, cursor);
+    }
+    cursor += lineHeight;
+  }
+  return cursor;
+}
+
+/* ---------- Block rendering ---------- */
+
+function drawHeader(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  ctx.strokeStyle = withAlpha(block.fg, 0.12);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(block.x, block.y + block.h - 1);
+  ctx.lineTo(block.x + block.w, block.y + block.h - 1);
+  ctx.stroke();
+
+  const padding = clamp(block.w * 0.025, 16, 32);
+  const siteSize = clamp(block.w * 0.016, 16, 21);
+  const linkSize = clamp(block.w * 0.011, 11, 14);
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  setFont(ctx, siteSize, 700);
+  ctx.fillText(block.site || t("mockup.sample.site"), block.x + padding, block.y + block.h / 2);
+  ctx.textAlign = "right";
+  setFont(ctx, linkSize, 500);
+  ctx.fillText(block.links || "", block.x + block.w - padding, block.y + block.h / 2);
+}
+
+function drawHero(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  const padding = clamp(block.w * 0.035, 20, 44);
+  const titleSize = clamp(block.w * 0.033, 24, 42);
+  const subtitleSize = clamp(block.w * 0.015, 14, 18);
+  const buttonHeight = block.button ? clamp(block.h * 0.14, 40, 52) : 0;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  ctx.fillStyle = block.fg;
+  setFont(ctx, titleSize, 700);
+  const titleLines = wrapLines(ctx, block.title || "", block.w - padding * 2).slice(0, 2);
+  const titleLineHeight = titleSize * 1.18;
+  titleLines.forEach((line, index) => {
+    ctx.fillText(line, block.x + padding, block.y + padding + index * titleLineHeight);
+  });
+  let cursor = block.y + padding + titleLines.length * titleLineHeight;
+  cursor += 10;
+  setFont(ctx, subtitleSize, 400);
+  const subtitleLineHeight = subtitleSize * 1.45;
+  const subtitleRoom = block.y + block.h - padding - buttonHeight - 10 - cursor;
+  const subtitleLines = Math.max(1, Math.floor(subtitleRoom / subtitleLineHeight));
+  cursor = drawWrapped(
+    ctx,
+    block.subtitle || "",
+    block.x + padding,
+    cursor,
+    block.w - padding * 2,
+    subtitleLineHeight,
+    Math.min(3, subtitleLines)
+  );
+  if (block.button) {
+    setFont(ctx, clamp(block.w * 0.012, 13, 16), 600);
+    const label = block.button;
+    const buttonWidth = Math.min(block.w - padding * 2, ctx.measureText(label).width + 40);
+    const buttonY = block.y + block.h - padding - buttonHeight;
+    ctx.fillStyle = block.fg;
+    roundedRect(ctx, block.x + padding, buttonY, buttonWidth, buttonHeight, 8);
+    ctx.fill();
+    ctx.fillStyle = block.bg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(label, block.x + padding + buttonWidth / 2, buttonY + buttonHeight / 2);
+  }
+}
+
+function drawHeading(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  const padding = clamp(block.w * 0.03, 16, 30);
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  const size = clamp(block.w * 0.045, 22, 32);
+  const lineHeight = size * 1.2;
+  const maxLines = Math.max(1, Math.floor((block.h - padding * 2) / lineHeight));
+  setFont(ctx, size, 700);
+  drawWrapped(
+    ctx,
+    block.text || "",
+    block.x + padding,
+    block.y + padding,
+    block.w - padding * 2,
+    lineHeight,
+    Math.min(2, maxLines)
+  );
+}
+
+function drawText(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  const padding = clamp(block.w * 0.03, 16, 30);
+  const size = clamp(block.w * 0.022, 14, 18);
+  const lineHeight = size * 1.55;
+  const maxLines = Math.max(1, Math.floor((block.h - padding * 2) / lineHeight));
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  setFont(ctx, size, 400);
+  drawWrapped(
+    ctx,
+    block.text || "",
+    block.x + padding,
+    block.y + padding,
+    block.w - padding * 2,
+    lineHeight,
+    Math.min(6, maxLines)
+  );
+}
+
+function drawImage(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  const padding = clamp(block.w * 0.04, 18, 34);
+  ctx.strokeStyle = withAlpha(block.fg, 0.5);
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 6]);
+  roundedRect(ctx, block.x + 4, block.y + 4, block.w - 8, block.h - 8, 8);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = block.fg;
+  setFont(ctx, clamp(block.w * 0.03, 15, 20), 600);
+  ctx.fillText(t("mockup.imagePlaceholder"), block.x + block.w / 2, block.y + block.h / 2 - 10);
+  if (block.description) {
+    setFont(ctx, clamp(block.w * 0.018, 11, 14), 400);
+    const lines = wrapLines(ctx, block.description, block.w - padding * 2).slice(0, 3);
+    lines.forEach((line, index) => {
+      ctx.fillText(line, block.x + block.w / 2, block.y + block.h / 2 + 14 + index * 18);
+    });
+  }
+}
+
+function drawGallery(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  const padding = clamp(block.w * 0.03, 16, 30);
+  const titleSize = clamp(block.w * 0.025, 16, 24);
+  const descriptionSize = clamp(block.w * 0.018, 11, 14);
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  let cursor = block.y + padding;
+  if (block.title) {
+    setFont(ctx, titleSize, 700);
+    ctx.fillText(wrapLines(ctx, block.title, block.w - padding * 2)[0] ?? "", block.x + padding, cursor);
+    cursor += titleSize * 1.3 + 8;
+  }
+  const descriptionHeight = block.description ? descriptionSize * 1.4 + 8 : 0;
+  const gap = clamp(block.w * 0.015, 8, 16);
+  const cellWidth = (block.w - padding * 2 - gap * 2) / 3;
+  const cellHeight = Math.max(30, block.y + block.h - padding - descriptionHeight - cursor);
+  for (let index = 0; index < 3; index += 1) {
+    const x = block.x + padding + index * (cellWidth + gap);
+    ctx.strokeStyle = withAlpha(block.fg, 0.5);
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6, 5]);
+    roundedRect(ctx, x, cursor, cellWidth, cellHeight, 6);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = block.fg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    setFont(ctx, clamp(cellWidth * 0.15, 11, 16), 600);
+    ctx.fillText(t("mockup.imagePlaceholder"), x + cellWidth / 2, cursor + cellHeight / 2);
+  }
+  if (block.description) {
+    ctx.fillStyle = withAlpha(block.fg, 0.8);
+    ctx.textAlign = "left";
+    ctx.textBaseline = "top";
+    setFont(ctx, descriptionSize, 400);
+    ctx.fillText(
+      wrapLines(ctx, block.description, block.w - padding * 2)[0] ?? "",
+      block.x + padding,
+      block.y + block.h - padding - descriptionSize
+    );
+  }
+}
+
+function drawButton(ctx, block) {
+  ctx.fillStyle = block.bg;
+  roundedRect(ctx, block.x, block.y, block.w, block.h, 8);
+  ctx.fill();
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  setFont(ctx, clamp(block.w * 0.06, 13, 18), 600);
+  ctx.fillText(block.text || "", block.x + block.w / 2, block.y + block.h / 2);
+}
+
+function drawCard(ctx, block) {
+  ctx.fillStyle = block.bg;
+  roundedRect(ctx, block.x, block.y, block.w, block.h, 10);
+  ctx.fill();
+  ctx.strokeStyle = withAlpha(block.fg, 0.14);
+  ctx.lineWidth = 1;
+  roundedRect(ctx, block.x + 0.5, block.y + 0.5, block.w - 1, block.h - 1, 10);
+  ctx.stroke();
+  const padding = clamp(block.w * 0.06, 16, 26);
+  const titleSize = clamp(block.w * 0.055, 18, 24);
+  const textSize = clamp(block.w * 0.03, 12, 15);
+  const titleLineHeight = titleSize * 1.2;
+  const textLineHeight = textSize * 1.5;
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  setFont(ctx, titleSize, 700);
+  const titleLines = wrapLines(ctx, block.title || "", block.w - padding * 2).slice(0, 2);
+  titleLines.forEach((line, index) => {
+    ctx.fillText(line, block.x + padding, block.y + padding + index * titleLineHeight);
+  });
+  let cursor = block.y + padding + titleLines.length * titleLineHeight;
+  cursor += 8;
+  setFont(ctx, textSize, 400);
+  const maxLines = Math.max(1, Math.floor((block.y + block.h - padding - cursor) / textLineHeight));
+  drawWrapped(
+    ctx,
+    block.text || "",
+    block.x + padding,
+    cursor,
+    block.w - padding * 2,
+    textLineHeight,
+    Math.min(4, maxLines)
+  );
+}
+
+function drawForm(ctx, block) {
+  ctx.fillStyle = block.bg;
+  roundedRect(ctx, block.x, block.y, block.w, block.h, 10);
+  ctx.fill();
+  const padding = clamp(block.w * 0.045, 18, 30);
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "top";
+  setFont(ctx, clamp(block.w * 0.045, 20, 26), 700);
+  let cursor = drawWrapped(ctx, block.title || "", block.x + padding, block.y + padding, block.w - padding * 2, 30, 2);
+  cursor += 14;
+  const fieldHeight = 36;
+  const labels = [t("mockup.formName"), t("mockup.formEmail"), t("mockup.formMessage")];
+  for (const label of labels) {
+    ctx.strokeStyle = withAlpha(block.fg, 0.28);
+    ctx.lineWidth = 1;
+    roundedRect(ctx, block.x + padding, cursor, block.w - padding * 2, fieldHeight, 6);
+    ctx.stroke();
+    ctx.fillStyle = withAlpha(block.fg, 0.7);
+    setFont(ctx, clamp(block.w * 0.02, 12, 14), 400);
+    ctx.fillText(label, block.x + padding + 12, cursor + 11);
+    cursor += fieldHeight + 10;
+  }
+  if (block.button) {
+    setFont(ctx, clamp(block.w * 0.02, 13, 16), 600);
+    const width = Math.min(block.w - padding * 2, ctx.measureText(block.button).width + 40);
+    ctx.fillStyle = block.fg;
+    roundedRect(ctx, block.x + padding, cursor, width, 44, 7);
+    ctx.fill();
+    ctx.fillStyle = block.bg;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(block.button, block.x + padding + width / 2, cursor + 22);
+  }
+}
+
+function drawFooter(ctx, block) {
+  ctx.fillStyle = block.bg;
+  ctx.fillRect(block.x, block.y, block.w, block.h);
+  ctx.fillStyle = block.fg;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  setFont(ctx, clamp(block.w * 0.011, 11, 14), 400);
+  ctx.fillText(block.text || "", block.x + block.w / 2, block.y + block.h / 2);
+}
+
+function drawBlock(ctx, block) {
+  ctx.save();
+  if (block.type === "header") drawHeader(ctx, block);
+  else if (block.type === "hero") drawHero(ctx, block);
+  else if (block.type === "heading") drawHeading(ctx, block);
+  else if (block.type === "text") drawText(ctx, block);
+  else if (block.type === "image") drawImage(ctx, block);
+  else if (block.type === "gallery") drawGallery(ctx, block);
+  else if (block.type === "button") drawButton(ctx, block);
+  else if (block.type === "card") drawCard(ctx, block);
+  else if (block.type === "form") drawForm(ctx, block);
+  else if (block.type === "footer") drawFooter(ctx, block);
+  ctx.restore();
+}
+
+function drawGrid(ctx, width, height) {
+  ctx.save();
+  ctx.strokeStyle = "rgba(67, 56, 202, 0.075)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= width; x += 40) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= height; y += 40) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function drawSelection(ctx, block) {
+  ctx.save();
+  ctx.strokeStyle = "#4338CA";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([]);
+  ctx.strokeRect(block.x - 1, block.y - 1, block.w + 2, block.h + 2);
+  const handles = [
+    [block.x, block.y],
+    [block.x + block.w, block.y],
+    [block.x, block.y + block.h],
+    [block.x + block.w, block.y + block.h]
+  ];
+  for (const [x, y] of handles) {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.strokeStyle = "#4338CA";
+    ctx.lineWidth = 2;
+    ctx.fillRect(x - 5, y - 5, 10, 10);
+    ctx.strokeRect(x - 5, y - 5, 10, 10);
+  }
+  ctx.restore();
+}
+
+export function renderMockupPage(page, breakpoint, scale = PDF_SCALE) {
+  const bp = MOCKUP_BREAKPOINTS[breakpoint] ?? MOCKUP_BREAKPOINTS.desktop;
+  const canvas = document.createElement("canvas");
+  canvas.width = bp.width * scale;
+  canvas.height = bp.height * scale;
+  let ctx = null;
+  try {
+    ctx = canvas.getContext("2d");
+  } catch {
+    ctx = null;
+  }
+  if (!ctx) {
+    return canvas;
+  }
+  ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, bp.width, bp.height);
+  for (const block of page.layouts?.[breakpoint] ?? []) {
+    drawBlock(ctx, block);
+  }
+  return canvas;
+}
+
+export function mockupPdfImages(mockup) {
+  if (!hasMockupContent(mockup)) {
+    return [];
+  }
+  const model = normalizeMockup(mockup);
+  const images = [];
+  for (const page of model.pages) {
+    const canvas = renderMockupPage(page, "desktop", PDF_SCALE);
+    images.push({
+      dataUrl: canvas.toDataURL("image/png"),
+      width: canvas.width,
+      height: canvas.height,
+      caption: t("mockup.pdfCaption", {
+        page: page.name,
+        view: t("mockup.breakpoint.desktop")
+      }),
+      maxWidthRatio: 1
+    });
+  }
+  const home = model.pages[0];
+  if (home) {
+    const canvas = renderMockupPage(home, "mobile", PDF_SCALE);
+    images.push({
+      dataUrl: canvas.toDataURL("image/png"),
+      width: canvas.width,
+      height: canvas.height,
+      caption: t("mockup.pdfCaption", {
+        page: home.name,
+        view: t("mockup.breakpoint.mobile")
+      }),
+      maxWidthRatio: 0.45
+    });
+  }
+  return images;
+}
+
+export function mockupSummaryRows(mockup) {
+  if (!hasMockupContent(mockup)) {
+    return [];
+  }
+  const model = normalizeMockup(mockup);
+  const rows = [
+    {
+      label: t("mockup.pagesSummary"),
+      value: model.pages.map((page) => page.name).join(", ")
+    }
+  ];
+  for (const page of model.pages) {
+    const seen = new Set();
+    for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+      for (const block of page.layouts[breakpoint]) {
+        if (block.type !== "image" && block.type !== "gallery") {
+          continue;
+        }
+        const description = String(block.description ?? "").trim();
+        if (description && !seen.has(description)) {
+          seen.add(description);
+          rows.push({
+            label: `${page.name} — ${t(`mockup.blocks.${block.type}`)}`,
+            value: description
+          });
+        }
+      }
+    }
+  }
+  return rows;
+}
+
+/* ---------- Editor ---------- */
+
+function el(tag, props = {}, children = []) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value === undefined || value === null || value === false) {
+      continue;
+    }
+    if (key === "class") {
+      node.className = String(value);
+    } else if (key === "text") {
+      node.textContent = String(value);
+    } else if (key === "value") {
+      node.value = String(value);
+    } else if (key === "dataset") {
+      Object.assign(node.dataset, value);
+    } else if (key.startsWith("on") && typeof value === "function") {
+      node.addEventListener(key.slice(2).toLowerCase(), value);
+    } else {
+      node.setAttribute(key, value === true ? "" : String(value));
+    }
+  }
+  for (const child of children) {
+    if (child) {
+      node.append(child);
+    }
+  }
+  return node;
+}
+
+function isValidHex(value) {
+  return /^#[0-9a-f]{6}$/i.test(String(value ?? ""));
+}
+
+function drawSwatch(canvas, color) {
+  let ctx = null;
+  try {
+    ctx = canvas.getContext("2d");
+  } catch {
+    ctx = null;
+  }
+  if (!ctx) {
+    return;
+  }
+  ctx.fillStyle = isValidHex(color) ? color : "#FFFFFF";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "rgba(22, 24, 31, 0.25)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(0.5, 0.5, canvas.width - 1, canvas.height - 1);
+}
+
+/**
+ * The mockup editor.
+ * @param {{ value: object, onChange: (value: object) => void }} input
+ * @returns {HTMLElement}
+ */
+export function createMockupEditor({ value, onChange }) {
+  let model = normalizeMockup(value);
+  let selectedId = null;
+  let drag = null;
+  let colorTarget = null;
+  let wheelDragging = false;
+  let fieldCounter = 0;
+  let wheelState = { h: 220, s: 0.65, v: 0.85 };
+  let wheelBase = null;
+
+  const root = el("div", { class: "mockup-editor" });
+
+  const currentPage = () =>
+    model.pages.find((page) => page.id === model.activePageId) ?? model.pages[0];
+
+  const currentBlocks = () => currentPage().layouts[model.activeBreakpoint] ?? [];
+
+  const selectedBlock = () => currentBlocks().find((block) => block.id === selectedId) ?? null;
+
+  const blockLabel = (block) => t(`mockup.blocks.${block.type}`);
+
+  function uniqueId(prefix) {
+    fieldCounter += 1;
+    return `mockup-${prefix}-${fieldCounter}`;
+  }
+
+  function commit() {
+    onChange(structuredClone(model));
+  }
+
+  function hasAnyBlocks() {
+    return model.pages.some((page) =>
+      MOCKUP_BREAKPOINT_IDS.some((breakpoint) => page.layouts[breakpoint].length > 0)
+    );
+  }
+
+  function clampBlock(block) {
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    block.w = clamp(snap(block.w), MIN_WIDTH, bp.width);
+    block.h = clamp(snap(block.h), MIN_HEIGHT, bp.height);
+    block.x = clamp(snap(block.x), 0, bp.width - block.w);
+    block.y = clamp(snap(block.y), 0, bp.height - block.h);
+  }
+
+  /* ---------- Static toolbar ---------- */
+
+  const templateLabels = {
+    blank: "mockup.template.blank",
+    "one-page": "mockup.template.onePage",
+    showcase: "mockup.template.showcase",
+    shop: "mockup.template.shop"
+  };
+
+  const templateSelect = el("select", { class: "mockup-select", id: uniqueId("template") });
+  for (const templateId of TEMPLATE_IDS) {
+    templateSelect.append(el("option", { value: templateId, text: t(templateLabels[templateId]) }));
+  }
+  templateSelect.value = model.template;
+  templateSelect.addEventListener("change", () => {
+    if (hasAnyBlocks() && !window.confirm(t("mockup.templateConfirm"))) {
+      templateSelect.value = model.template;
+      return;
+    }
+    model = createTemplateMockup(templateSelect.value);
+    selectedId = null;
+    commit();
+    renderAll();
+  });
+
+  const templateLabel = el("label", { class: "mockup-field mockup-field--inline" }, [
+    el("span", { text: t("mockup.templates") }),
+    templateSelect
+  ]);
+
+  const breakpointGroup = el("div", {
+    class: "mockup-breakpoints",
+    role: "group",
+    "aria-label": t("mockup.breakpointLabel")
+  });
+
+  const addPageButton = el("button", {
+    class: "button button--ghost button--small",
+    type: "button",
+    text: t("mockup.addPage")
+  });
+  addPageButton.addEventListener("click", addPage);
+
+  const toolbar = el("div", { class: "mockup-toolbar" }, [
+    templateLabel,
+    breakpointGroup,
+    addPageButton
+  ]);
+
+  const tabs = el("div", { class: "mockup-tabs", role: "group", "aria-label": t("mockup.pages") });
+
+  const palette = el("div", {
+    class: "mockup-palette",
+    role: "group",
+    "aria-label": t("mockup.addBlock")
+  });
+  for (const type of MOCKUP_BLOCK_TYPES) {
+    const button = el("button", {
+      class: "mockup-palette__button",
+      type: "button",
+      text: t(`mockup.blocks.${type}`)
+    });
+    button.addEventListener("click", () => addBlock(type));
+    palette.append(button);
+  }
+
+  const canvas = el("canvas", { class: "mockup-canvas", "aria-hidden": "true" });
+  const canvasFallback = el("p", {
+    class: "notice mockup-canvas-fallback",
+    hidden: true,
+    text: t("mockup.canvasUnavailable")
+  });
+  const canvasWrap = el("div", { class: "mockup-canvas-wrap mockup-canvas-wrap--desktop" }, [
+    canvas,
+    canvasFallback
+  ]);
+  const canvasHint = el("p", { class: "mockup-hint", text: t("mockup.canvasHint") });
+
+  const canvasColumn = el("div", { class: "mockup-canvas-column" }, [
+    palette,
+    canvasWrap,
+    canvasHint
+  ]);
+
+  const inspector = el("div", { class: "mockup-inspector" });
+  const body = el("div", { class: "mockup-body" }, [canvasColumn, inspector]);
+
+  /* ---------- Colour dialog ---------- */
+
+  const colorTitleId = uniqueId("color-title");
+  const colorTitle = el("h2", { class: "mockup-color__title", id: colorTitleId, text: t("mockup.colorTitle") });
+  const colorHintId = uniqueId("color-hint");
+  const colorHint = el("p", {
+    class: "mockup-hint",
+    id: colorHintId,
+    text: t("mockup.colorHelp")
+  });
+  const wheel = el("canvas", {
+    class: "mockup-wheel",
+    width: "200",
+    height: "200",
+    tabindex: "0",
+    role: "img",
+    "aria-label": t("mockup.colorWheel"),
+    "aria-describedby": colorHintId
+  });
+  const brightnessId = uniqueId("brightness");
+  const brightness = el("input", {
+    class: "field__control",
+    id: brightnessId,
+    type: "range",
+    min: "0",
+    max: "100",
+    step: "1",
+    value: "85"
+  });
+  const brightnessLabel = el("label", { for: brightnessId, text: t("mockup.brightness") });
+  const hexId = uniqueId("hex");
+  const hexInput = el("input", {
+    class: "field__control",
+    id: hexId,
+    type: "text",
+    maxlength: "7",
+    value: "#FFFFFF"
+  });
+  const hexLabel = el("label", { for: hexId, text: t("mockup.hex") });
+  const preview = el("canvas", {
+    class: "mockup-color__preview",
+    width: "48",
+    height: "48",
+    "aria-hidden": "true"
+  });
+  const applyButton = el("button", {
+    class: "button button--primary",
+    type: "button",
+    text: t("mockup.apply")
+  });
+  const cancelButton = el("button", {
+    class: "button button--ghost",
+    type: "button",
+    text: t("mockup.cancel")
+  });
+  const dialog = el(
+    "dialog",
+    {
+      class: "mockup-color-dialog",
+      "aria-labelledby": colorTitleId
+    },
+    [
+      el("div", { class: "mockup-color" }, [
+        colorTitle,
+        colorHint,
+        el("div", { class: "mockup-color__wheel" }, [wheel]),
+        el("div", { class: "mockup-color__controls" }, [
+          el("div", { class: "mockup-field" }, [brightnessLabel, brightness]),
+          el("div", { class: "mockup-field" }, [
+            hexLabel,
+            el("div", { class: "mockup-color__hex" }, [hexInput, preview])
+          ])
+        ]),
+        el("div", { class: "mockup-color__actions" }, [cancelButton, applyButton])
+      ])
+    ]
+  );
+
+  /* ---------- Page and block actions ---------- */
+
+  function addPage() {
+    const id = newId("page");
+    model.pages.push({
+      id,
+      name: pageName(model.pages.length + 1),
+      layouts: emptyLayouts()
+    });
+    model.activePageId = id;
+    selectedId = null;
+    commit();
+    renderAll();
+  }
+
+  function deletePage() {
+    if (model.pages.length <= 1) {
+      return;
+    }
+    if (!window.confirm(t("mockup.deletePageConfirm"))) {
+      return;
+    }
+    const index = model.pages.findIndex((page) => page.id === model.activePageId);
+    if (index >= 0) {
+      model.pages.splice(index, 1);
+    }
+    model.activePageId = model.pages[0].id;
+    selectedId = null;
+    commit();
+    renderAll();
+  }
+
+  function addBlock(type) {
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    const block = createMockupBlock(type, model.activeBreakpoint);
+    if (type !== "header" && type !== "footer") {
+      const blocks = currentBlocks();
+      const bottom = blocks.reduce((maximum, item) => Math.max(maximum, item.y + item.h), 0);
+      block.y = snap(Math.min(bottom + 24, bp.height - block.h - 24));
+      if (block.y < 24) {
+        block.y = 24;
+      }
+    }
+    currentBlocks().push(block);
+    selectedId = block.id;
+    commit();
+    renderAll();
+  }
+
+  /* ---------- Tabs, breakpoints, canvas ---------- */
+
+  function renderTabs() {
+    tabs.replaceChildren();
+    for (const page of model.pages) {
+      const button = el("button", {
+        class: "mockup-tab",
+        type: "button",
+        "aria-pressed": page.id === model.activePageId ? "true" : "false",
+        text: page.name || t("mockup.page")
+      });
+      button.addEventListener("click", () => {
+        model.activePageId = page.id;
+        selectedId = null;
+        commit();
+        renderAll();
+      });
+      tabs.append(button);
+    }
+  }
+
+  function renderBreakpoints() {
+    breakpointGroup.replaceChildren();
+    for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+      const button = el("button", {
+        class: "mockup-breakpoint",
+        type: "button",
+        "aria-pressed": breakpoint === model.activeBreakpoint ? "true" : "false",
+        text: t(MOCKUP_BREAKPOINTS[breakpoint].labelKey)
+      });
+      button.addEventListener("click", () => {
+        model.activeBreakpoint = breakpoint;
+        selectedId = null;
+        commit();
+        renderAll();
+      });
+      breakpointGroup.append(button);
+    }
+  }
+
+  function renderCanvas() {
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    canvasWrap.className = `mockup-canvas-wrap mockup-canvas-wrap--${model.activeBreakpoint}`;
+    canvas.width = bp.width * 2;
+    canvas.height = bp.height * 2;
+    let ctx = null;
+    try {
+      ctx = canvas.getContext("2d");
+    } catch {
+      ctx = null;
+    }
+    if (!ctx) {
+      canvas.hidden = true;
+      canvasFallback.hidden = false;
+      return;
+    }
+    canvas.hidden = false;
+    canvasFallback.hidden = true;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, bp.width, bp.height);
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, bp.width, bp.height);
+    drawGrid(ctx, bp.width, bp.height);
+    for (const block of currentBlocks()) {
+      drawBlock(ctx, block);
+    }
+    const selected = selectedBlock();
+    if (selected) {
+      drawSelection(ctx, selected);
+    }
+  }
+
+  /* ---------- Inspector ---------- */
+
+  function addTextField(parent, block, property, labelKey, { multiline = false } = {}) {
+    const id = uniqueId(property);
+    const control = multiline
+      ? el("textarea", { class: "field__control", id, rows: "3" })
+      : el("input", { class: "field__control", id, type: "text" });
+    control.value = block[property] ?? "";
+    control.addEventListener("input", () => {
+      block[property] = control.value;
+      commit();
+      renderCanvas();
+    });
+    parent.append(
+      el("div", { class: "mockup-field" }, [
+        el("label", { for: id, text: t(labelKey) }),
+        control
+      ])
+    );
+  }
+
+  function colorButton(property, labelKey, color) {
+    const swatch = el("canvas", {
+      class: "mockup-swatch",
+      width: "28",
+      height: "28",
+      "aria-hidden": "true"
+    });
+    drawSwatch(swatch, color);
+    const button = el(
+      "button",
+      {
+        class: "mockup-color-button",
+        type: "button",
+        "aria-label": `${t(labelKey)} ${color}`
+      },
+      [swatch, el("span", { text: `${t(labelKey)} · ${color}` })]
+    );
+    button.addEventListener("click", () => openColor(property));
+    return button;
+  }
+
+  function renderInspector() {
+    inspector.replaceChildren();
+    const page = currentPage();
+
+    const pageNameId = uniqueId("page-name");
+    const pageNameInput = el("input", {
+      class: "field__control",
+      id: pageNameId,
+      type: "text",
+      maxlength: "60",
+      value: page.name
+    });
+    pageNameInput.addEventListener("input", () => {
+      page.name = pageNameInput.value;
+      commit();
+      renderTabs();
+    });
+
+    const deletePageButton = el("button", {
+      class: "button button--ghost button--small",
+      type: "button",
+      text: t("mockup.deletePage"),
+      disabled: model.pages.length <= 1
+    });
+    deletePageButton.addEventListener("click", deletePage);
+
+    inspector.append(
+      el("div", { class: "mockup-section" }, [
+        el("h3", { class: "mockup-section__title", text: t("mockup.page") }),
+        el("div", { class: "mockup-field" }, [
+          el("label", { for: pageNameId, text: t("mockup.pageName") }),
+          pageNameInput
+        ]),
+        el("div", { class: "mockup-actions" }, [deletePageButton])
+      ])
+    );
+
+    const blocks = currentBlocks();
+    const blockList = el("div", { class: "mockup-block-list" });
+    if (blocks.length === 0) {
+      blockList.append(el("p", { class: "mockup-empty", text: t("mockup.empty") }));
+    } else {
+      blocks.forEach((block, index) => {
+        const button = el("button", {
+          class: "mockup-block-button",
+          type: "button",
+          "aria-pressed": block.id === selectedId ? "true" : "false",
+          text: `${index + 1}. ${blockLabel(block)}`
+        });
+        button.addEventListener("click", () => {
+          selectedId = block.id;
+          renderCanvas();
+          renderInspector();
+        });
+        blockList.append(button);
+      });
+    }
+    inspector.append(
+      el("div", { class: "mockup-section" }, [
+        el("h3", { class: "mockup-section__title", text: t("mockup.blockList") }),
+        blockList
+      ])
+    );
+
+    const block = selectedBlock();
+    if (!block) {
+      inspector.append(el("p", { class: "mockup-hint", text: t("mockup.noSelection") }));
+      return;
+    }
+
+    const fieldset = el("fieldset", { class: "mockup-section mockup-inspector__block" }, [
+      el("legend", { class: "mockup-section__title", text: blockLabel(block) })
+    ]);
+
+    if (block.type === "header") {
+      addTextField(fieldset, block, "site", "mockup.siteName");
+      addTextField(fieldset, block, "links", "mockup.links");
+    } else if (block.type === "hero") {
+      addTextField(fieldset, block, "title", "mockup.heroTitle");
+      addTextField(fieldset, block, "subtitle", "mockup.heroSubtitle", { multiline: true });
+      addTextField(fieldset, block, "button", "mockup.buttonText");
+    } else if (block.type === "heading") {
+      addTextField(fieldset, block, "text", "mockup.headingText");
+    } else if (block.type === "text") {
+      addTextField(fieldset, block, "text", "mockup.bodyText", { multiline: true });
+    } else if (block.type === "image") {
+      addTextField(fieldset, block, "description", "mockup.imageDescription", { multiline: true });
+    } else if (block.type === "gallery") {
+      addTextField(fieldset, block, "title", "mockup.galleryTitle");
+      addTextField(fieldset, block, "description", "mockup.galleryDescription", { multiline: true });
+    } else if (block.type === "button") {
+      addTextField(fieldset, block, "text", "mockup.buttonText");
+    } else if (block.type === "card") {
+      addTextField(fieldset, block, "title", "mockup.cardTitle");
+      addTextField(fieldset, block, "text", "mockup.bodyText", { multiline: true });
+    } else if (block.type === "form") {
+      addTextField(fieldset, block, "title", "mockup.formTitle");
+      addTextField(fieldset, block, "button", "mockup.buttonText");
+    } else if (block.type === "footer") {
+      addTextField(fieldset, block, "text", "mockup.footerText");
+    }
+
+    fieldset.append(el("h4", { class: "mockup-subtitle", text: t("mockup.colors") }));
+    fieldset.append(
+      el("div", { class: "mockup-color-row" }, [
+        colorButton("bg", "mockup.background", block.bg),
+        colorButton("fg", "mockup.textColor", block.fg)
+      ])
+    );
+
+    fieldset.append(el("h4", { class: "mockup-subtitle", text: t("mockup.position") }));
+    const positionGrid = el("div", { class: "mockup-position-grid" });
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    const fields = [
+      ["x", "mockup.x", 0, bp.width],
+      ["y", "mockup.y", 0, bp.height],
+      ["w", "mockup.width", MIN_WIDTH, bp.width],
+      ["h", "mockup.height", MIN_HEIGHT, bp.height]
+    ];
+    for (const [property, labelKey, minimum, maximum] of fields) {
+      const id = uniqueId(property);
+      const input = el("input", {
+        class: "field__control",
+        id,
+        type: "number",
+        min: String(minimum),
+        max: String(maximum),
+        step: String(GRID),
+        value: String(block[property])
+      });
+      input.addEventListener("input", () => {
+        const numeric = Number(input.value);
+        if (!Number.isFinite(numeric)) {
+          return;
+        }
+        block[property] = numeric;
+        clampBlock(block);
+        if (Number(input.value) !== block[property]) {
+          input.value = String(block[property]);
+        }
+        commit();
+        renderCanvas();
+      });
+      positionGrid.append(
+        el("div", { class: "mockup-field" }, [
+          el("label", { for: id, text: t(labelKey) }),
+          input
+        ])
+      );
+    }
+    fieldset.append(positionGrid);
+
+    const deleteBlockButton = el("button", {
+      class: "button button--danger button--small",
+      type: "button",
+      text: t("mockup.deleteBlock")
+    });
+    deleteBlockButton.addEventListener("click", () => {
+      const index = currentBlocks().findIndex((item) => item.id === block.id);
+      if (index >= 0) {
+        currentBlocks().splice(index, 1);
+      }
+      selectedId = null;
+      commit();
+      renderAll();
+    });
+    fieldset.append(el("div", { class: "mockup-actions" }, [deleteBlockButton]));
+    inspector.append(fieldset);
+  }
+
+  /* ---------- Colour wheel ---------- */
+
+  function createWheelBase() {
+    const base = document.createElement("canvas");
+    base.width = 200;
+    base.height = 200;
+    const ctx = base.getContext("2d");
+    if (!ctx) {
+      return base;
+    }
+    const image = ctx.createImageData(200, 200);
+    for (let y = 0; y < 200; y += 1) {
+      for (let x = 0; x < 200; x += 1) {
+        const dx = x - 100;
+        const dy = y - 100;
+        const radius = Math.hypot(dx, dy);
+        if (radius > 100) {
+          continue;
+        }
+        const hue = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+        const saturation = radius / 100;
+        const { r, g, b } = hsvToRgb(hue, saturation, 1);
+        const offset = (y * 200 + x) * 4;
+        image.data[offset] = r;
+        image.data[offset + 1] = g;
+        image.data[offset + 2] = b;
+        image.data[offset + 3] = 255;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+    return base;
+  }
+
+  function drawWheel() {
+    let ctx = null;
+    try {
+      ctx = wheel.getContext("2d");
+    } catch {
+      ctx = null;
+    }
+    if (!ctx) {
+      return;
+    }
+    wheelBase ??= createWheelBase();
+    ctx.clearRect(0, 0, 200, 200);
+    ctx.drawImage(wheelBase, 0, 0);
+    const angle = (wheelState.h * Math.PI) / 180;
+    const radius = wheelState.s * 100;
+    const x = 100 + Math.cos(angle) * radius;
+    const y = 100 + Math.sin(angle) * radius;
+    ctx.beginPath();
+    ctx.arc(x, y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = hsvToHex(wheelState.h, wheelState.s, wheelState.v);
+    ctx.fill();
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(22, 24, 31, 0.5)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  function drawColorPreview() {
+    let ctx = null;
+    try {
+      ctx = preview.getContext("2d");
+    } catch {
+      ctx = null;
+    }
+    if (!ctx) {
+      return;
+    }
+    ctx.fillStyle = hsvToHex(wheelState.h, wheelState.s, wheelState.v);
+    ctx.fillRect(0, 0, preview.width, preview.height);
+    ctx.strokeStyle = "rgba(22, 24, 31, 0.25)";
+    ctx.lineWidth = 1;
+    ctx.strokeRect(0.5, 0.5, preview.width - 1, preview.height - 1);
+  }
+
+  function updateWheelColor() {
+    hexInput.value = hsvToHex(wheelState.h, wheelState.s, wheelState.v);
+    drawWheel();
+    drawColorPreview();
+  }
+
+  function openColor(property) {
+    const block = selectedBlock();
+    if (!block) {
+      return;
+    }
+    colorTarget = { block, property };
+    const color = block[property] || (property === "bg" ? "#FFFFFF" : "#16181F");
+    wheelState = hexToHsv(color);
+    colorTitle.textContent = `${t("mockup.colorTitle")} — ${
+      t(property === "bg" ? "mockup.background" : "mockup.textColor")
+    }`;
+    brightness.value = String(Math.round(wheelState.v * 100));
+    hexInput.value = isValidHex(color) ? color : hsvToHex(wheelState.h, wheelState.s, wheelState.v);
+    drawWheel();
+    drawColorPreview();
+    dialog.showModal();
+  }
+
+  function wheelPoint(event) {
+    const rect = wheel.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * 200,
+      y: ((event.clientY - rect.top) / rect.height) * 200
+    };
+  }
+
+  function setWheelPoint(point) {
+    const dx = point.x - 100;
+    const dy = point.y - 100;
+    const radius = Math.hypot(dx, dy);
+    if (radius > 100) {
+      return;
+    }
+    wheelState.h = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+    wheelState.s = clamp(radius / 100, 0, 1);
+    updateWheelColor();
+  }
+
+  wheel.addEventListener("pointerdown", (event) => {
+    wheelDragging = true;
+    wheel.setPointerCapture?.(event.pointerId);
+    setWheelPoint(wheelPoint(event));
+    event.preventDefault();
+  });
+  wheel.addEventListener("pointermove", (event) => {
+    if (!wheelDragging) {
+      return;
+    }
+    setWheelPoint(wheelPoint(event));
+    event.preventDefault();
+  });
+  wheel.addEventListener("pointerup", () => {
+    wheelDragging = false;
+  });
+  wheel.addEventListener("pointercancel", () => {
+    wheelDragging = false;
+  });
+  wheel.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 10 : 3;
+    if (event.key === "ArrowLeft") wheelState.h = (wheelState.h - step + 360) % 360;
+    else if (event.key === "ArrowRight") wheelState.h = (wheelState.h + step) % 360;
+    else if (event.key === "ArrowUp") wheelState.s = clamp(wheelState.s + step / 100, 0, 1);
+    else if (event.key === "ArrowDown") wheelState.s = clamp(wheelState.s - step / 100, 0, 1);
+    else return;
+    updateWheelColor();
+    event.preventDefault();
+  });
+
+  brightness.addEventListener("input", () => {
+    wheelState.v = clamp(Number(brightness.value) / 100, 0, 1);
+    updateWheelColor();
+  });
+
+  hexInput.addEventListener("input", () => {
+    if (!isValidHex(hexInput.value)) {
+      return;
+    }
+    wheelState = hexToHsv(hexInput.value);
+    brightness.value = String(Math.round(wheelState.v * 100));
+    drawWheel();
+    drawColorPreview();
+  });
+
+  cancelButton.addEventListener("click", () => {
+    dialog.close();
+  });
+
+  applyButton.addEventListener("click", () => {
+    if (!colorTarget) {
+      return;
+    }
+    const color = isValidHex(hexInput.value)
+      ? hexInput.value
+      : hsvToHex(wheelState.h, wheelState.s, wheelState.v);
+    colorTarget.block[colorTarget.property] = color;
+    commit();
+    renderCanvas();
+    renderInspector();
+    dialog.close();
+  });
+
+  dialog.addEventListener("close", () => {
+    colorTarget = null;
+  });
+
+  /* ---------- Canvas pointer interactions ---------- */
+
+  function pointFromEvent(event) {
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((event.clientX - rect.left) / rect.width) * bp.width,
+      y: ((event.clientY - rect.top) / rect.height) * bp.height
+    };
+  }
+
+  function blockAt(point) {
+    const blocks = currentBlocks();
+    for (let index = blocks.length - 1; index >= 0; index -= 1) {
+      const block = blocks[index];
+      if (
+        point.x >= block.x &&
+        point.x <= block.x + block.w &&
+        point.y >= block.y &&
+        point.y <= block.y + block.h
+      ) {
+        return block;
+      }
+    }
+    return null;
+  }
+
+  function handleAt(block, point) {
+    const handles = [
+      ["nw", block.x, block.y],
+      ["ne", block.x + block.w, block.y],
+      ["sw", block.x, block.y + block.h],
+      ["se", block.x + block.w, block.y + block.h]
+    ];
+    for (const [name, x, y] of handles) {
+      if (Math.abs(point.x - x) <= 12 && Math.abs(point.y - y) <= 12) {
+        return name;
+      }
+    }
+    return null;
+  }
+
+  function startDrag(event) {
+    const point = pointFromEvent(event);
+    const selected = selectedBlock();
+    if (selected) {
+      const handle = handleAt(selected, point);
+      if (handle) {
+        drag = {
+          mode: "resize",
+          block: selected,
+          handle,
+          startX: point.x,
+          startY: point.y,
+          original: { x: selected.x, y: selected.y, w: selected.w, h: selected.h }
+        };
+        canvas.setPointerCapture?.(event.pointerId);
+        event.preventDefault();
+        return;
+      }
+    }
+    const block = blockAt(point);
+    if (block) {
+      selectedId = block.id;
+      drag = {
+        mode: "move",
+        block,
+        offsetX: point.x - block.x,
+        offsetY: point.y - block.y
+      };
+      canvas.setPointerCapture?.(event.pointerId);
+      renderCanvas();
+      renderInspector();
+      event.preventDefault();
+      return;
+    }
+    selectedId = null;
+    renderCanvas();
+    renderInspector();
+  }
+
+  function moveDrag(event) {
+    if (!drag) {
+      return;
+    }
+    const point = pointFromEvent(event);
+    const block = drag.block;
+    if (drag.mode === "move") {
+      block.x = snap(point.x - drag.offsetX);
+      block.y = snap(point.y - drag.offsetY);
+      clampBlock(block);
+      renderCanvas();
+      event.preventDefault();
+      return;
+    }
+
+    const original = drag.original;
+    const dx = point.x - drag.startX;
+    const dy = point.y - drag.startY;
+    let x = original.x;
+    let y = original.y;
+    let w = original.w;
+    let h = original.h;
+    if (drag.handle.includes("e")) {
+      w = original.w + dx;
+    }
+    if (drag.handle.includes("s")) {
+      h = original.h + dy;
+    }
+    if (drag.handle.includes("w")) {
+      x = original.x + dx;
+      w = original.w - dx;
+    }
+    if (drag.handle.includes("n")) {
+      y = original.y + dy;
+      h = original.h - dy;
+    }
+    block.x = snap(x);
+    block.y = snap(y);
+    block.w = snap(w);
+    block.h = snap(h);
+    clampBlock(block);
+    renderCanvas();
+    event.preventDefault();
+  }
+
+  function endDrag(event) {
+    if (!drag) {
+      return;
+    }
+    canvas.releasePointerCapture?.(event.pointerId);
+    drag = null;
+    commit();
+    renderCanvas();
+    renderInspector();
+  }
+
+  canvas.addEventListener("pointerdown", startDrag);
+  canvas.addEventListener("pointermove", moveDrag);
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  /* ---------- Boot ---------- */
+
+  function renderAll() {
+    templateSelect.value = model.template;
+    renderTabs();
+    renderBreakpoints();
+    renderCanvas();
+    renderInspector();
+  }
+
+  root.append(toolbar, tabs, body, dialog);
+  renderAll();
+  return root;
+}

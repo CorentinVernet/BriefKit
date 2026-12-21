@@ -67,8 +67,13 @@ becomes the URL `#/<id>` and the `sessionStorage` key, so it must be stable.
   a shared step, and on an id in `order` that exists nowhere.
 - A step holds `sections`, a section holds `fields`. Field types:
   `text`, `email`, `tel`, `url`, `number`, `textarea`, `radio`,
-  `checkbox-group`, `select`, `slider`, `repeat`, `boolean`, `preset`, `notice`.
+  `checkbox-group`, `select`, `slider`, `repeat`, `boolean`, `preset`, `mockup`,
+  `notice`.
 - `notice` is information, not an answer: it needs `textKey`, not `labelKey`.
+- `mockup` renders the optional website mockup editor. Its answer is an object
+  (pages, breakpoints and blocks) stored with the other answers; it does not
+  accept an upload. Pair it with a boolean activation field carrying
+  `"notPrinted": true` and a section-level `showIf`, as the website brief does.
 
 ### The rules the checker enforces
 
@@ -80,6 +85,7 @@ becomes the URL `#/<id>` and the `sessionStorage` key, so it must be stable.
 | A required field must set `"unknownAllowed": false` | Otherwise "I don't know" satisfies a mandatory question |
 | Every `labelKey`, `helpKey`, `textKey`, `optionsKey` must exist in all six languages | A missing translation would print the key |
 | Every answer must be printed by some section of `document.json` | An answer asked and never shown is wasted work for the visitor |
+| A control field marked `"notPrinted": true` is stored but not printed | Activation checkboxes (for example the mockup switch) are controls, not answers |
 
 ## 4. Write `document.json`
 
@@ -102,6 +108,9 @@ becomes the URL `#/<id>` and the `sessionStorage` key, so it must be stable.
 - `sources` is what the "Edit" link of the recap points at.
 - `openPoints: true` collects every "I don't know" answer into one section. Keep
   that section last, and give it no fields.
+- A section that references a `mockup` field is kept even when it has no text
+  rows: the page summary and the descriptions of the future images become rows,
+  and the rendered pages are added to the recap and the PDF.
 
 ## 5. Write the translations
 

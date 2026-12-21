@@ -238,6 +238,39 @@ class Writer {
     });
     this.y -= 10;
   }
+
+  /**
+   * Reserves and, when `draw` is true, paints one mockup image with its caption.
+   * Pass 1 uses draw=false so the page numbers are computed with the same
+   * heights as the final pass.
+   */
+  imageBlock(image, width, height, draw) {
+    const caption = image.caption ? sanitize(image.caption) : "";
+    const captionHeight = caption ? 16 : 0;
+    this.ensure(height + captionHeight + 18);
+    const x = MARGIN + (CONTENT_WIDTH - width) / 2;
+    if (draw && image.embedded) {
+      this.page.drawImage(image.embedded, {
+        x,
+        y: this.y - height,
+        width,
+        height
+      });
+    }
+    this.y -= height + 8;
+    if (caption) {
+      const captionWidth = this.font.widthOfTextAtSize(caption, SMALL_SIZE);
+      this.page.drawText(caption, {
+        x: MARGIN + (CONTENT_WIDTH - captionWidth) / 2,
+        y: this.y - SMALL_SIZE,
+        size: SMALL_SIZE,
+        font: this.font,
+        color: this.rgb(...MUTED)
+      });
+      this.y -= 16;
+    }
+    this.y -= 8;
+  }
 }
 
 /** Draws wrapped text on a fixed page and returns the next baseline. */
@@ -250,6 +283,17 @@ function drawWrappedText(page, text, { x, y, size, font, color, maxWidth, lineHe
     cursor -= lineHeight ?? size * 1.3;
   }
   return cursor;
+}
+
+/** Converts a canvas data URL to the bytes pdf-lib expects. */
+function dataUrlToBytes(dataUrl) {
+  const base64 = String(dataUrl ?? "").split(",")[1] ?? "";
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return bytes;
 }
 
 /* ---------- Public API ---------- */
@@ -292,7 +336,7 @@ export async function createBriefPdf({
 
   // One body layout is used by both passes, so the page numbers of the table
   // of contents always match the final document.
-  const writeBody = (writer, onGroup) => {
+  const writeBody = (writer, onGroup, drawImages) => {
     for (const group of groups) {
       writer.ensure(100);
       onGroup?.(group, writer.pageIndex);
@@ -301,6 +345,14 @@ export async function createBriefPdf({
       writer.space(6);
       writer.text(group.title, { size: H1_SIZE, bold: true, lineGap: 2, color: INK });
       writer.space(4);
+      for (const image of group.images ?? []) {
+        if (!image.dataUrl) {
+          continue;
+        }
+        const displayWidth = Math.min(CONTENT_WIDTH * (image.maxWidthRatio ?? 1), CONTENT_WIDTH);
+        const displayHeight = displayWidth * (image.height / image.width);
+        writer.imageBlock(image, displayWidth, displayHeight, drawImages);
+      }
       for (const row of group.rows) {
         writer.ensure(46);
         writer.text(row.label, { size: H2_SIZE, bold: true, color: MUTED });
@@ -319,7 +371,7 @@ export async function createBriefPdf({
   body.newPage();
 
   const sectionPage = new Map();
-  writeBody(body, (group, page) => sectionPage.set(group.title, page));
+  writeBody(body, (group, page) => sectionPage.set(group.title, page), false);
 
   // Pass 2: a fresh document, so the table of contents can hold real numbers.
   const finalDoc = await PDFDocument.create();
@@ -473,9 +525,22 @@ export async function createBriefPdf({
   }
 
   // Body.
+  for (const group of groups) {
+    for (const image of group.images ?? []) {
+      if (!image.dataUrl) {
+        continue;
+      }
+      try {
+        image.embedded = await finalDoc.embedPng(dataUrlToBytes(image.dataUrl));
+      } catch (error) {
+        console.warn("[pdf] A mockup image could not be embedded.", error);
+        image.embedded = null;
+      }
+    }
+  }
   const finalBody = new Writer(finalDoc, finalFont, finalBold, rgb);
   finalBody.newPage();
-  writeBody(finalBody);
+  writeBody(finalBody, null, true);
 
   // Header, footer and page numbers on every body page.
   const totalPages = 2 + finalBody.pageIndex;

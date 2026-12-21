@@ -129,6 +129,14 @@
       "toolsHelp": "Estadísticas de audiencia, herramienta de reservas, servicio de boletines… Cada herramienta es una cuenta tuya, normalmente de pago mensual.",
       "toolsDetails": "Detalles de las herramientas a conectar",
       "toolsDetailsHelp": "Nombres, cuentas actuales, qué debe permitir la conexión. Nunca escribas aquí una contraseña ni una clave API."
+    },
+    "mockup": {
+      "title": "Maqueta (opcional)",
+      "intro": "Si quieres, crea una maqueta visual de tu sitio. Se añadirá al PDF.",
+      "create": "Quiero crear una maqueta",
+      "createHelp": "Añade bloques, muévelos, redimensiónalos, elige sus colores y encuentra el resultado en el PDF.",
+      "design": "Maqueta del sitio",
+      "designHelp": "Arrastra los bloques, redimensiónalos, elige sus colores y describe las imágenes previstas."
     }
   },
   "questionnaire": {
@@ -350,6 +358,9 @@
       },
       "remarks": {
         "title": "Observaciones"
+      },
+      "mockup": {
+        "title": "Maqueta"
       }
     },
     "title": "Pliego de condiciones — sitio web",

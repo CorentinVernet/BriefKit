@@ -37,7 +37,7 @@ const report = new Report("Schema");
 /** Field types the engine knows how to render. */
 const FIELD_TYPES = new Set([
   "text", "email", "tel", "url", "number", "textarea",
-  "radio", "checkbox-group", "select", "slider", "repeat", "boolean", "preset", "notice"
+  "radio", "checkbox-group", "select", "slider", "repeat", "boolean", "preset", "mockup", "notice"
 ]);
 
 /** Types that cannot exist without an option list. */
@@ -339,7 +339,7 @@ for (const brief of briefs) {
       }
     }
     for (const { field, path: fieldPath } of fields) {
-      if (field.type === "notice" || field.preference === true) {
+      if (field.type === "notice" || field.preference === true || field.notPrinted === true) {
         continue;
       }
       if (!referenced.has(fieldPath)) {

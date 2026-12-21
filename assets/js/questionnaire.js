@@ -36,6 +36,7 @@ import {
   briefGroups
 } from "./document.js";
 import { createBriefPdf, lostCharacters, isPdfAvailable } from "./pdf.js";
+import { mockupPdfImages, renderMockupPage } from "./mockup.js";
 import { routes, navigate } from "./router.js";
 
 const SAVE_DELAY_MS = 250;
@@ -522,6 +523,69 @@ export class BriefSession {
     return { identity: briefIdentity(), sections: this.buildSections() };
   }
 
+  /** Renders the mockup PNGs used by the PDF, without changing the text brief. */
+  async buildSectionsWithImages() {
+    const sections = this.buildSections();
+    for (const section of sections) {
+      if (!section.mockup) {
+        continue;
+      }
+      try {
+        section.images = mockupPdfImages(section.mockup);
+      } catch (error) {
+        console.warn("[mockup] The mockup could not be rendered for the PDF.", error);
+        section.images = [];
+      }
+    }
+    return sections;
+  }
+
+  /** Adds the rendered mockup pages to the recap. */
+  renderMockupSummary(section) {
+    if (!section.mockup) {
+      return null;
+    }
+    const container = createElement("div", { class: "summary__mockups" });
+    for (const page of section.mockup.pages) {
+      const desktop = renderMockupPage(page, "desktop");
+      desktop.className = "summary__mockup-canvas";
+      desktop.setAttribute("role", "img");
+      desktop.setAttribute(
+        "aria-label",
+        t("mockup.pdfCaption", { page: page.name, view: t("mockup.breakpoint.desktop") })
+      );
+      container.append(
+        createElement("figure", { class: "summary__mockup" }, [
+          desktop,
+          createElement("figcaption", {
+            class: "summary__mockup-caption",
+            text: t("mockup.pdfCaption", { page: page.name, view: t("mockup.breakpoint.desktop") })
+          })
+        ])
+      );
+    }
+    const home = section.mockup.pages[0];
+    if (home) {
+      const mobile = renderMockupPage(home, "mobile");
+      mobile.className = "summary__mockup-canvas";
+      mobile.setAttribute("role", "img");
+      mobile.setAttribute(
+        "aria-label",
+        t("mockup.pdfCaption", { page: home.name, view: t("mockup.breakpoint.mobile") })
+      );
+      container.append(
+        createElement("figure", { class: "summary__mockup summary__mockup--mobile" }, [
+          mobile,
+          createElement("figcaption", {
+            class: "summary__mockup-caption",
+            text: t("mockup.pdfCaption", { page: home.name, view: t("mockup.breakpoint.mobile") })
+          })
+        ])
+      );
+    }
+    return container;
+  }
+
   /** Renders the recap: the written sections, each with an edit link. */
   renderSummary({ focus = true } = {}) {
     const container = this.host.summaryContent;
@@ -563,6 +627,7 @@ export class BriefSession {
       container.append(
         createElement("section", { class: "summary__section" }, [
           createElement("div", { class: "summary__section-head" }, head),
+          this.renderMockupSummary(section),
           list
         ])
       );
@@ -613,7 +678,8 @@ export class BriefSession {
   /* ---------- Exports ---------- */
 
   async createBlob() {
-    const { identity, sections } = this.buildBrief();
+    const identity = briefIdentity();
+    const sections = await this.buildSectionsWithImages();
     return createBriefPdf({
       identity,
       groups: briefGroups(sections),
