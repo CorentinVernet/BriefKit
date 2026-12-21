@@ -375,6 +375,8 @@
     "fullscreen": "Vista previa a pantalla completa",
     "fullscreenTitle": "Vista previa",
     "fullscreenRealSize": "Tamaño real (100 %)",
-    "close": "Cerrar"
+    "close": "Cerrar",
+    "settings": "Ajustes",
+    "inspectorTitle": "Ajustes del bloque"
   }
 }

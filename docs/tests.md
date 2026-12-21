@@ -12,7 +12,7 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 310 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Translations | 6 languages × 312 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
 | Schema | 4 briefs, 3 shared steps, 13 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
 | Security | 16 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
@@ -68,7 +68,7 @@ DevTools Protocol.
 | Observation | Result |
 |---|---|
 | Activation | the builder section stays hidden until "I want to create a mockup" is ticked |
-| Desktop layout | no horizontal overflow; the inspector is beside the scrollable canvas pane; the colour dialog fits the viewport |
+| Desktop layout | no horizontal overflow; the sticky inspector is beside the scrollable canvas pane; the colour dialog fits the viewport |
 | Blocks | a hero block and its edited title are stored; the background colour is set to `#FF0000` through the colour wheel |
 | Canvas | real pointer drag changes the block position; the bottom-right handle changes its size; hover cursors are `move`, `nwse-resize` and `grab` |
 | Width handle | a pointer drag reduces the viewport width; keyboard arrows cross the 1024 px and 600 px thresholds and switch to the tablet, then mobile layout |
@@ -78,8 +78,9 @@ DevTools Protocol.
 | Vertical flow | eight text blocks are placed below the lowest existing block; the page grows from 900 px to 2032 px and the canvas pane scrolls vertically |
 | Full-screen | two page tabs and three breakpoints; the active desktop page is rendered at 1440 × 2032 at 100 %, the home page at 900 px high, then the mobile home page is 390 px wide; the preview scrolls |
 | Recap | three mockup figures: two desktop pages and the Mobile home page |
-| PDF | 5 pages, 334 460 bytes, 3 embedded images: 2880 × 1800 (Home — Desktop), 2880 × 4064 (Page 2 — Desktop, tall page scaled to fit) and 780 × 1688 (Home — Mobile), plus the row "Page 2 — Gallery" |
-| Narrow viewport | no horizontal overflow at 320 px in the editor or the recap |
+| PDF | 5 pages, about 334 KB, 3 embedded images: 2880 × 1800 (Home — Desktop), 2880 × 4064 (Page 2 — Desktop, tall page scaled to fit) and 780 × 1688 (Home — Mobile), plus the row "Page 2 — Gallery" |
+| Narrow inspector | below 1024 px the settings panel is a fixed bottom sheet, hidden behind a Settings toggle; selecting a block opens it automatically; closing and reopening with the toggle works |
+| Narrow viewport | no horizontal overflow at 320 px in the editor, the bottom-sheet inspector or the recap |
 | Optional step | unchecking the switch lets the visitor move from Design and content to Technical choices without filling the mockup |
 | JavaScript exceptions | **0** |
 

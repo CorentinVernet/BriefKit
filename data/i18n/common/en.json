@@ -375,6 +375,8 @@
     "fullscreen": "Full-screen preview",
     "fullscreenTitle": "Preview",
     "fullscreenRealSize": "Real size (100 %)",
-    "close": "Close"
+    "close": "Close",
+    "settings": "Settings",
+    "inspectorTitle": "Block settings"
   }
 }

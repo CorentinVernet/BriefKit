@@ -153,7 +153,9 @@ The mockup editor uses a canvas for the visual preview. The block list, the
 inspector fields and the hex field of the colour dialog are the keyboard path;
 the colour wheel and the responsive width handle also respond to arrow keys.
 The canvas itself is hidden from assistive technologies; the full-screen preview
-is a labelled image in a modal dialog.
+is a labelled image in a modal dialog. The settings panel is a sticky side panel
+on wide screens and a closed bottom sheet with a Settings toggle on narrower
+ones; selecting a block opens it automatically.
 
 ## Deployment
 

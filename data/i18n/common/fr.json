@@ -375,6 +375,8 @@
     "fullscreen": "Aperçu plein écran",
     "fullscreenTitle": "Aperçu",
     "fullscreenRealSize": "Taille réelle (100 %)",
-    "close": "Fermer"
+    "close": "Fermer",
+    "settings": "Réglages",
+    "inspectorTitle": "Réglages du bloc"
   }
 }

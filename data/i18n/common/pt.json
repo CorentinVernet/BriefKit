@@ -375,6 +375,8 @@
     "fullscreen": "Pré-visualização em ecrã inteiro",
     "fullscreenTitle": "Pré-visualização",
     "fullscreenRealSize": "Tamanho real (100 %)",
-    "close": "Fechar"
+    "close": "Fechar",
+    "settings": "Definições",
+    "inspectorTitle": "Definições do bloco"
   }
 }

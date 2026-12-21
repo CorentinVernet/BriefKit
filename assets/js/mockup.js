@@ -1177,13 +1177,24 @@ export function createMockupEditor({ value, onChange }) {
   });
   fullscreenButton.addEventListener("click", openFullscreen);
 
+  const inspectorToggle = el("button", {
+    class: "button button--ghost button--small mockup-inspector-toggle",
+    type: "button",
+    text: t("mockup.settings"),
+    "aria-expanded": "false"
+  });
+  inspectorToggle.addEventListener("click", () =>
+    setInspectorOpen(!root.classList.contains("mockup-editor--inspector-open"))
+  );
+
   const toolbar = el("div", { class: "mockup-toolbar" }, [
     templateLabel,
     breakpointGroup,
     widthValue,
     zoomLabel,
     addPageButton,
-    fullscreenButton
+    fullscreenButton,
+    inspectorToggle
   ]);
 
   const tabs = el("div", { class: "mockup-tabs", role: "group", "aria-label": t("mockup.pages") });
@@ -1406,6 +1417,7 @@ export function createMockupEditor({ value, onChange }) {
     clampBlock(block);
     currentBlocks().push(block);
     selectedId = block.id;
+    openInspectorOnNarrow();
     commit();
     renderAll();
   }
@@ -1486,6 +1498,17 @@ export function createMockupEditor({ value, onChange }) {
     renderFullscreen();
     if (!fullscreenDialog.open) {
       fullscreenDialog.showModal();
+    }
+  }
+
+  function setInspectorOpen(open) {
+    root.classList.toggle("mockup-editor--inspector-open", Boolean(open));
+    inspectorToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function openInspectorOnNarrow() {
+    if (window.matchMedia?.("(max-width: 63.99rem)")?.matches) {
+      setInspectorOpen(true);
     }
   }
 
@@ -1628,6 +1651,18 @@ export function createMockupEditor({ value, onChange }) {
 
   function renderInspector() {
     inspector.replaceChildren();
+    const closeInspector = el("button", {
+      class: "button button--ghost button--small",
+      type: "button",
+      text: t("mockup.close")
+    });
+    closeInspector.addEventListener("click", () => setInspectorOpen(false));
+    inspector.append(
+      el("div", { class: "mockup-inspector__head" }, [
+        el("h3", { class: "mockup-section__title", text: t("mockup.inspectorTitle") }),
+        closeInspector
+      ])
+    );
     const page = currentPage();
 
     const pageNameId = uniqueId("page-name");
@@ -2073,7 +2108,8 @@ export function createMockupEditor({ value, onChange }) {
           startY: point.y,
           original: { x: selected.x, y: selected.y, w: selected.w, h: selected.h },
           rect,
-          pageHeight: height
+          pageHeight: height,
+          moved: false
         };
         canvas.setPointerCapture?.(event.pointerId);
         setCanvasCursor(handle === "nw" || handle === "se" ? "nwse-resize" : "nesw-resize");
@@ -2090,7 +2126,8 @@ export function createMockupEditor({ value, onChange }) {
         offsetX: point.x - block.x,
         offsetY: point.y - block.y,
         rect,
-        pageHeight: height
+        pageHeight: height,
+        moved: false
       };
       canvas.setPointerCapture?.(event.pointerId);
       setCanvasCursor("grabbing");
@@ -2126,6 +2163,7 @@ export function createMockupEditor({ value, onChange }) {
     }
     const point = pointFromEvent(event, drag.rect, drag.pageHeight);
     const block = drag.block;
+    drag.moved = true;
     if (drag.mode === "move") {
       block.x = snap(point.x - drag.offsetX);
       block.y = snap(point.y - drag.offsetY);
@@ -2177,12 +2215,16 @@ export function createMockupEditor({ value, onChange }) {
     if (!drag) {
       return;
     }
+    const finished = drag;
     canvas.releasePointerCapture?.(event.pointerId);
     drag = null;
     commit();
     renderCanvas();
     renderInspector();
     updateHoverCursor(event);
+    if (!finished.moved) {
+      openInspectorOnNarrow();
+    }
   }
 
   canvas.addEventListener("pointerdown", startDrag);
