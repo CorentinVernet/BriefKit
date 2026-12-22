@@ -135,7 +135,8 @@
     "required": "Pflichtfeld",
     "requiredNote": "* Pflichtfeld",
     "unknown": "Ich weiß es nicht",
-    "stepsNav": "Schritte"
+    "stepsNav": "Schritte",
+    "helpFor": "Hilfe: {question}"
   },
   "steps": {
     "contact": {

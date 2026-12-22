@@ -135,7 +135,8 @@
     "required": "Obligatorio",
     "requiredNote": "* obligatorio",
     "unknown": "No lo sé",
-    "stepsNav": "Pasos"
+    "stepsNav": "Pasos",
+    "helpFor": "Ayuda: {question}"
   },
   "steps": {
     "contact": {

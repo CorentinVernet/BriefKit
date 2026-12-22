@@ -635,7 +635,7 @@ export function renderField(field, path, api, options = {}) {
       type: "button",
       "aria-expanded": "false",
       "aria-controls": helpId,
-      "aria-label": t("questionnaire.help"),
+      "aria-label": t("questionnaire.helpFor", { question: labelText }),
       text: "?"
     });
     helpButton.addEventListener("click", () => {
@@ -686,6 +686,14 @@ export function renderField(field, path, api, options = {}) {
   let heading = null;
 
   if (isGroup) {
+    heading = createElement("div", { class: "field__heading" }, [
+      createElement("span", { class: "field__label", "aria-hidden": "true" }, [
+        createElement("span", { text: labelText }),
+        marker
+      ]),
+      helpButton
+    ]);
+    wrapper.append(heading);
     group = createElement(
       "fieldset",
       {
@@ -693,16 +701,14 @@ export function renderField(field, path, api, options = {}) {
         "aria-describedby": describedBy
       },
       [
-        createElement("legend", { class: "field__label" }, [
+        createElement("legend", { class: "visually-hidden" }, [
           createElement("span", { text: labelText }),
-          marker,
           field.required && field.type === "checkbox-group"
             ? createElement("span", {
                 class: "visually-hidden",
                 text: ` ${t("questionnaire.required")}`
               })
-            : null,
-          helpButton
+            : null
         ])
       ]
     );

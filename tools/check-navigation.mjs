@@ -558,6 +558,12 @@ try {
     if (toggle.getAttribute("aria-controls") !== panel.id) {
       report.error(`the help toggle for "${fieldPath}" does not control its panel`);
     }
+    if (toggle.closest("label, legend")) {
+      report.error(`the help toggle for "${fieldPath}" is still inside a label or legend`);
+    }
+    if (!(toggle.getAttribute("aria-label") ?? "").startsWith("Help: ")) {
+      report.error(`the help toggle for "${fieldPath}" has no question-specific accessible name`);
+    }
     toggle.click();
     await tick(20);
     if (toggle.getAttribute("aria-expanded") !== "true" || panel.hidden) {
@@ -648,6 +654,14 @@ try {
     report.error(`an empty required usage step must not navigate, hash became "${dom.window.location.hash}"`);
   }
   await assertHelp("usage.usage.primary");
+  const stepHelpButtons = [...doc.querySelectorAll("#step-content .field[data-path] .help-toggle")];
+  const stepHelpNames = stepHelpButtons.map((button) => button.getAttribute("aria-label"));
+  if (new Set(stepHelpNames).size !== stepHelpNames.length) {
+    report.error("some help buttons on the step share the same accessible name");
+  }
+  if (doc.querySelector("#step-content legend .help-toggle")) {
+    report.error("a help button is still inside a legend");
+  }
   const { renderField } = await import("../assets/js/fields.js");
   const probeAnswer = { value: "" };
   const probe = renderField(

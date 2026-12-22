@@ -12,13 +12,13 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 322 common keys; brief bundles website 269, PC 170, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Translations | 6 languages × 323 common keys; brief bundles website 269, PC 170, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
 | Schema | 4 briefs, 3 shared steps, 16 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
 | Security | 17 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
 | Accessibility (static) | 3 pages, 50 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
-| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, clickable step list with `aria-current`, mockup step rendered, French/English step and recap language changes, one complete PC journey with step migration, shared budget override, draft storage and gated exports |
+| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, clickable step list with `aria-current` and a collapsed mobile menu, mockup step rendered, French/English step and recap language changes, one complete PC journey with step migration, shared budget override, draft storage and gated exports |
 | `npm audit` | 0 vulnerabilities |
 
 ## PDF export in a real browser — 20/12/2026
@@ -128,6 +128,16 @@ contact details and preset supplied.
 | Incomplete | the missing-answer list is shown, 2 filled sections remain visible, all 5 export buttons are disabled |
 | Complete | no missing-answer list, 4 sections, all export buttons enabled |
 | PDF | clicking "Download the PDF" produced a 12 433-byte file starting with `%PDF-` |
+
+## Mobile step menu in a real browser — 22/12/2026
+
+Chrome 159.0.8154.112, 320 × 800 then 1440 × 1200, site served locally.
+
+| Observation | Result |
+|---|---|
+| Initial mobile | `aria-expanded="false"`, the list is `display: none`, and the step title is visible without scrolling (top 283.5 px, bottom 313.5 px in an 800 px viewport, `scrollY = 0`) |
+| Open and choose | the list opens; choosing Project closes the menu and the new step title is visible without scrolling |
+| Desktop | the toggle is hidden and the full list is displayed again |
 
 ## Language switch in a real browser — 21/12/2026
 
