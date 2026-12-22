@@ -691,6 +691,13 @@ try {
     if (!dom.window.location.hash.endsWith(`/step/${expected}`)) {
       report.error(`the PC journey ended on "${dom.window.location.hash}", expected step "${expected}"`);
     }
+    if (expected === "software") {
+      const win10 = doc.getElementById("f-software-software-osSystem-win10");
+      const win10Label = win10?.closest("label")?.querySelector(".option__text")?.textContent ?? "";
+      if (!win10Label.includes("standard support ended")) {
+        report.error(`Windows 10 does not mention the end of standard support: "${win10Label}"`);
+      }
+    }
   }
   const monthlyField = doc.querySelector('.field[data-path="schedule.money.monthly"]');
   if (!monthlyField?.hidden) {

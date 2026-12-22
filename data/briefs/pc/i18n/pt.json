@@ -188,7 +188,7 @@
       },
       "osSystems": {
         "win11": "Windows 11",
-        "win10": "Windows 10",
+        "win10": "Windows 10 (suporte padrão terminado)",
         "linux": "Linux",
         "other": "Outro sistema"
       },
