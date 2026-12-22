@@ -303,6 +303,18 @@ try {
   if (dom.window.location.hash !== "#/website/step/contact") {
     report.error(`#/website/start must rewrite the address to the first step, got "${dom.window.location.hash}"`);
   }
+  const contactSection = doc.querySelector('.field[data-path="contact.identity.email"]')?.closest(".step__section");
+  const contactPairNotice = [...(contactSection?.querySelectorAll(".notice") ?? [])].find((notice) =>
+    notice.textContent.includes("Email or phone: at least one of the two.")
+  );
+  const emailField = doc.querySelector('.field[data-path="contact.identity.email"]');
+  if (
+    !contactPairNotice ||
+    !emailField ||
+    !(contactPairNotice.compareDocumentPosition(emailField) & dom.window.Node.DOCUMENT_POSITION_FOLLOWING)
+  ) {
+    report.error("the email-or-phone notice is not above the email and phone fields");
+  }
   const siteNavLinks = [...doc.querySelectorAll("#step-nav a")];
   const siteCurrent = [...doc.querySelectorAll('#step-nav [aria-current="step"]')];
   if (siteNavLinks.length !== 9) {

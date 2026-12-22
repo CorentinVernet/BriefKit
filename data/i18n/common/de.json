@@ -150,7 +150,8 @@
       "remember": "Meine Kontaktdaten auf diesem Gerät speichern",
       "rememberHelp": "30 Tage lang gespeichert, nur auf diesem Gerät, damit Sie sie nicht erneut eingeben müssen. Lassen Sie das Kästchen auf einem gemeinsam genutzten Computer leer.",
       "structure": "Ihre Organisation (optional)",
-      "title": "Kontakt"
+      "title": "Kontakt",
+      "contactOneOf": "E-Mail oder Telefon: mindestens eines von beiden."
     },
     "remarks": {
       "intro": "Freier Platz: Einschränkungen, Ideen, Fragen an Ihren Dienstleister.",

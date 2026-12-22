@@ -150,7 +150,8 @@
       "remember": "Remember my contact details on this device",
       "rememberHelp": "Kept for 30 days, on this device only, so you do not have to type them again. Leave this box empty on a shared computer.",
       "structure": "Your organisation (optional)",
-      "title": "Contact"
+      "title": "Contact",
+      "contactOneOf": "Email or phone: at least one of the two."
     },
     "remarks": {
       "intro": "Free space: constraints, ideas, questions to ask your provider.",

@@ -150,7 +150,8 @@
       "remember": "Ricorda i miei dati di contatto su questo dispositivo",
       "rememberHelp": "Conservati 30 giorni, solo su questo dispositivo, per non doverli riscrivere. Lascia vuota questa casella su un computer condiviso.",
       "structure": "La tua organizzazione (facoltativo)",
-      "title": "Contatto"
+      "title": "Contatto",
+      "contactOneOf": "Email o telefono: almeno uno dei due."
     },
     "remarks": {
       "intro": "Uno spazio libero: vincoli, idee, domande per il fornitore.",

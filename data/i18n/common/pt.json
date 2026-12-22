@@ -150,7 +150,8 @@
       "remember": "Lembrar os meus contactos neste dispositivo",
       "rememberHelp": "Guardados 30 dias, apenas neste dispositivo, para não os escrever outra vez. Deixe esta caixa vazia num computador partilhado.",
       "structure": "A sua organização (opcional)",
-      "title": "Contacto"
+      "title": "Contacto",
+      "contactOneOf": "E-mail ou telefone: pelo menos um dos dois."
     },
     "remarks": {
       "intro": "Um espaço livre: restrições, ideias, perguntas para o prestador.",

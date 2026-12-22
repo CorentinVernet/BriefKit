@@ -9,7 +9,10 @@
       "sections": [
         {
           "id": "identity",
-          "requireOneOf": ["email", "phone"],
+          "requireOneOf": [
+            "email",
+            "phone"
+          ],
           "fields": [
             {
               "id": "notice",
@@ -32,6 +35,11 @@
               "maxLength": 120,
               "autocomplete": "organization",
               "unknownAllowed": false
+            },
+            {
+              "id": "contactOneOf",
+              "type": "notice",
+              "textKey": "steps.contact.contactOneOf"
             },
             {
               "id": "email",

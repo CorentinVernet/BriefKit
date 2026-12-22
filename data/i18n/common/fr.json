@@ -150,7 +150,8 @@
       "remember": "Se souvenir de mes coordonnées sur cet appareil",
       "rememberHelp": "Conservées 30 jours, sur cet appareil uniquement, pour ne pas les ressaisir. Laissez cette case vide sur un ordinateur partagé.",
       "structure": "Votre structure (facultatif)",
-      "title": "Contact"
+      "title": "Contact",
+      "contactOneOf": "E-mail ou téléphone : au moins un des deux."
     },
     "remarks": {
       "intro": "Un espace libre : contraintes, idées, questions à poser au prestataire.",
