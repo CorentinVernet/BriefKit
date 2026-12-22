@@ -1062,6 +1062,11 @@ export function createMockupEditor({ value, onChange }) {
   let wheelState = { h: 220, s: 0.65, v: 0.85 };
   let wheelBase = null;
   let currentZoom = 1;
+  let currentRenderScale = 1;
+  let frameRequest = 0;
+  let framePending = false;
+  let frameType = "raf";
+  let dragCache = null;
 
   const root = el("div", { class: "mockup-editor" });
 
@@ -1583,7 +1588,132 @@ export function createMockupEditor({ value, onChange }) {
     }
   }
 
+  function paintPageBackground(ctx, width, height) {
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0, 0, width, height);
+    drawGrid(ctx, width, height);
+  }
+
+  function prepareDragCache(block) {
+    const blocks = currentBlocks();
+    const index = blocks.findIndex((item) => item.id === block.id);
+    if (index < 0 || canvas.width <= 0 || canvas.height <= 0) {
+      dragCache = null;
+      return;
+    }
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    const pageHeightValue = mockupPageHeight(currentPage(), model.activeBreakpoint);
+    const lower = document.createElement("canvas");
+    lower.width = canvas.width;
+    lower.height = canvas.height;
+    const lowerCtx = lower.getContext("2d");
+    const upper = document.createElement("canvas");
+    upper.width = canvas.width;
+    upper.height = canvas.height;
+    const upperCtx = upper.getContext("2d");
+    if (!lowerCtx || !upperCtx) {
+      dragCache = null;
+      return;
+    }
+
+    lowerCtx.setTransform(currentRenderScale, 0, 0, currentRenderScale, 0, 0);
+    paintPageBackground(lowerCtx, bp.width, pageHeightValue);
+    for (let item = 0; item < index; item += 1) {
+      drawBlock(lowerCtx, blocks[item]);
+    }
+
+    upperCtx.setTransform(currentRenderScale, 0, 0, currentRenderScale, 0, 0);
+    for (let item = index + 1; item < blocks.length; item += 1) {
+      drawBlock(upperCtx, blocks[item]);
+    }
+
+    dragCache = {
+      blockId: block.id,
+      pageHeight: pageHeightValue,
+      scale: currentRenderScale,
+      canvasWidth: canvas.width,
+      canvasHeight: canvas.height,
+      lower,
+      upper
+    };
+  }
+
+  function paintDragFrame() {
+    if (!drag) {
+      return;
+    }
+    const pageHeightValue = mockupPageHeight(currentPage(), model.activeBreakpoint);
+    const cache = dragCache;
+    if (
+      !cache ||
+      cache.blockId !== drag.block.id ||
+      cache.pageHeight !== pageHeightValue ||
+      cache.scale !== currentRenderScale ||
+      cache.canvasWidth !== canvas.width ||
+      cache.canvasHeight !== canvas.height
+    ) {
+      renderCanvas();
+      prepareDragCache(drag.block);
+      return;
+    }
+
+    let ctx = null;
+    try {
+      ctx = canvas.getContext("2d");
+    } catch {
+      ctx = null;
+    }
+    if (!ctx) {
+      return;
+    }
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(cache.lower, 0, 0);
+    ctx.setTransform(cache.scale, 0, 0, cache.scale, 0, 0);
+    drawBlock(ctx, drag.block);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(cache.upper, 0, 0);
+    ctx.setTransform(cache.scale, 0, 0, cache.scale, 0, 0);
+    drawSelection(ctx, drag.block);
+  }
+
+  function scheduleCanvasFrame() {
+    if (framePending) {
+      return;
+    }
+    framePending = true;
+    if (typeof window.requestAnimationFrame === "function") {
+      frameType = "raf";
+      frameRequest = window.requestAnimationFrame(() => {
+        framePending = false;
+        frameRequest = 0;
+        paintDragFrame();
+      });
+    } else {
+      frameType = "timeout";
+      frameRequest = window.setTimeout(() => {
+        framePending = false;
+        frameRequest = 0;
+        paintDragFrame();
+      }, 0);
+    }
+  }
+
+  function cancelCanvasFrame() {
+    if (!framePending) {
+      return;
+    }
+    if (frameType === "raf" && typeof window.cancelAnimationFrame === "function") {
+      window.cancelAnimationFrame(frameRequest);
+    } else {
+      window.clearTimeout(frameRequest);
+    }
+    framePending = false;
+    frameRequest = 0;
+  }
+
   function renderCanvas() {
+    dragCache = null;
     const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
     const page = currentPage();
     const pageHeightValue = mockupPageHeight(page, model.activeBreakpoint);
@@ -1606,6 +1736,7 @@ export function createMockupEditor({ value, onChange }) {
     widthValue.textContent = t("mockup.widthValue", { width: model.previewWidth });
     const devicePixelRatio = Number(window.devicePixelRatio) || 1;
     const renderScale = Math.min(2, (displayWidth * devicePixelRatio) / bp.width);
+    currentRenderScale = renderScale;
     const canvasWidth = Math.max(1, Math.round(bp.width * renderScale));
     const canvasHeight = Math.max(1, Math.round(pageHeightValue * renderScale));
     if (canvas.width !== canvasWidth) {
@@ -1629,9 +1760,7 @@ export function createMockupEditor({ value, onChange }) {
     canvasFallback.hidden = true;
     ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
     ctx.clearRect(0, 0, bp.width, pageHeightValue);
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(0, 0, bp.width, pageHeightValue);
-    drawGrid(ctx, bp.width, pageHeightValue);
+    paintPageBackground(ctx, bp.width, pageHeightValue);
     for (const block of currentBlocks()) {
       drawBlock(ctx, block);
     }
@@ -2169,6 +2298,7 @@ export function createMockupEditor({ value, onChange }) {
           moved: false
         };
         canvas.setPointerCapture?.(event.pointerId);
+        prepareDragCache(selected);
         setCanvasCursor(handle === "nw" || handle === "se" ? "nwse-resize" : "nesw-resize");
         event.preventDefault();
         return;
@@ -2189,6 +2319,7 @@ export function createMockupEditor({ value, onChange }) {
       canvas.setPointerCapture?.(event.pointerId);
       setCanvasCursor("grabbing");
       renderCanvas();
+      prepareDragCache(block);
       renderInspector();
       event.preventDefault();
       return;
@@ -2226,7 +2357,7 @@ export function createMockupEditor({ value, onChange }) {
       block.y = snap(point.y - drag.offsetY);
       clampBlock(block);
       setCanvasCursor("grabbing");
-      renderCanvas();
+      scheduleCanvasFrame();
       event.preventDefault();
       return;
     }
@@ -2258,7 +2389,7 @@ export function createMockupEditor({ value, onChange }) {
     block.h = snap(h);
     clampBlock(block);
     setCanvasCursor(drag.handle === "nw" || drag.handle === "se" ? "nwse-resize" : "nesw-resize");
-    renderCanvas();
+    scheduleCanvasFrame();
     event.preventDefault();
   }
 
@@ -2274,7 +2405,9 @@ export function createMockupEditor({ value, onChange }) {
     }
     const finished = drag;
     canvas.releasePointerCapture?.(event.pointerId);
+    cancelCanvasFrame();
     drag = null;
+    dragCache = null;
     commit();
     renderCanvas();
     renderInspector();
