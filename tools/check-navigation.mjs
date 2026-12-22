@@ -542,6 +542,32 @@ try {
   if (!(await switchLanguageOnSummary("en", "PC build brief"))) {
     report.error("the recap did not follow a language change back to English");
   }
+
+  // Forgetting contact details while the recap is visible must repaint that
+  // recap, not the hidden questionnaire step.
+  const recapBeforeForget = doc.getElementById("summary-content")?.textContent ?? "";
+  if (!recapBeforeForget.includes("Camille Martin") || !recapBeforeForget.includes("camille@example.com")) {
+    report.error("the recap does not show the contact details before forgetting them");
+  }
+  const recapConfirmOriginal = dom.window.confirm;
+  dom.window.confirm = () => true;
+  doc.getElementById("summary-forget")?.click();
+  await tick(200);
+  dom.window.confirm = recapConfirmOriginal;
+  const afterForget = visibleViews();
+  if (afterForget.visible !== 1 || afterForget.names[0] !== "summary") {
+    report.error(`forgetting contact details changed the visible view to [${afterForget.names.join(", ")}]`);
+  }
+  const recapAfterForget = doc.getElementById("summary-content")?.textContent ?? "";
+  if (recapAfterForget.includes("Camille Martin") || recapAfterForget.includes("camille@example.com")) {
+    report.error("the visible recap still shows contact details after forgetting them");
+  }
+  if (
+    dom.window.localStorage.getItem("briefkit.contact") !== null ||
+    dom.window.sessionStorage.getItem("briefkit.contact") !== null
+  ) {
+    report.error("forgetting contact details from the recap left a contact store behind");
+  }
 } catch (error) {
   report.error(`the jsdom boot failed: ${error.message}`);
 }

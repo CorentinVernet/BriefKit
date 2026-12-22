@@ -368,7 +368,11 @@ function wireGlobalActions() {
     }
     if (session) {
       await session.forgetContactOnly(null);
-      session.rerender();
+      if (!dom.summary?.hidden) {
+        session.renderSummary({ focus: false });
+      } else if (!dom.questionnaire?.hidden) {
+        session.rerender();
+      }
     } else {
       forgetContact();
     }
