@@ -151,13 +151,16 @@ group puts `required` on each radio, and a required checkbox group announces
 "Required" in its legend. An asterisk hidden from assistive technologies and a
 translated "* Required" note complete the visual cue. Error messages live in a permanent
 `role="alert"` node so they are announced when they fill. Help opens from a
-question-mark button carrying `aria-expanded` and a question-specific accessible
-name (for example "Help: What is your budget?"); the button sits outside labels
-and legends. The step list is a navigation landmark whose current link carries
+compact question-mark button (24 px target) carrying `aria-expanded` and a
+question-specific accessible name (for example "Help: What is your budget?");
+the button sits outside labels and legends, 8 px after the question. On the
+mockup step, the two help texts are shown inline in small muted type instead of
+buttons. The step list is a navigation landmark whose current link carries
 `aria-current`; below 600 px it is behind a Steps toggle. The budget slider is
 decorative (the number input is the keyboard path), the confirmation uses the
 native `<dialog>`, focus moves to the step title, `prefers-reduced-motion` is
-respected and touch targets are at least 44 px.
+respected and most touch targets are at least 44 px while the compact help
+buttons keep a 24 px target.
 
 The mockup editor uses a canvas for the visual preview. The block list, the
 inspector fields and the hex field of the colour dialog are the keyboard path;

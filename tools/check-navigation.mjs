@@ -384,6 +384,15 @@ try {
   if (!doc.querySelector(".mockup-editor")) {
     report.error("#/website/step/mockup did not render the mockup editor");
   }
+  if (doc.querySelector("#step-content .help-toggle")) {
+    report.error("the mockup step still shows help buttons");
+  }
+  if (
+    !doc.querySelector('.field[data-path="mockup.choice.create"] .field__help-inline') ||
+    !doc.querySelector('.field[data-path="mockup.builder.design"] .field__help-inline')
+  ) {
+    report.error("the mockup step does not show both help texts inline");
+  }
 
   // A language change must re-render the visible step and load the brief's
   // bundle for the new language, not only the shared bundle.

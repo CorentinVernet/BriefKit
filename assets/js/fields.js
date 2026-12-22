@@ -615,7 +615,14 @@ export function renderField(field, path, api, options = {}) {
 
   let helpButton = null;
   let helpPanel = null;
-  if (field.helpKey) {
+  let inlineHelp = null;
+  if (field.helpKey && field.helpInline) {
+    inlineHelp = createElement("p", {
+      class: "field__help-inline",
+      id: helpId,
+      text: t(field.helpKey)
+    });
+  } else if (field.helpKey) {
     helpPanel = createElement("div", { class: "help-panel", id: helpId, hidden: true }, [
       createElement("p", { class: "help__text", text: t(field.helpKey) }),
       field.helpLink
@@ -694,6 +701,9 @@ export function renderField(field, path, api, options = {}) {
       helpButton
     ]);
     wrapper.append(heading);
+    if (inlineHelp) {
+      wrapper.append(inlineHelp);
+    }
     group = createElement(
       "fieldset",
       {
@@ -727,6 +737,9 @@ export function renderField(field, path, api, options = {}) {
     wrapper.append(heading);
     if (helpPanel) {
       wrapper.append(helpPanel);
+    }
+    if (inlineHelp) {
+      wrapper.append(inlineHelp);
     }
   }
 
@@ -792,6 +805,9 @@ export function renderField(field, path, api, options = {}) {
   group ? group.append(controlSlot) : wrapper.append(controlSlot);
   if (inlineLabel && helpPanel) {
     wrapper.append(helpPanel);
+  }
+  if (inlineLabel && inlineHelp) {
+    wrapper.append(inlineHelp);
   }
   if (unknownLabel && !group && !heading) {
     wrapper.append(unknownLabel);

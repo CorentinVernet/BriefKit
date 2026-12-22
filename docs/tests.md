@@ -129,6 +129,17 @@ contact details and preset supplied.
 | Complete | no missing-answer list, 4 sections, all export buttons enabled |
 | PDF | clicking "Download the PDF" produced a 12 433-byte file starting with `%PDF-` |
 
+## Help buttons in a real browser — 22/12/2026
+
+Chrome 159.0.8154.112, 1440 × 1200, local server.
+
+| Observation | Result |
+|---|---|
+| Text field help | 8 px between the question and the button; button 24 × 24 px |
+| Checkbox help | 8 px between the check row and the button; button 24 × 24 px |
+| Radio group help | 8 px between the heading and the button; button 24 × 24 px |
+| Mockup step | no help buttons; the two help texts are inline, muted and smaller than the step intro (15 px against 16 px) |
+
 ## Mobile step menu in a real browser — 22/12/2026
 
 Chrome 159.0.8154.112, 320 × 800 then 1440 × 1200, site served locally.

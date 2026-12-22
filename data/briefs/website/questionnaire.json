@@ -659,7 +659,8 @@
               "labelKey": "steps.mockup.create",
               "helpKey": "steps.mockup.createHelp",
               "unknownAllowed": false,
-              "notPrinted": true
+              "notPrinted": true,
+              "helpInline": true
             }
           ]
         },
@@ -672,7 +673,8 @@
               "type": "mockup",
               "labelKey": "steps.mockup.design",
               "helpKey": "steps.mockup.designHelp",
-              "unknownAllowed": false
+              "unknownAllowed": false,
+              "helpInline": true
             }
           ]
         }
