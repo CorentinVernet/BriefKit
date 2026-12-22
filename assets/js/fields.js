@@ -613,6 +613,38 @@ export function renderField(field, path, api, options = {}) {
     ? createElement("span", { class: "field__required", "aria-hidden": "true", text: "*" })
     : null;
 
+  let helpButton = null;
+  let helpPanel = null;
+  if (field.helpKey) {
+    helpPanel = createElement("div", { class: "help-panel", id: helpId, hidden: true }, [
+      createElement("p", { class: "help__text", text: t(field.helpKey) }),
+      field.helpLink
+        ? createElement("p", { class: "help__link" }, [
+            createElement("a", {
+              href: field.helpLink.href,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              text: t(field.helpLink.labelKey || "questionnaire.learnMore")
+            }),
+            createElement("span", { class: "help__external", "aria-hidden": "true", text: " \u2197" })
+          ])
+        : null
+    ]);
+    helpButton = createElement("button", {
+      class: "help-toggle",
+      type: "button",
+      "aria-expanded": "false",
+      "aria-controls": helpId,
+      "aria-label": t("questionnaire.help"),
+      text: "?"
+    });
+    helpButton.addEventListener("click", () => {
+      const expanded = helpButton.getAttribute("aria-expanded") === "true";
+      helpButton.setAttribute("aria-expanded", expanded ? "false" : "true");
+      helpPanel.hidden = expanded;
+    });
+  }
+
   let group = null;
 
   if (isGroup) {
@@ -631,41 +663,28 @@ export function renderField(field, path, api, options = {}) {
                 class: "visually-hidden",
                 text: ` ${t("questionnaire.required")}`
               })
-            : null
+            : null,
+          helpButton
         ])
       ]
     );
     wrapper.append(group);
+    if (helpPanel) {
+      group.append(helpPanel);
+    }
   } else if (!inlineLabel) {
     wrapper.append(
-      createElement("label", { class: "field__label", for: inputId }, [
-        createElement("span", { text: labelText }),
-        marker
-      ])
-    );
-  }
-
-  if (field.helpKey) {
-    wrapper.append(
-      createElement("details", { class: "help" }, [
-        createElement("summary", { class: "help__summary" }, [
-          createElement("span", { text: t("questionnaire.help") }),
-          createElement("span", { class: "help__chevron", "aria-hidden": "true", text: "\u25BE" })
+      createElement("div", { class: "field__heading" }, [
+        createElement("label", { class: "field__label", for: inputId }, [
+          createElement("span", { text: labelText }),
+          marker
         ]),
-        createElement("p", { class: "help__text", id: helpId, text: t(field.helpKey) }),
-        field.helpLink
-          ? createElement("p", { class: "help__link" }, [
-              createElement("a", {
-                href: field.helpLink.href,
-                target: "_blank",
-                rel: "noopener noreferrer",
-                text: t(field.helpLink.labelKey || "questionnaire.learnMore")
-              }),
-              createElement("span", { class: "help__external", "aria-hidden": "true", text: " \u2197" })
-            ])
-          : null
+        helpButton
       ])
     );
+    if (helpPanel) {
+      wrapper.append(helpPanel);
+    }
   }
 
   let control;
@@ -713,8 +732,14 @@ export function renderField(field, path, api, options = {}) {
       control = createElement("p", { class: "field__error", text: `${t("validation.loadError")} (${field.type})` });
   }
 
+  if (inlineLabel && helpButton) {
+    control = createElement("div", { class: "field__inline-row" }, [control, helpButton]);
+  }
   const controlSlot = createElement("div", { class: "field__control-slot" }, [control]);
   group ? group.append(controlSlot) : wrapper.append(controlSlot);
+  if (inlineLabel && helpPanel) {
+    wrapper.append(helpPanel);
+  }
 
   // A field that already offers "I don't know" as an option never gets the
   // generic checkbox: that duplicate is exactly what the audit found on 27

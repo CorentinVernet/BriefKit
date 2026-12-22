@@ -31,9 +31,27 @@
 
 .field__label {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: var(--space-1);
   font-weight: var(--weight-medium);
+}
+
+.field__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.field__inline-row {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.field__inline-row .option {
+  flex: 1 1 12rem;
 }
 
 /* The asterisk is decoration: `aria-required` and the translated note carry the
@@ -143,47 +161,49 @@ textarea.field__control {
   outline-offset: 2px;
 }
 
-/* ---------- Help panel ---------- */
+/* ---------- Help toggle and panel ---------- */
 
-.help {
+.help-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: var(--target-size);
+  min-height: var(--target-size);
+  padding: 0;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  font: inherit;
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+}
+
+.help-toggle:hover {
+  border-color: var(--color-accent);
+}
+
+.help-toggle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.help-panel {
+  padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   font-size: var(--text-sm);
 }
 
-.help__summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: var(--target-size);
-  padding: var(--space-2) var(--space-3);
-  color: var(--color-accent);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-  list-style: none;
-}
-
-.help__summary::-webkit-details-marker {
-  display: none;
-}
-
-.help__chevron {
-  transition: transform var(--transition-fast);
-}
-
-.help[open] .help__chevron {
-  transform: rotate(180deg);
-}
-
 .help__text {
-  padding: 0 var(--space-3) var(--space-3);
+  margin: 0;
   color: var(--color-text-muted);
 }
 
 .help__link {
-  padding: 0 var(--space-3) var(--space-3);
+  margin: var(--space-2) 0 0;
 }
 
 .help__external {

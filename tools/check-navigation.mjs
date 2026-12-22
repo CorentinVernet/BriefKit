@@ -465,6 +465,34 @@ try {
 
   await go("#/pc/step/contact");
 
+  const assertHelp = async (fieldPath) => {
+    const field = doc.querySelector(`.field[data-path="${fieldPath}"]`);
+    const toggle = field?.querySelector(".help-toggle");
+    const panel = field?.querySelector(".help-panel");
+    if (!toggle || !panel || toggle.getAttribute("aria-expanded") !== "false" || !panel.hidden) {
+      report.error(`the help panel for "${fieldPath}" does not start closed and controlled`);
+      return;
+    }
+    if (toggle.getAttribute("aria-controls") !== panel.id) {
+      report.error(`the help toggle for "${fieldPath}" does not control its panel`);
+    }
+    toggle.click();
+    await tick(20);
+    if (toggle.getAttribute("aria-expanded") !== "true" || panel.hidden) {
+      report.error(`the help panel for "${fieldPath}" did not open`);
+    }
+    toggle.click();
+    await tick(20);
+    if (toggle.getAttribute("aria-expanded") !== "false" || !panel.hidden) {
+      report.error(`the help panel for "${fieldPath}" did not close`);
+    }
+  };
+  await assertHelp("contact.identity.availability");
+  await assertHelp("contact.identity.rememberContact");
+  if (doc.querySelector("details.help")) {
+    report.error("the old details-based help panel is still rendered");
+  }
+
   // Submitting an empty required step must show an error and stay put.
   submit();
   await tick(80);
@@ -503,6 +531,7 @@ try {
   if (!dom.window.location.hash.includes("/step/usage")) {
     report.error(`an empty required usage step must not navigate, hash became "${dom.window.location.hash}"`);
   }
+  await assertHelp("usage.usage.primary");
   const primaryGroup = doc.querySelector('.field[data-path="usage.usage.primary"] fieldset');
   if (!primaryGroup || primaryGroup.hasAttribute("aria-required")) {
     report.error("the required radio group should not carry aria-required on its fieldset");
