@@ -333,11 +333,43 @@ try {
     report.error("#/website/summary rendered an empty recap");
   }
 
+  // The shop section appears for a shop page, the "sell online" goal, or the
+  // online-payment feature.
+  await go("#/website/step/pages");
+  const shopVisible = () => {
+    const wrapper = doc.querySelector('.field[data-path="pages.shop.productCount"]')?.closest(".section-wrapper");
+    return Boolean(wrapper && !wrapper.hidden);
+  };
+  if (shopVisible()) {
+    report.error("the shop section should start hidden when no shop trigger is checked");
+  }
+  doc.getElementById("f-pages-structure-pages-shop")?.click();
+  await tick(80);
+  if (!shopVisible()) {
+    report.error("the shop section did not appear for a Shop page");
+  }
+  doc.getElementById("f-pages-structure-pages-shop")?.click();
+  await tick(80);
+
+  await go("#/website/step/project");
+  doc.getElementById("f-project-context-goals-sell")?.click();
+  await tick(80);
+  await go("#/website/step/pages");
+  if (!shopVisible()) {
+    report.error("the shop section did not appear for the Sell online goal");
+  }
+  await go("#/website/step/project");
+  doc.getElementById("f-project-context-goals-sell")?.click();
+  await tick(80);
+  await go("#/website/step/pages");
+
   // A required checkbox group has no native "required" on each checkbox: the
   // legend must announce it, and the fieldset must not carry aria-required.
-  await go("#/website/step/pages");
   doc.getElementById("f-pages-features-features-payment")?.click();
   await tick(100);
+  if (!shopVisible()) {
+    report.error("the shop section did not appear for online payment");
+  }
   const paymentGroup = doc.querySelector('.field[data-path="pages.shop.paymentMethods"] fieldset');
   const paymentLegend = paymentGroup?.querySelector("legend");
   const hiddenRequired = paymentLegend?.querySelector(".visually-hidden");
@@ -349,6 +381,9 @@ try {
   }
   doc.getElementById("f-pages-features-features-payment")?.click();
   await tick(80);
+  if (shopVisible()) {
+    report.error("the shop section stayed visible after all shop triggers were unchecked");
+  }
 
   await go("#/pc");
   if (visibleViews().names[0] !== "brief" || !(doc.getElementById("brief-title")?.textContent ?? "").trim()) {

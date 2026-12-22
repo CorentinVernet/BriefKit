@@ -396,9 +396,25 @@
             }
           ],
           "showIf": {
-            "field": "pages.features.features",
-            "includes": [
-              "payment"
+            "any": [
+              {
+                "field": "pages.structure.pages",
+                "containsAny": [
+                  "shop"
+                ]
+              },
+              {
+                "field": "project.context.goals",
+                "containsAny": [
+                  "sell"
+                ]
+              },
+              {
+                "field": "pages.features.features",
+                "containsAny": [
+                  "payment"
+                ]
+              }
             ]
           }
         }
