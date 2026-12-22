@@ -131,6 +131,49 @@ for (const brief of briefs) {
   }
 
   const allSteps = [...ownSteps, ...socleSteps];
+  const sharedOverrides = brief.questionnaire.sharedOverrides;
+  if (sharedOverrides !== undefined) {
+    if (!sharedOverrides || typeof sharedOverrides !== "object" || Array.isArray(sharedOverrides)) {
+      report.error(`${label}: "sharedOverrides" must be an object keyed by shared step id`);
+    } else {
+      for (const [stepId, patches] of Object.entries(sharedOverrides)) {
+        const step = socleSteps.find((item) => item.id === stepId);
+        if (!step) {
+          report.error(`${label}: sharedOverrides names unknown shared step "${stepId}"`);
+          continue;
+        }
+        if (!patches || typeof patches !== "object" || Array.isArray(patches)) {
+          report.error(`${label}: sharedOverrides["${stepId}"] must be an object keyed by section.field`);
+          continue;
+        }
+        for (const [fieldPath, patch] of Object.entries(patches)) {
+          const [sectionId, fieldId] = fieldPath.split(".");
+          const field = step.sections?.find((item) => item.id === sectionId)?.fields?.find((item) => item.id === fieldId);
+          if (!field) {
+            report.error(`${label}: sharedOverrides["${stepId}"] names unknown field "${fieldPath}"`);
+            continue;
+          }
+          if (!patch || typeof patch !== "object" || Array.isArray(patch)) {
+            report.error(`${label}: sharedOverrides["${stepId}.${fieldPath}"] must be an object`);
+            continue;
+          }
+          for (const [property, value] of Object.entries(patch)) {
+            if (!["hidden", "min", "max", "step", "allowNoMaximum"].includes(property)) {
+              report.error(
+                `${label}: sharedOverrides["${stepId}.${fieldPath}"] uses unsupported property "${property}"`
+              );
+            } else if (property === "hidden" || property === "allowNoMaximum") {
+              if (typeof value !== "boolean") {
+                report.error(`${label}: sharedOverrides["${stepId}.${fieldPath}"].${property} must be a boolean`);
+              }
+            } else if (!Number.isFinite(value)) {
+              report.error(`${label}: sharedOverrides["${stepId}.${fieldPath}"].${property} must be a number`);
+            }
+          }
+        }
+      }
+    }
+  }
   const fields = collectFields(allSteps);
   const optionGroupsByLanguage = {};
 

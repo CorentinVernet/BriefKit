@@ -521,5 +521,18 @@
         }
       ]
     }
-  ]
+  ],
+  "sharedOverrides": {
+    "schedule": {
+      "money.amount": {
+        "min": 300,
+        "max": 5000,
+        "step": 50,
+        "allowNoMaximum": true
+      },
+      "money.monthly": {
+        "hidden": true
+      }
+    }
+  }
 }

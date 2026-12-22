@@ -685,16 +685,33 @@ try {
 
   // Performance/storage, case/cooling, connectivity, software, peripherals,
   // schedule and remarks have no required answer.
-  submit();
-  await tick(150);
-  submit();
-  await tick(150);
-  submit();
-  await tick(150);
-  submit();
-  await tick(150);
-  submit();
-  await tick(150);
+  for (const expected of ["case", "connectivity", "software", "peripherals", "schedule"]) {
+    submit();
+    await tick(150);
+    if (!dom.window.location.hash.endsWith(`/step/${expected}`)) {
+      report.error(`the PC journey ended on "${dom.window.location.hash}", expected step "${expected}"`);
+    }
+  }
+  const monthlyField = doc.querySelector('.field[data-path="schedule.money.monthly"]');
+  if (!monthlyField?.hidden) {
+    report.error("the PC budget still displays the monthly budget");
+  }
+  const amountInput = doc.getElementById("f-schedule-money-amount");
+  const amountRange = doc.getElementById("f-schedule-money-amount-range");
+  const noMaximum = doc.getElementById("f-schedule-money-amount-nomax");
+  for (const input of [amountInput, amountRange]) {
+    if (!input || input.min !== "300" || input.max !== "5000" || input.step !== "50") {
+      report.error("the PC budget slider is not 300 to 5000 by 50");
+    }
+  }
+  if (!noMaximum) {
+    report.error("the PC budget has no No maximum option");
+  }
+  for (const path of ["schedule.timing.targetDate", "schedule.timing.urgency", "schedule.money.flexibility"]) {
+    if (doc.querySelector(`.field[data-path="${path}"]`)?.hidden !== false) {
+      report.error(`the PC budget hid the field "${path}"`);
+    }
+  }
   submit();
   await tick(150);
   submit();

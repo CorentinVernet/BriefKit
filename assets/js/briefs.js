@@ -103,6 +103,36 @@ export function composeSteps(ownSteps, socleSteps, order) {
 }
 
 /**
+ * A brief may override a few properties of a shared field (for example a slider
+ * range or a hidden question) without redeclaring the shared step. The override
+ * targets one shared step; its keys are "section.field".
+ * @param {object[]} steps
+ * @param {Record<string, Record<string, object>> | undefined} overrides
+ * @returns {object[]}
+ */
+function applySharedOverrides(steps, overrides) {
+  if (!overrides || typeof overrides !== "object") {
+    return steps;
+  }
+  return steps.map((step) => {
+    const patches = overrides[step.id];
+    if (!patches || typeof patches !== "object") {
+      return step;
+    }
+    const copy = structuredClone(step);
+    for (const section of copy.sections ?? []) {
+      for (const field of section.fields ?? []) {
+        const patch = patches[`${section.id}.${field.id}`];
+        if (patch && typeof patch === "object") {
+          Object.assign(field, patch);
+        }
+      }
+    }
+    return copy;
+  });
+}
+
+/**
  * Loads and composes one brief.
  * @param {string} briefId
  * @returns {Promise<{ id: string, questionnaire: object, document: object, presets: object, steps: object[], schemaVersion: number }>}
@@ -125,7 +155,10 @@ export async function loadBriefData(briefId) {
       throw new Error(`Unknown brief: ${briefId}`);
     }
 
-    const steps = composeSteps(questionnaire.steps ?? [], socle.steps ?? [], questionnaire.order);
+    const steps = applySharedOverrides(
+      composeSteps(questionnaire.steps ?? [], socle.steps ?? [], questionnaire.order),
+      questionnaire.sharedOverrides
+    );
 
     return {
       id: briefId,

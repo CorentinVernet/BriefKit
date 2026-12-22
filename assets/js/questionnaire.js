@@ -149,6 +149,9 @@ export class BriefSession {
   }
 
   isFieldVisible(field, step, section) {
+    if (field.hidden === true) {
+      return false;
+    }
     const condition = field.showIf;
     if (!condition) {
       return true;
