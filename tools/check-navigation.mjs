@@ -317,6 +317,23 @@ try {
     report.error("#/website/summary rendered an empty recap");
   }
 
+  // A required checkbox group has no native "required" on each checkbox: the
+  // legend must announce it, and the fieldset must not carry aria-required.
+  await go("#/website/step/pages");
+  doc.getElementById("f-pages-features-features-payment")?.click();
+  await tick(100);
+  const paymentGroup = doc.querySelector('.field[data-path="pages.shop.paymentMethods"] fieldset');
+  const paymentLegend = paymentGroup?.querySelector("legend");
+  const hiddenRequired = paymentLegend?.querySelector(".visually-hidden");
+  if (!paymentGroup || paymentGroup.hasAttribute("aria-required")) {
+    report.error("the required checkbox group should not carry aria-required on its fieldset");
+  }
+  if (!hiddenRequired || hiddenRequired.textContent.trim() !== "Required" || hiddenRequired.hasAttribute("aria-hidden")) {
+    report.error("the required checkbox group legend should announce Required");
+  }
+  doc.getElementById("f-pages-features-features-payment")?.click();
+  await tick(80);
+
   await go("#/pc");
   if (visibleViews().names[0] !== "brief" || !(doc.getElementById("brief-title")?.textContent ?? "").trim()) {
     report.error("#/pc did not render the PC brief page");
@@ -398,6 +415,14 @@ try {
   await tick(80);
   if (!dom.window.location.hash.includes("/step/usage")) {
     report.error(`an empty required usage step must not navigate, hash became "${dom.window.location.hash}"`);
+  }
+  const primaryGroup = doc.querySelector('.field[data-path="usage.usage.primary"] fieldset');
+  if (!primaryGroup || primaryGroup.hasAttribute("aria-required")) {
+    report.error("the required radio group should not carry aria-required on its fieldset");
+  }
+  const primaryRadios = [...(primaryGroup?.querySelectorAll('input[type="radio"]') ?? [])];
+  if (primaryRadios.length === 0 || !primaryRadios.every((radio) => radio.hasAttribute("required"))) {
+    report.error("the radios of a required group should carry the required attribute");
   }
   clickById("f-usage-usage-primary-gaming");
   await tick(60);

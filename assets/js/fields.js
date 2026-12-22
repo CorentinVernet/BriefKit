@@ -10,8 +10,10 @@
  * it under "points to define with the provider".
  *
  * Accessibility rules kept here:
- *  - a required field carries `required` and `aria-required`, an asterisk hidden
- *    from assistive technologies, and the same marker on a radio group's legend;
+ *  - a required single control carries `required` and `aria-required`; a radio
+ *    group puts `required` on each radio; a required checkbox group announces
+ *    "Required" in its legend, next to an asterisk hidden from assistive
+ *    technologies;
  *  - the error node exists in the DOM from the start (`role="alert"`) and is only
  *    emptied or filled: removing it with `hidden` would take it out of the
  *    accessibility tree exactly when it must announce something;
@@ -269,6 +271,7 @@ function radioControl(field, path, api, describedBy) {
           name: path,
           value,
           checked: answer.value === value,
+          required: field.required ? true : null,
           "aria-describedby": describedBy || null,
           onChange: () => api.set({ value, unknown: false })
         },
@@ -617,10 +620,20 @@ export function renderField(field, path, api, options = {}) {
       "fieldset",
       {
         class: "field__group",
-        "aria-describedby": describedBy,
-        ...(field.required ? { "aria-required": "true" } : {})
+        "aria-describedby": describedBy
       },
-      [createElement("legend", { class: "field__label" }, [createElement("span", { text: labelText }), marker])]
+      [
+        createElement("legend", { class: "field__label" }, [
+          createElement("span", { text: labelText }),
+          marker,
+          field.required && field.type === "checkbox-group"
+            ? createElement("span", {
+                class: "visually-hidden",
+                text: ` ${t("questionnaire.required")}`
+              })
+            : null
+        ])
+      ]
     );
     wrapper.append(group);
   } else if (!inlineLabel) {

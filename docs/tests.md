@@ -159,7 +159,7 @@ computed styles, element boxes, accessible names and the exported file itself.
 | Required input | `required` + `aria-required="true"` |
 | Asterisk | `aria-hidden="true"` |
 | Error node | present from the start, `role="alert"`, empty, **in the layout flow** |
-| Group marker | `<legend>` carries the same asterisk; `aria-required` on the `fieldset` when required |
+| Group marker | `<legend>` carries the asterisk and the hidden "Required" text for required checkbox groups; radios carry `required`; no `aria-required` on the `fieldset` |
 | « * obligatoire » note | shown on the contact step, **hidden** on the step with no required field |
 | Budget slider | range input `aria-hidden="true"`, `tabindex="-1"`; the number input carries the label and `aria-describedby` including the formatted amount |
 

@@ -142,9 +142,10 @@ labels and document captions follow the active language.
 
 ## Accessibility
 
-WCAG 2.2 AA is the target. Required fields carry `required` and `aria-required`,
-an asterisk hidden from assistive technologies and a translated "* Required"
-note; the same marker appears on radio groups. Error messages live in a permanent
+WCAG 2.2 AA is the target. Required controls carry native `required`; a radio
+group puts `required` on each radio, and a required checkbox group announces
+"Required" in its legend. An asterisk hidden from assistive technologies and a
+translated "* Required" note complete the visual cue. Error messages live in a permanent
 `role="alert"` node so they are announced when they fill. The budget slider is
 decorative (the number input is the keyboard path), the confirmation uses the
 native `<dialog>`, focus moves to the step title, `prefers-reduced-motion` is
