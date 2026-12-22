@@ -1465,6 +1465,66 @@ function drawSelection(ctx, block) {
   ctx.restore();
 }
 
+/**
+ * The editor's simulated page. Beyond 1440 px the desktop artboard widens, its
+ * content stays centred in the original 1440 px frame, and the header/footer
+ * stretch to the full width. The PDF always uses renderMockupPage at 1440 px.
+ */
+export function mockupPreviewLayout(page, breakpoint, previewWidth) {
+  const bp = MOCKUP_BREAKPOINTS[breakpoint] ?? MOCKUP_BREAKPOINTS.desktop;
+  const height = mockupPageHeight(page, breakpoint);
+  const source = page.layouts?.[breakpoint] ?? [];
+  const requested = Number(previewWidth);
+  if (breakpoint !== "desktop" || !Number.isFinite(requested) || requested <= bp.width) {
+    return { width: bp.width, height, offset: 0, wide: false, blocks: source };
+  }
+  const width = clamp(Math.round(requested), MIN_PREVIEW_WIDTH, MAX_PREVIEW_WIDTH);
+  if (width <= bp.width) {
+    return { width: bp.width, height, offset: 0, wide: false, blocks: source };
+  }
+  const offset = (width - bp.width) / 2;
+  return {
+    width,
+    height,
+    offset,
+    wide: true,
+    blocks: source.map((block) => {
+      if (block.type === "header" || block.type === "footer") {
+        return { ...block, x: 0, w: width };
+      }
+      return { ...block, x: block.x + offset };
+    })
+  };
+}
+
+/** One canvas for the editor's muted breakpoint preview or full-screen view. */
+export function renderMockupPreview(page, breakpoint, previewWidth, scale = 1) {
+  const view = mockupPreviewLayout(page, breakpoint, previewWidth);
+  const renderScale = Math.min(
+    scale,
+    Math.max(1, Math.sqrt(MAX_CANVAS_PIXELS / (view.width * view.height)))
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(view.width * renderScale));
+  canvas.height = Math.max(1, Math.round(view.height * renderScale));
+  let ctx = null;
+  try {
+    ctx = canvas.getContext("2d");
+  } catch {
+    ctx = null;
+  }
+  if (!ctx) {
+    return canvas;
+  }
+  ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fillRect(0, 0, view.width, view.height);
+  for (const block of view.blocks) {
+    drawBlock(ctx, block, breakpoint !== "desktop");
+  }
+  return canvas;
+}
+
 export function renderMockupPage(page, breakpoint, scale = PDF_SCALE) {
   const bp = MOCKUP_BREAKPOINTS[breakpoint] ?? MOCKUP_BREAKPOINTS.desktop;
   const height = mockupPageHeight(page, breakpoint);
@@ -1650,6 +1710,11 @@ export function createMockupEditor({ value, onChange }) {
 
   const selectedBlock = () => currentBlocks().find((block) => block.id === selectedId) ?? null;
 
+  /** The simulated page, with its optional wide desktop transform. */
+  const previewView = () => mockupPreviewLayout(currentPage(), model.activeBreakpoint, model.previewWidth);
+
+  const selectedViewBlock = () => previewView().blocks.find((block) => block.id === selectedId) ?? null;
+
   const blockLabel = (block) => t(`mockup.blocks.${block.type}`);
 
   function uniqueId(prefix) {
@@ -1678,6 +1743,30 @@ export function createMockupEditor({ value, onChange }) {
     block.w = clamp(snap(block.w), MIN_WIDTH, bp.width);
     block.h = clamp(snap(block.h), MIN_HEIGHT, MAX_PAGE_HEIGHT);
     block.x = clamp(snap(block.x), 0, bp.width - block.w);
+    block.y = clamp(snap(block.y), 0, MAX_PAGE_HEIGHT - block.h);
+  }
+
+  /**
+   * Clamps a view block. In the wide desktop preview the editable content frame
+   * stays the original 1440 px, centred; header and footer are view-only there.
+   */
+  function clampPreviewBlock(block) {
+    const view = previewView();
+    if (!view.wide) {
+      clampBlock(block);
+      return;
+    }
+    if (block.type === "header" || block.type === "footer") {
+      block.x = 0;
+      block.w = view.width;
+      block.h = clamp(snap(block.h), MIN_HEIGHT, MAX_PAGE_HEIGHT);
+      block.y = clamp(snap(block.y), 0, MAX_PAGE_HEIGHT - block.h);
+      return;
+    }
+    const baseWidth = MOCKUP_BREAKPOINTS.desktop.width;
+    block.w = clamp(snap(block.w), MIN_WIDTH, baseWidth);
+    block.h = clamp(snap(block.h), MIN_HEIGHT, MAX_PAGE_HEIGHT);
+    block.x = clamp(snap(block.x), view.offset, view.offset + baseWidth - block.w);
     block.y = clamp(snap(block.y), 0, MAX_PAGE_HEIGHT - block.h);
   }
 
@@ -2106,7 +2195,7 @@ export function createMockupEditor({ value, onChange }) {
     }
     fullscreenCanvasArea.replaceChildren();
     const page = currentPage();
-    const canvas = renderMockupPage(page, model.activeBreakpoint, 1);
+    const canvas = renderMockupPreview(page, model.activeBreakpoint, model.previewWidth, 1);
     canvas.className = "mockup-fullscreen__canvas";
     canvas.setAttribute("role", "img");
     canvas.setAttribute(
@@ -2186,14 +2275,14 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function prepareDragCache(block) {
-    const blocks = currentBlocks();
+    const view = previewView();
+    const blocks = view.blocks;
     const index = blocks.findIndex((item) => item.id === block.id);
     if (index < 0 || canvas.width <= 0 || canvas.height <= 0) {
       dragCache = null;
       return;
     }
-    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
-    const pageHeightValue = mockupPageHeight(currentPage(), model.activeBreakpoint);
+    const pageHeightValue = view.height;
     const lower = document.createElement("canvas");
     lower.width = canvas.width;
     lower.height = canvas.height;
@@ -2208,7 +2297,7 @@ export function createMockupEditor({ value, onChange }) {
     }
 
     lowerCtx.setTransform(currentRenderScale, 0, 0, currentRenderScale, 0, 0);
-    paintPageBackground(lowerCtx, bp.width, pageHeightValue);
+    paintPageBackground(lowerCtx, view.width, pageHeightValue);
     for (let item = 0; item < index; item += 1) {
       drawBlock(lowerCtx, blocks[item], model.activeBreakpoint !== "desktop");
     }
@@ -2233,7 +2322,7 @@ export function createMockupEditor({ value, onChange }) {
     if (!drag) {
       return;
     }
-    const pageHeightValue = mockupPageHeight(currentPage(), model.activeBreakpoint);
+    const pageHeightValue = previewView().height;
     const cache = dragCache;
     if (
       !cache ||
@@ -2305,9 +2394,8 @@ export function createMockupEditor({ value, onChange }) {
 
   function renderCanvas() {
     dragCache = null;
-    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
-    const page = currentPage();
-    const pageHeightValue = mockupPageHeight(page, model.activeBreakpoint);
+    const view = previewView();
+    const pageHeightValue = view.height;
     const scrollStyle = window.getComputedStyle?.(canvasScroll);
     const horizontalPadding = scrollStyle
       ? (Number.parseFloat(scrollStyle.paddingLeft) || 0) +
@@ -2333,11 +2421,11 @@ export function createMockupEditor({ value, onChange }) {
     // caches. Reserve a third of the memory budget for each.
     const renderScale = Math.min(
       2,
-      (displayWidth * devicePixelRatio) / bp.width,
-      Math.sqrt(MAX_CANVAS_PIXELS / 3 / (bp.width * pageHeightValue))
+      (displayWidth * devicePixelRatio) / view.width,
+      Math.sqrt(MAX_CANVAS_PIXELS / 3 / (view.width * pageHeightValue))
     );
     currentRenderScale = renderScale;
-    const canvasWidth = Math.max(1, Math.round(bp.width * renderScale));
+    const canvasWidth = Math.max(1, Math.round(view.width * renderScale));
     const canvasHeight = Math.max(1, Math.round(pageHeightValue * renderScale));
     if (canvas.width !== canvasWidth) {
       canvas.width = canvasWidth;
@@ -2359,12 +2447,12 @@ export function createMockupEditor({ value, onChange }) {
     canvas.hidden = false;
     canvasFallback.hidden = true;
     ctx.setTransform(renderScale, 0, 0, renderScale, 0, 0);
-    ctx.clearRect(0, 0, bp.width, pageHeightValue);
-    paintPageBackground(ctx, bp.width, pageHeightValue);
-    for (const block of currentBlocks()) {
+    ctx.clearRect(0, 0, view.width, pageHeightValue);
+    paintPageBackground(ctx, view.width, pageHeightValue);
+    for (const block of view.blocks) {
       drawBlock(ctx, block, model.activeBreakpoint !== "desktop");
     }
-    const selected = selectedBlock();
+    const selected = selectedViewBlock();
     if (selected) {
       drawSelection(ctx, selected);
     }
@@ -2813,11 +2901,11 @@ export function createMockupEditor({ value, onChange }) {
   function pointFromEvent(
     event,
     rect = canvas.getBoundingClientRect(),
-    height = mockupPageHeight(currentPage(), model.activeBreakpoint)
+    height = previewView().height
   ) {
-    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    const view = previewView();
     return {
-      x: ((event.clientX - rect.left) / rect.width) * bp.width,
+      x: ((event.clientX - rect.left) / rect.width) * view.width,
       y: ((event.clientY - rect.top) / rect.height) * height
     };
   }
@@ -2831,13 +2919,13 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function handleHitRadius(rect = canvas.getBoundingClientRect()) {
-    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
-    const scale = rect.width > 0 ? rect.width / bp.width : 1;
+    const view = previewView();
+    const scale = rect.width > 0 ? rect.width / view.width : 1;
     return Math.max(12, 12 / Math.max(scale, 0.0001));
   }
 
   function hoverCursor(point, radius) {
-    const selected = selectedBlock();
+    const selected = selectedViewBlock();
     if (selected) {
       const handle = handleAt(selected, point, radius);
       if (handle) {
@@ -2856,7 +2944,7 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function blockAt(point) {
-    const blocks = currentBlocks();
+    const blocks = previewView().blocks;
     for (let index = blocks.length - 1; index >= 0; index -= 1) {
       const block = blocks[index];
       if (
@@ -2889,10 +2977,11 @@ export function createMockupEditor({ value, onChange }) {
   function startDrag(event) {
     canvas.focus({ preventScroll: true });
     const rect = canvas.getBoundingClientRect();
-    const height = mockupPageHeight(currentPage(), model.activeBreakpoint);
+    const view = previewView();
+    const height = view.height;
     const point = pointFromEvent(event, rect, height);
-    const selected = selectedBlock();
-    if (selected) {
+    const selected = selectedViewBlock();
+    if (selected && !(view.wide && (selected.type === "header" || selected.type === "footer"))) {
       const handle = handleAt(selected, point, handleHitRadius(rect));
       if (handle) {
         drag = {
@@ -2904,6 +2993,8 @@ export function createMockupEditor({ value, onChange }) {
           original: { x: selected.x, y: selected.y, w: selected.w, h: selected.h },
           rect,
           pageHeight: height,
+          wide: view.wide,
+          viewOffset: view.offset,
           moved: false
         };
         canvas.setPointerCapture?.(event.pointerId);
@@ -2916,6 +3007,12 @@ export function createMockupEditor({ value, onChange }) {
     const block = blockAt(point);
     if (block) {
       selectedId = block.id;
+      if (view.wide && (block.type === "header" || block.type === "footer")) {
+        renderCanvas();
+        renderInspector();
+        event.preventDefault();
+        return;
+      }
       drag = {
         mode: "move",
         block,
@@ -2923,6 +3020,8 @@ export function createMockupEditor({ value, onChange }) {
         offsetY: point.y - block.y,
         rect,
         pageHeight: height,
+        wide: view.wide,
+        viewOffset: view.offset,
         moved: false
       };
       canvas.setPointerCapture?.(event.pointerId);
@@ -2979,7 +3078,7 @@ export function createMockupEditor({ value, onChange }) {
     if (drag.mode === "move") {
       block.x = snap(point.x - drag.offsetX);
       block.y = snap(point.y - drag.offsetY);
-      clampBlock(block);
+      clampPreviewBlock(block);
       setCanvasCursor("grabbing");
       scheduleCanvasFrame();
       event.preventDefault();
@@ -3011,7 +3110,7 @@ export function createMockupEditor({ value, onChange }) {
     block.y = snap(y);
     block.w = snap(w);
     block.h = snap(h);
-    clampBlock(block);
+    clampPreviewBlock(block);
     setCanvasCursor(drag.handle === "nw" || drag.handle === "se" ? "nwse-resize" : "nesw-resize");
     scheduleCanvasFrame();
     event.preventDefault();
@@ -3032,6 +3131,19 @@ export function createMockupEditor({ value, onChange }) {
     cancelCanvasFrame();
     drag = null;
     dragCache = null;
+    if (finished.wide && finished.block.type !== "header" && finished.block.type !== "footer") {
+      const stored = currentBlocks().find((block) => block.id === finished.block.id);
+      if (stored) {
+        stored.x = clamp(
+          snap(finished.block.x - finished.viewOffset),
+          0,
+          MOCKUP_BREAKPOINTS.desktop.width - finished.block.w
+        );
+        stored.y = finished.block.y;
+        stored.w = finished.block.w;
+        stored.h = finished.block.h;
+      }
+    }
     if (finished.moved && model.activeBreakpoint !== "desktop") {
       finished.block.manual = true;
     }

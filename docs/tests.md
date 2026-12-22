@@ -104,6 +104,18 @@ Chrome 159.0.8154.112 on Linux, 1440 × 1200, headless, site served locally.
 The old-format fixture, the count/row/minimum-width assertions and the PDF view
 list are also part of `npm test`.
 
+## Wide mockup preview — 22/12/2026
+
+Chrome 159.0.8154.112 on Linux, 1920 × 1200, headless, site served locally.
+
+| Observation | Result |
+|---|---|
+| Step width | the mockup questionnaire is 1600 px wide (100rem) at a 1920 px viewport |
+| Wide preview | at 1920 px the canvas artboard is 1920 × 900 (ratio 2.134); the 1118 px rendered preview exactly fits the 1118 px available frame |
+| Centring and full-width chrome | in the wide preview the header/footer span 1920 px and the hero sits 240 px further right than in the 1440 px layout, keeping the original content frame centred |
+| Wide drag | moving the hero in the wide preview changes its stored 1440 px x from 120 to 240 and keeps the preview width at 1920 px |
+| PDF | two images at 2880 × 1800 (desktop) and 780 × 1968 (mobile home); no tablet and no 1920 px PDF render |
+
 ## Mockup drag performance in a real browser — 22/12/2026
 
 Chrome 159.0.8154.112 on Linux, headless, 1440 × 1200, CPU throttled **4×**

@@ -112,10 +112,14 @@ mockups are migrated in place without losing pages or blocks; Desktop content
 wins unless it is still default while a derived format was edited. The PDF keeps
 every page in Desktop and the home page in Mobile.
 
-The mockup is a plain JSON answer; no image is uploaded. During a block drag, the
-static blocks are cached and the canvas is painted at most once per animation
-frame; on a narrow screen, dragging empty space scrolls the preview first, then
-the questionnaire page.
+On a wide screen the mockup step can grow to 100rem. When the live preview is
+wider than 1440 px, the simulated page widens while the original 1440 px content
+frame stays centred, the header and footer span the full width, and the whole
+page is fitted into the editor frame; the PDF stays at 1440 px. The mockup is a
+plain JSON answer; no image is uploaded. During a block drag, the static blocks
+are cached and the canvas is painted at most once per animation frame; on a
+narrow screen, dragging empty space scrolls the preview first, then the
+questionnaire page.
 
 ## Rules the engine keeps
 

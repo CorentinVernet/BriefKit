@@ -99,7 +99,8 @@ const {
   deleteMockupBlock,
   syncMockupContent,
   autoLayoutMockupPage,
-  mockupPdfViews
+  mockupPdfViews,
+  mockupPreviewLayout
 } = await import("../assets/js/mockup.js");
 const oldPc = {
   schemaVersion: 1,
@@ -441,6 +442,28 @@ if (
   pdfViews[2].page.id !== twoPage.pages[0].id
 ) {
   report.error("the PDF views are not all desktop pages plus the mobile home page");
+}
+
+// The wide preview centres the original 1440 px content and stretches the
+// header/footer, while the PDF renderer keeps its 1440 px artboard.
+const widePage = createTemplateMockup("one-page").pages[0];
+const widePreview = mockupPreviewLayout(widePage, "desktop", 1920);
+if (!widePreview.wide || widePreview.width !== 1920 || widePreview.offset !== 240) {
+  report.error("the wide desktop preview does not widen and centre the 1440 px frame");
+}
+const wideHeader = widePreview.blocks.find((block) => block.type === "header");
+const wideFooter = widePreview.blocks.find((block) => block.type === "footer");
+const wideHero = widePreview.blocks.find((block) => block.type === "hero");
+const desktopHero = widePage.layouts.desktop.find((block) => block.type === "hero");
+if (wideHeader?.x !== 0 || wideHeader?.w !== 1920 || wideFooter?.x !== 0 || wideFooter?.w !== 1920) {
+  report.error("the wide preview header/footer do not span the full page");
+}
+if (!wideHero || !desktopHero || wideHero.x !== desktopHero.x + 240 || wideHero.w !== desktopHero.w) {
+  report.error("the wide preview does not keep the content centred and at its 1440 px width");
+}
+const normalPreview = mockupPreviewLayout(widePage, "desktop", 1440);
+if (normalPreview.wide || normalPreview.width !== 1440 || normalPreview.offset !== 0) {
+  report.error("the normal desktop preview changed");
 }
 
 /* ---------- 2. Boot in jsdom ---------- */
