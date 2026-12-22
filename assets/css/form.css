@@ -54,6 +54,18 @@
   flex: 1 1 12rem;
 }
 
+.field__control-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.field__control-row .field__control {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
 /* The asterisk is decoration: `aria-required` and the translated note carry the
    meaning, so assistive technologies are not read a bare "*". */
 .field__required {

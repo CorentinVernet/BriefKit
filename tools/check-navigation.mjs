@@ -532,6 +532,27 @@ try {
     report.error(`an empty required usage step must not navigate, hash became "${dom.window.location.hash}"`);
   }
   await assertHelp("usage.usage.primary");
+  const { renderField } = await import("../assets/js/fields.js");
+  const probeAnswer = { value: "" };
+  const probe = renderField(
+    {
+      id: "probe",
+      type: "text",
+      labelKey: "steps.contact.availability",
+      unknownAllowed: true
+    },
+    "probe.section.text",
+    { get: () => probeAnswer, set: (patch) => Object.assign(probeAnswer, patch) },
+    {}
+  );
+  doc.body.append(probe);
+  const probeRow = probe.querySelector(".field__control-row");
+  const probeUnknown = probe.querySelector('input[type="checkbox"]');
+  const probeInput = probe.querySelector('input[type="text"]');
+  if (!probeRow || !probeUnknown || !probeInput || !probeRow.contains(probeUnknown) || !probeRow.contains(probeInput)) {
+    report.error('"I don\'t know" is not on the same line as a text input');
+  }
+  probe.remove();
   const primaryGroup = doc.querySelector('.field[data-path="usage.usage.primary"] fieldset');
   if (!primaryGroup || primaryGroup.hasAttribute("aria-required")) {
     report.error("the required radio group should not carry aria-required on its fieldset");
@@ -542,6 +563,15 @@ try {
   }
   clickById("f-usage-usage-primary-gaming");
   await tick(60);
+  const resolutionOptions = doc.querySelector('.field[data-path="usage.usage.gamingResolution"] .field__options');
+  const resolutionUnknown = doc.getElementById("f-usage-usage-gamingResolution-unknown");
+  if (
+    !resolutionOptions ||
+    resolutionUnknown?.closest(".field__options") !== resolutionOptions ||
+    resolutionOptions.lastElementChild !== resolutionUnknown?.closest("label")
+  ) {
+    report.error('"I don\'t know" is not the last option of the radio group');
+  }
   // The generic "I don't know" is the only mechanism left on this optional field.
   clickById("f-usage-usage-gamingResolution-unknown");
   await tick(60);

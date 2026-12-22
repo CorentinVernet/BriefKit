@@ -645,7 +645,45 @@ export function renderField(field, path, api, options = {}) {
     });
   }
 
+  const unknownId = `${inputId}-unknown`;
+  const canUnknown =
+    field.unknownAllowed !== false && !options.hideUnknown && !hasOwnUnknownOption(field);
+  const isSingleLineText = ["text", "email", "tel", "url", "number"].includes(field.type);
+  let unknownToggle = null;
+  let unknownLabel = null;
+
+  function syncUnknown() {
+    if (!unknownToggle) {
+      return;
+    }
+    const unknown = Boolean(api.get().unknown);
+    wrapper.querySelectorAll("input, select, textarea").forEach((element) => {
+      if (element.id !== unknownId) {
+        element.disabled = unknown;
+      }
+    });
+    wrapper.classList.toggle("field--unknown", unknown);
+  }
+
+  if (canUnknown) {
+    unknownToggle = createElement("input", {
+      class: "option__control",
+      type: "checkbox",
+      id: unknownId,
+      checked: Boolean(api.get().unknown),
+      onChange: (event) => {
+        api.set({ unknown: event.target.checked });
+        syncUnknown();
+      }
+    });
+    unknownLabel = createElement("label", { class: "option option--compact", for: unknownId }, [
+      unknownToggle,
+      createElement("span", { class: "option__text", text: t("questionnaire.unknown") })
+    ]);
+  }
+
   let group = null;
+  let heading = null;
 
   if (isGroup) {
     group = createElement(
@@ -673,15 +711,14 @@ export function renderField(field, path, api, options = {}) {
       group.append(helpPanel);
     }
   } else if (!inlineLabel) {
-    wrapper.append(
-      createElement("div", { class: "field__heading" }, [
-        createElement("label", { class: "field__label", for: inputId }, [
-          createElement("span", { text: labelText }),
-          marker
-        ]),
-        helpButton
-      ])
-    );
+    heading = createElement("div", { class: "field__heading" }, [
+      createElement("label", { class: "field__label", for: inputId }, [
+        createElement("span", { text: labelText }),
+        marker
+      ]),
+      helpButton
+    ]);
+    wrapper.append(heading);
     if (helpPanel) {
       wrapper.append(helpPanel);
     }
@@ -732,6 +769,16 @@ export function renderField(field, path, api, options = {}) {
       control = createElement("p", { class: "field__error", text: `${t("validation.loadError")} (${field.type})` });
   }
 
+  if (unknownLabel) {
+    if (group) {
+      control.append(unknownLabel);
+    } else if (heading && isSingleLineText) {
+      control = createElement("div", { class: "field__control-row" }, [control, unknownLabel]);
+    } else if (heading) {
+      heading.append(unknownLabel);
+    }
+  }
+
   if (inlineLabel && helpButton) {
     control = createElement("div", { class: "field__inline-row" }, [control, helpButton]);
   }
@@ -740,41 +787,11 @@ export function renderField(field, path, api, options = {}) {
   if (inlineLabel && helpPanel) {
     wrapper.append(helpPanel);
   }
-
-  // A field that already offers "I don't know" as an option never gets the
-  // generic checkbox: that duplicate is exactly what the audit found on 27
-  // fields, and check-schema refuses it at build time.
-  if (field.unknownAllowed !== false && !options.hideUnknown && !hasOwnUnknownOption(field)) {
-    const unknownId = `${inputId}-unknown`;
-    const unknownToggle = createElement("input", {
-      class: "option__control",
-      type: "checkbox",
-      id: unknownId,
-      checked: Boolean(api.get().unknown),
-      onChange: (event) => {
-        api.set({ unknown: event.target.checked });
-        syncDisabled();
-      }
-    });
-
-    wrapper.append(
-      createElement("label", { class: "option option--compact", for: unknownId }, [
-        unknownToggle,
-        createElement("span", { class: "option__text", text: t("questionnaire.unknown") })
-      ])
-    );
-
-    function syncDisabled() {
-      const unknown = Boolean(api.get().unknown);
-      wrapper.querySelectorAll("input, select, textarea").forEach((element) => {
-        if (element.id !== unknownId) {
-          element.disabled = unknown;
-        }
-      });
-      wrapper.classList.toggle("field--unknown", unknown);
-    }
-
-    syncDisabled();
+  if (unknownLabel && !group && !heading) {
+    wrapper.append(unknownLabel);
+  }
+  if (unknownToggle) {
+    syncUnknown();
   }
 
   // Always in the DOM, always role="alert": an empty alert is silent, a hidden
