@@ -149,6 +149,15 @@ if (manifest) {
   }
 }
 
+/* ---------- Deployment ignore list ---------- */
+
+const assetsIgnore = await readFile(path.join(ROOT, ".assetsignore"), "utf8");
+for (const pattern of [".env", ".env.*"]) {
+  if (!assetsIgnore.split(/\r?\n/).includes(pattern)) {
+    report.error(`.assetsignore does not exclude "${pattern}"`);
+  }
+}
+
 const cssCount = (await readdir(cssDir)).filter((name) => name.endsWith(".css")).length;
 const vendorCount = Object.keys(manifest?.files ?? {}).length;
 

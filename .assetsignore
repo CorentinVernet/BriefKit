@@ -2,7 +2,7 @@
 # Wrangler reads this file when uploading the static assets.
 #
 # Published: *.html, robots.txt, sitemap.xml, _headers, assets/, data/
-# Hidden:    notes, tooling, dependencies, repository metadata.
+# Hidden:    notes, tooling, dependencies, repository metadata, environment files.
 
 docs/
 tools/
@@ -12,6 +12,8 @@ node_modules/
 .gitignore
 .gitattributes
 .dsh/
+.env
+.env.*
 
 README.md
 LICENSE
