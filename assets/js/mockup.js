@@ -12,7 +12,7 @@
  * visual accelerator, not the only way to move or resize a block.
  */
 
-import { t } from "./i18n.js";
+import { t, tInLanguage, SUPPORTED_LANGUAGES } from "./i18n.js";
 
 const FONT = "system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif";
 const GRID = 8;
@@ -25,6 +25,12 @@ const MIN_PREVIEW_WIDTH = 280;
 const MAX_PREVIEW_WIDTH = 1920;
 const WIDTH_HANDLE_WIDTH = 24;
 const MAX_CANVAS_PIXELS = 30_000_000;
+const MOCKUP_VERSION = 2;
+const RESPONSIVE_MARGIN = 24;
+const RESPONSIVE_GAP = 24;
+const MIN_ROW_BLOCK_WIDTH = 160;
+const MOCKUP_TEXT_FIELDS = ["site", "links", "title", "subtitle", "button", "text", "description"];
+const MOCKUP_SHARED_FIELDS = [...MOCKUP_TEXT_FIELDS, "bg", "fg"];
 
 export const MOCKUP_BREAKPOINTS = {
   desktop: { width: 1440, height: 900, labelKey: "mockup.breakpoint.desktop" },
@@ -115,7 +121,7 @@ function emptyLayouts() {
 export function emptyMockup() {
   const id = newId("page");
   return {
-    version: 1,
+    version: MOCKUP_VERSION,
     template: "blank",
     activePageId: id,
     activeBreakpoint: "desktop",
@@ -157,42 +163,42 @@ function sizeFor(type, breakpoint) {
   return breakpoint === "mobile" ? [342, 120] : breakpoint === "tablet" ? [672, 140] : [600, 140];
 }
 
-function defaultContent(type) {
+function defaultContent(type, translate = t) {
   if (type === "header") {
-    return { site: t("mockup.sample.site"), links: t("mockup.sample.links") };
+    return { site: translate("mockup.sample.site"), links: translate("mockup.sample.links") };
   }
   if (type === "hero") {
     return {
-      title: t("mockup.sample.heroTitle"),
-      subtitle: t("mockup.sample.heroText"),
-      button: t("mockup.sample.cta")
+      title: translate("mockup.sample.heroTitle"),
+      subtitle: translate("mockup.sample.heroText"),
+      button: translate("mockup.sample.cta")
     };
   }
   if (type === "heading") {
-    return { text: t("mockup.sample.heading") };
+    return { text: translate("mockup.sample.heading") };
   }
   if (type === "text") {
-    return { text: t("mockup.sample.text") };
+    return { text: translate("mockup.sample.text") };
   }
   if (type === "image") {
-    return { description: t("mockup.sample.imageDescription") };
+    return { description: translate("mockup.sample.imageDescription") };
   }
   if (type === "gallery") {
     return {
-      title: t("mockup.sample.galleryTitle"),
-      description: t("mockup.sample.galleryDescription")
+      title: translate("mockup.sample.galleryTitle"),
+      description: translate("mockup.sample.galleryDescription")
     };
   }
   if (type === "button") {
-    return { text: t("mockup.sample.cta") };
+    return { text: translate("mockup.sample.cta") };
   }
   if (type === "card") {
-    return { title: t("mockup.sample.cardTitle"), text: t("mockup.sample.cardText") };
+    return { title: translate("mockup.sample.cardTitle"), text: translate("mockup.sample.cardText") };
   }
   if (type === "form") {
-    return { title: t("mockup.sample.formTitle"), button: t("mockup.sample.cta") };
+    return { title: translate("mockup.sample.formTitle"), button: translate("mockup.sample.cta") };
   }
-  return { text: t("mockup.sample.footer") };
+  return { text: translate("mockup.sample.footer") };
 }
 
 export function createMockupBlock(type, breakpoint, overrides = {}) {
@@ -224,6 +230,7 @@ function normalizeBlock(raw, breakpoint) {
     ...raw,
     id: String(raw.id || newId()),
     type: raw.type,
+    manual: raw.manual === true,
     x: Number.isFinite(Number(raw.x)) ? Number(raw.x) : 0,
     y: Number.isFinite(Number(raw.y)) ? Number(raw.y) : 0,
     w: Number.isFinite(Number(raw.w)) ? Number(raw.w) : defaultWidth,
@@ -243,18 +250,537 @@ function normalizeBlock(raw, breakpoint) {
   return block;
 }
 
+
+/* ---------- Shared content and responsive layouts ---------- */
+
+function copyMockupContent(target, source) {
+  for (const key of MOCKUP_SHARED_FIELDS) {
+    target[key] = source[key];
+  }
+}
+
+function mockupContentSignature(block) {
+  return MOCKUP_TEXT_FIELDS.map((key) => String(block[key] ?? "")).join("\u0001");
+}
+
+function defaultContentForLanguage(type, language) {
+  return defaultContent(type, (key) => tInLanguage(key, language));
+}
+
+function isDefaultTextBlock(block) {
+  if (!block || !MOCKUP_BLOCK_TYPES.includes(block.type)) {
+    return false;
+  }
+  const languages = new Set(SUPPORTED_LANGUAGES);
+  for (const language of languages) {
+    const reference = defaultContentForLanguage(block.type, language);
+    const keys = Object.keys(reference).filter((key) => MOCKUP_TEXT_FIELDS.includes(key));
+    if (
+      keys.length > 0 &&
+      keys.every((key) => String(block[key] ?? "") === String(reference[key] ?? ""))
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function readingOrder(blocks) {
+  return [...blocks].sort((a, b) => a.y - b.y || a.x - b.x);
+}
+
+/** Groups desktop blocks that start on the same visual line (8 px tolerance). */
+function rowGroups(blocks) {
+  const rows = [];
+  for (const block of readingOrder(blocks)) {
+    let row = rows.find((candidate) => Math.abs(candidate.y - block.y) <= GRID);
+    if (!row) {
+      row = { y: block.y, blocks: [] };
+      rows.push(row);
+    }
+    row.blocks.push(block);
+  }
+  for (const row of rows) {
+    row.blocks.sort((a, b) => a.x - b.x || a.y - b.y);
+  }
+  rows.sort((a, b) => a.y - b.y);
+  return rows;
+}
+
+function bottomOf(blocks) {
+  return blocks.reduce((maximum, block) => Math.max(maximum, block.y + block.h), 0);
+}
+
+let measurementCanvas = null;
+
+function fallbackLines(text, maxWidth, size, weight = 400) {
+  const factor = weight >= 600 ? 0.62 : 0.55;
+  const characterWidth = Math.max(1, size * factor);
+  const lines = [];
+  for (const paragraph of String(text ?? "").split("\n")) {
+    const words = paragraph.split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      lines.push("");
+      continue;
+    }
+    let line = "";
+    for (const word of words) {
+      const candidate = line ? `${line} ${word}` : word;
+      if (candidate.length * characterWidth <= maxWidth) {
+        line = candidate;
+        continue;
+      }
+      if (line) {
+        lines.push(line);
+        line = "";
+      }
+      if (word.length * characterWidth <= maxWidth) {
+        line = word;
+        continue;
+      }
+      let rest = word;
+      const chunkSize = Math.max(1, Math.floor(maxWidth / characterWidth));
+      while (rest.length > 0) {
+        lines.push(rest.slice(0, chunkSize));
+        rest = rest.slice(chunkSize);
+      }
+    }
+    if (line) {
+      lines.push(line);
+    }
+  }
+  return lines.length > 0 ? lines : [""];
+}
+
+function measureBlockLines(text, maxWidth, size, weight = 400) {
+  const width = Math.max(1, Number(maxWidth) || 1);
+  if (typeof document !== "undefined") {
+    try {
+      if (!measurementCanvas) {
+        measurementCanvas = document.createElement("canvas");
+      }
+      const ctx = measurementCanvas.getContext?.("2d") ?? null;
+      if (ctx) {
+        setFont(ctx, size, weight);
+        return wrapLines(ctx, text, width);
+      }
+    } catch {
+      // jsdom or a browser without a 2D context: use the deterministic estimate.
+    }
+  }
+  return fallbackLines(text, width, size, weight);
+}
+
+/** Height required by the text renderer for a block at this width. */
+function requiredBlockHeight(block, width) {
+  const w = Math.max(MIN_WIDTH, Number(width) || MIN_WIDTH);
+  const type = block.type;
+  if (type === "heading") {
+    const padding = clamp(w * 0.03, 16, 30);
+    const size = clamp(w * 0.045, 22, 32);
+    const lineHeight = size * 1.2;
+    const lines = measureBlockLines(block.text, w - padding * 2, size, 700).length;
+    return Math.ceil(padding * 2 + lines * lineHeight);
+  }
+  if (type === "text") {
+    const padding = clamp(w * 0.03, 16, 30);
+    const size = clamp(w * 0.022, 14, 18);
+    const lineHeight = size * 1.55;
+    const lines = measureBlockLines(block.text, w - padding * 2, size, 400).length;
+    return Math.ceil(padding * 2 + lines * lineHeight);
+  }
+  if (type === "hero") {
+    const padding = clamp(w * 0.035, 20, 44);
+    const titleSize = clamp(w * 0.033, 24, 42);
+    const subtitleSize = clamp(w * 0.015, 14, 18);
+    const titleLines = measureBlockLines(block.title, w - padding * 2, titleSize, 700).length;
+    const subtitleLines = measureBlockLines(block.subtitle, w - padding * 2, subtitleSize, 400).length;
+    return Math.ceil(
+      padding * 2 +
+        titleLines * titleSize * 1.18 +
+        10 +
+        subtitleLines * subtitleSize * 1.45 +
+        (block.button ? 10 + 52 : 0)
+    );
+  }
+  if (type === "image") {
+    if (!block.description) {
+      return 0;
+    }
+    const padding = clamp(w * 0.04, 18, 34);
+    const size = clamp(w * 0.018, 11, 14);
+    const lines = measureBlockLines(block.description, w - padding * 2, size, 400).length;
+    return Math.ceil(28 + 36 * (lines - 1) + size + padding * 2 + 16);
+  }
+  if (type === "gallery") {
+    const padding = clamp(w * 0.03, 16, 30);
+    const titleSize = clamp(w * 0.025, 16, 24);
+    const descriptionSize = clamp(w * 0.018, 11, 14);
+    const titleLines = block.title
+      ? measureBlockLines(block.title, w - padding * 2, titleSize, 700).length
+      : 0;
+    const descriptionLines = block.description
+      ? measureBlockLines(block.description, w - padding * 2, descriptionSize, 400).length
+      : 0;
+    return Math.ceil(
+      padding * 2 +
+        (titleLines ? titleLines * titleSize * 1.3 + 8 : 0) +
+        80 +
+        (descriptionLines ? descriptionLines * descriptionSize * 1.4 + 8 : 0)
+    );
+  }
+  if (type === "card") {
+    const padding = clamp(w * 0.06, 16, 26);
+    const titleSize = clamp(w * 0.055, 18, 24);
+    const textSize = clamp(w * 0.03, 12, 15);
+    const titleLines = measureBlockLines(block.title, w - padding * 2, titleSize, 700).length;
+    const textLines = measureBlockLines(block.text, w - padding * 2, textSize, 400).length;
+    return Math.ceil(padding * 2 + titleLines * titleSize * 1.2 + 8 + textLines * textSize * 1.5);
+  }
+  if (type === "form") {
+    const padding = clamp(w * 0.045, 18, 30);
+    const titleSize = clamp(w * 0.045, 20, 26);
+    const titleLines = measureBlockLines(block.title, w - padding * 2, titleSize, 700).length;
+    return Math.ceil(
+      padding * 2 + titleLines * 30 + 14 + 3 * 36 + 2 * 10 + (block.button ? 44 : 0)
+    );
+  }
+  return 0;
+}
+
+function autoBlockHeight(block, breakpoint, width) {
+  return Math.max(sizeFor(block.type, breakpoint)[1], requiredBlockHeight(block, width));
+}
+
+function placeNewBlock(block, breakpoint, blocks) {
+  const bp = MOCKUP_BREAKPOINTS[breakpoint];
+  if (block.type === "header") {
+    block.x = 0;
+    block.y = 0;
+  } else if (block.type === "footer") {
+    block.x = 0;
+    block.y = Math.max(0, bp.height - block.h - 8);
+  } else {
+    block.y = snap(bottomOf(blocks) + RESPONSIVE_GAP);
+  }
+  block.w = clamp(block.w, MIN_WIDTH, bp.width);
+  block.h = clamp(block.h, MIN_HEIGHT, MAX_PAGE_HEIGHT);
+  block.x = clamp(snap(block.x), 0, bp.width - block.w);
+  block.y = clamp(snap(block.y), 0, MAX_PAGE_HEIGHT - block.h);
+}
+
+/** Copies the same texts and colours from the active format to all others. */
+export function syncMockupContent(page, sourceBreakpoint = "desktop") {
+  if (!page?.layouts) {
+    return;
+  }
+  const source = page.layouts[sourceBreakpoint] ?? [];
+  const sourceById = new Map(source.map((block) => [block.id, block]));
+  for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+    if (breakpoint === sourceBreakpoint) {
+      continue;
+    }
+    for (const block of page.layouts[breakpoint] ?? []) {
+      const origin = sourceById.get(block.id);
+      if (origin) {
+        copyMockupContent(block, origin);
+      }
+    }
+  }
+}
+
+/**
+ * Recomputes the non-manual blocks of one derived format from the desktop
+ * layout. A manual block keeps its x/y/w; its height still grows when its text
+ * needs more room.
+ */
+export function autoLayoutMockupPage(page, breakpoint) {
+  if (!page?.layouts || breakpoint === "desktop") {
+    return;
+  }
+  const bp = MOCKUP_BREAKPOINTS[breakpoint];
+  const desktop = page.layouts.desktop ?? [];
+  const target = page.layouts[breakpoint] ?? [];
+  if (target.length === 0 || desktop.length === 0) {
+    return;
+  }
+  const targetById = new Map(target.map((block) => [block.id, block]));
+  const contentWidth = bp.width - 2 * RESPONSIVE_MARGIN;
+  const geometry = new Map();
+  const header = desktop.find((block) => block.type === "header");
+  const footer = desktop.find((block) => block.type === "footer");
+  const headerHeight = header ? sizeFor("header", breakpoint)[1] : 0;
+  const footerHeight = footer ? sizeFor("footer", breakpoint)[1] : 0;
+  let cursor = header ? headerHeight + RESPONSIVE_GAP : RESPONSIVE_GAP;
+  const rows = rowGroups(desktop.filter((block) => block.type !== "header" && block.type !== "footer"));
+  const place = (block, width, x, y) => {
+    const targetBlock = targetById.get(block.id) ?? block;
+    geometry.set(block.id, { x, y, w: width, h: autoBlockHeight(targetBlock, breakpoint, width) });
+  };
+
+  if (breakpoint === "mobile") {
+    for (const row of rows) {
+      for (const block of row.blocks) {
+        place(block, contentWidth, RESPONSIVE_MARGIN, cursor);
+        cursor += geometry.get(block.id).h + RESPONSIVE_GAP;
+      }
+    }
+  } else {
+    for (const row of rows) {
+      const blocks = row.blocks;
+      let preserve = blocks.length > 1;
+      const minX = Math.min(...blocks.map((block) => block.x));
+      const maxX = Math.max(...blocks.map((block) => block.x + block.w));
+      const naturalWidth = maxX - minX;
+      const factor = naturalWidth > 0 ? contentWidth / naturalWidth : 1;
+      if (preserve) {
+        preserve = blocks.every((block) => block.w * factor >= MIN_ROW_BLOCK_WIDTH);
+      }
+      if (preserve) {
+        let rowHeight = 0;
+        for (const block of blocks) {
+          const width = block.w * factor;
+          const x = RESPONSIVE_MARGIN + (block.x - minX) * factor;
+          place(block, width, x, cursor);
+          rowHeight = Math.max(rowHeight, geometry.get(block.id).h);
+        }
+        cursor += rowHeight + RESPONSIVE_GAP;
+      } else {
+        for (const block of blocks) {
+          place(block, contentWidth, RESPONSIVE_MARGIN, cursor);
+          cursor += geometry.get(block.id).h + RESPONSIVE_GAP;
+        }
+      }
+    }
+  }
+
+  const contentBottom = cursor - RESPONSIVE_GAP;
+  if (header) {
+    geometry.set(header.id, { x: 0, y: 0, w: bp.width, h: headerHeight });
+  }
+  if (footer) {
+    geometry.set(footer.id, {
+      x: 0,
+      y: Math.max(bp.height - footerHeight - 8, contentBottom + RESPONSIVE_GAP),
+      w: bp.width,
+      h: footerHeight
+    });
+  }
+
+  for (const block of target) {
+    if (block.manual === true) {
+      const needed = requiredBlockHeight(block, block.w);
+      if (needed > block.h) {
+        block.h = clamp(needed, MIN_HEIGHT, MAX_PAGE_HEIGHT);
+      }
+      continue;
+    }
+    const next = geometry.get(block.id);
+    if (next) {
+      block.x = next.x;
+      block.y = next.y;
+      block.w = next.w;
+      block.h = next.h;
+    }
+  }
+}
+
+function ensureSharedV2Page(page) {
+  const layouts = page.layouts;
+  const ids = [];
+  for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+    for (const block of layouts[breakpoint]) {
+      if (!ids.includes(block.id)) {
+        ids.push(block.id);
+      }
+    }
+  }
+  for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+    const existing = new Map(layouts[breakpoint].map((block) => [block.id, block]));
+    for (const id of ids) {
+      if (existing.has(id)) {
+        continue;
+      }
+      const source =
+        layouts.desktop.find((block) => block.id === id) ??
+        layouts.tablet.find((block) => block.id === id) ??
+        layouts.mobile.find((block) => block.id === id);
+      if (!source) {
+        continue;
+      }
+      const block = createMockupBlock(source.type, breakpoint, {
+        id,
+        manual: breakpoint !== "desktop"
+      });
+      copyMockupContent(block, source);
+      placeNewBlock(block, breakpoint, layouts[breakpoint]);
+      layouts[breakpoint].push(block);
+      existing.set(id, block);
+    }
+  }
+  syncMockupContent(page, "desktop");
+}
+
+function pairOldBlocks(baseBlocks, candidateBlocks) {
+  const pairs = new Map();
+  const byType = new Map();
+  for (const block of candidateBlocks) {
+    if (!byType.has(block.type)) {
+      byType.set(block.type, []);
+    }
+    byType.get(block.type).push(block);
+  }
+  for (const block of readingOrder(baseBlocks)) {
+    const candidates = byType.get(block.type) ?? [];
+    const unused = candidates.filter((candidate) => ![...pairs.values()].includes(candidate));
+    const match = unused.find((candidate) => candidate.id === block.id) ?? unused[0];
+    if (match) {
+      pairs.set(block, match);
+    }
+  }
+  return pairs;
+}
+
+function chooseOldContent(slot) {
+  const { desktop, tablet, mobile } = slot;
+  if (desktop) {
+    if (isDefaultTextBlock(desktop)) {
+      const modified = [mobile, tablet].find((block) => block && !isDefaultTextBlock(block));
+      if (modified) {
+        return modified;
+      }
+    }
+    return desktop;
+  }
+  if (tablet) {
+    if (isDefaultTextBlock(tablet) && mobile && !isDefaultTextBlock(mobile)) {
+      return mobile;
+    }
+    return tablet;
+  }
+  return mobile;
+}
+
+function migrateV1Page(page) {
+  const desktop = page.layouts.desktop;
+  const tablet = page.layouts.tablet;
+  const mobile = page.layouts.mobile;
+  const desktopToTablet = pairOldBlocks(desktop, tablet);
+  const desktopToMobile = pairOldBlocks(desktop, mobile);
+  const usedTablet = new Set(desktopToTablet.values());
+  const usedMobile = new Set(desktopToMobile.values());
+  const extraTablet = tablet.filter((block) => !usedTablet.has(block));
+  const extraMobile = mobile.filter((block) => !usedMobile.has(block));
+  const tabletToMobile = pairOldBlocks(extraTablet, extraMobile);
+  const usedExtraMobile = new Set(tabletToMobile.values());
+  const slots = [];
+  for (const block of desktop) {
+    slots.push({
+      desktop: block,
+      tablet: desktopToTablet.get(block) ?? null,
+      mobile: desktopToMobile.get(block) ?? null
+    });
+  }
+  for (const block of extraTablet) {
+    slots.push({ desktop: null, tablet: block, mobile: tabletToMobile.get(block) ?? null });
+  }
+  for (const block of extraMobile) {
+    if (!usedExtraMobile.has(block)) {
+      slots.push({ desktop: null, tablet: null, mobile: block });
+    }
+  }
+  const blockToSlot = new Map();
+  for (const slot of slots) {
+    for (const block of [slot.desktop, slot.tablet, slot.mobile]) {
+      if (block) {
+        blockToSlot.set(block, slot);
+      }
+    }
+  }
+  const usedIds = new Set();
+  const slotById = new Map();
+  for (const slot of slots) {
+    let id = slot.desktop?.id ?? slot.tablet?.id ?? slot.mobile?.id ?? newId();
+    if (usedIds.has(id)) {
+      id = newId();
+    }
+    usedIds.add(id);
+    slot.id = id;
+    slotById.set(id, slot);
+  }
+  for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+    const original = page.layouts[breakpoint];
+    const next = [];
+    const bySlot = new Map();
+    for (const block of original) {
+      const slot = blockToSlot.get(block);
+      if (!slot || bySlot.has(slot)) {
+        continue;
+      }
+      const source = chooseOldContent(slot);
+      block.id = slot.id;
+      copyMockupContent(block, source);
+      block.manual = breakpoint !== "desktop";
+      bySlot.set(slot, block);
+      next.push(block);
+    }
+    for (const slot of slots) {
+      if (bySlot.has(slot)) {
+        continue;
+      }
+      const source = chooseOldContent(slot);
+      const block = createMockupBlock(source.type, breakpoint, {
+        id: slot.id,
+        manual: breakpoint !== "desktop"
+      });
+      copyMockupContent(block, source);
+      placeNewBlock(block, breakpoint, next);
+      next.push(block);
+    }
+    page.layouts[breakpoint] = next;
+  }
+}
+
+export function addMockupBlock(page, type, activeBreakpoint) {
+  const breakpoint = MOCKUP_BREAKPOINT_IDS.includes(activeBreakpoint) ? activeBreakpoint : "desktop";
+  const id = newId();
+  const blocks = {};
+  for (const target of MOCKUP_BREAKPOINT_IDS) {
+    const block = createMockupBlock(type, target, { id });
+    if (target !== "desktop") {
+      block.manual = breakpoint !== "desktop";
+    }
+    blocks[target] = block;
+  }
+  for (const target of MOCKUP_BREAKPOINT_IDS) {
+    copyMockupContent(blocks[target], blocks.desktop);
+    placeNewBlock(blocks[target], target, page.layouts[target]);
+    page.layouts[target].push(blocks[target]);
+  }
+  autoLayoutMockupPage(page, "tablet");
+  autoLayoutMockupPage(page, "mobile");
+  return blocks[breakpoint];
+}
+
+export function deleteMockupBlock(page, id) {
+  for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+    page.layouts[breakpoint] = page.layouts[breakpoint].filter((block) => block.id !== id);
+  }
+}
+
 export function normalizeMockup(value) {
   const fresh = emptyMockup();
   if (!value || typeof value !== "object" || !Array.isArray(value.pages) || value.pages.length === 0) {
     return fresh;
   }
 
+  const isCurrentFormat = Number(value.version) === MOCKUP_VERSION;
   const pages = value.pages
     .filter((page) => page && typeof page === "object")
     .map((page, index) => {
       const id = String(page.id || newId("page"));
       const layouts = page.layouts && typeof page.layouts === "object" ? page.layouts : {};
-      return {
+      const normalized = {
         id,
         name: typeof page.name === "string" && page.name.trim() ? page.name.trim() : pageName(index + 1),
         layouts: {
@@ -269,6 +795,14 @@ export function normalizeMockup(value) {
             .filter(Boolean)
         }
       };
+      if (isCurrentFormat) {
+        ensureSharedV2Page(normalized);
+      } else {
+        migrateV1Page(normalized);
+      }
+      autoLayoutMockupPage(normalized, "tablet");
+      autoLayoutMockupPage(normalized, "mobile");
+      return normalized;
     });
 
   if (pages.length === 0) {
@@ -294,7 +828,7 @@ export function normalizeMockup(value) {
         : "fit";
 
   return {
-    version: 1,
+    version: MOCKUP_VERSION,
     template: TEMPLATE_IDS.includes(value.template) ? value.template : "blank",
     activePageId: pages.some((page) => page.id === value.activePageId) ? value.activePageId : pages[0].id,
     activeBreakpoint,
@@ -421,12 +955,23 @@ export function createTemplateMockup(templateId) {
       : model.template === "shop"
         ? shopTemplate
         : showcaseTemplate;
+  const desktop = generator("desktop");
   model.pages[0].layouts = {
-    desktop: generator("desktop"),
-    tablet: generator("tablet"),
-    mobile: generator("mobile")
+    desktop,
+    tablet: desktop.map((block) => {
+      const derived = createMockupBlock(block.type, "tablet", { id: block.id });
+      copyMockupContent(derived, block);
+      return derived;
+    }),
+    mobile: desktop.map((block) => {
+      const derived = createMockupBlock(block.type, "mobile", { id: block.id });
+      copyMockupContent(derived, block);
+      return derived;
+    })
   };
-  return model;
+  autoLayoutMockupPage(model.pages[0], "tablet");
+  autoLayoutMockupPage(model.pages[0], "mobile");
+  return normalizeMockup(model);
 }
 
 /* ---------- Colour and text helpers ---------- */
@@ -590,7 +1135,7 @@ function drawHeader(ctx, block) {
   ctx.fillText(block.links || "", block.x + block.w - padding, block.y + block.h / 2);
 }
 
-function drawHero(ctx, block) {
+function drawHero(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   ctx.fillRect(block.x, block.y, block.w, block.h);
   const padding = clamp(block.w * 0.035, 20, 44);
@@ -601,7 +1146,8 @@ function drawHero(ctx, block) {
   ctx.textBaseline = "top";
   ctx.fillStyle = block.fg;
   setFont(ctx, titleSize, 700);
-  const titleLines = wrapLines(ctx, block.title || "", block.w - padding * 2).slice(0, 2);
+  const allTitleLines = wrapLines(ctx, block.title || "", block.w - padding * 2);
+  const titleLines = fullText ? allTitleLines : allTitleLines.slice(0, 2);
   const titleLineHeight = titleSize * 1.18;
   titleLines.forEach((line, index) => {
     ctx.fillText(line, block.x + padding, block.y + padding + index * titleLineHeight);
@@ -619,7 +1165,7 @@ function drawHero(ctx, block) {
     cursor,
     block.w - padding * 2,
     subtitleLineHeight,
-    Math.min(3, subtitleLines)
+    fullText ? 99 : Math.min(3, subtitleLines)
   );
   if (block.button) {
     setFont(ctx, clamp(block.w * 0.012, 13, 16), 600);
@@ -636,7 +1182,7 @@ function drawHero(ctx, block) {
   }
 }
 
-function drawHeading(ctx, block) {
+function drawHeading(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   ctx.fillRect(block.x, block.y, block.w, block.h);
   const padding = clamp(block.w * 0.03, 16, 30);
@@ -654,11 +1200,11 @@ function drawHeading(ctx, block) {
     block.y + padding,
     block.w - padding * 2,
     lineHeight,
-    Math.min(2, maxLines)
+    fullText ? 99 : Math.min(2, maxLines)
   );
 }
 
-function drawText(ctx, block) {
+function drawText(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   ctx.fillRect(block.x, block.y, block.w, block.h);
   const padding = clamp(block.w * 0.03, 16, 30);
@@ -676,11 +1222,11 @@ function drawText(ctx, block) {
     block.y + padding,
     block.w - padding * 2,
     lineHeight,
-    Math.min(6, maxLines)
+    fullText ? 99 : Math.min(6, maxLines)
   );
 }
 
-function drawImage(ctx, block) {
+function drawImage(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   ctx.fillRect(block.x, block.y, block.w, block.h);
   const padding = clamp(block.w * 0.04, 18, 34);
@@ -697,14 +1243,15 @@ function drawImage(ctx, block) {
   ctx.fillText(t("mockup.imagePlaceholder"), block.x + block.w / 2, block.y + block.h / 2 - 10);
   if (block.description) {
     setFont(ctx, clamp(block.w * 0.018, 11, 14), 400);
-    const lines = wrapLines(ctx, block.description, block.w - padding * 2).slice(0, 3);
+    const allLines = wrapLines(ctx, block.description, block.w - padding * 2);
+    const lines = fullText ? allLines : allLines.slice(0, 3);
     lines.forEach((line, index) => {
       ctx.fillText(line, block.x + block.w / 2, block.y + block.h / 2 + 14 + index * 18);
     });
   }
 }
 
-function drawGallery(ctx, block) {
+function drawGallery(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   ctx.fillRect(block.x, block.y, block.w, block.h);
   const padding = clamp(block.w * 0.03, 16, 30);
@@ -715,11 +1262,22 @@ function drawGallery(ctx, block) {
   ctx.textBaseline = "top";
   let cursor = block.y + padding;
   if (block.title) {
+    const titleLines = wrapLines(ctx, block.title, block.w - padding * 2);
+    const visible = fullText ? titleLines : titleLines.slice(0, 1);
     setFont(ctx, titleSize, 700);
-    ctx.fillText(wrapLines(ctx, block.title, block.w - padding * 2)[0] ?? "", block.x + padding, cursor);
-    cursor += titleSize * 1.3 + 8;
+    visible.forEach((line, index) => {
+      ctx.fillText(line, block.x + padding, cursor + index * titleSize * 1.3);
+    });
+    cursor += visible.length * titleSize * 1.3 + 8;
   }
-  const descriptionHeight = block.description ? descriptionSize * 1.4 + 8 : 0;
+  const descriptionLines = block.description
+    ? wrapLines(ctx, block.description, block.w - padding * 2)
+    : [];
+  const visibleDescription = fullText ? descriptionLines : descriptionLines.slice(0, 1);
+  const descriptionLineHeight = descriptionSize * 1.4;
+  const descriptionHeight = visibleDescription.length
+    ? visibleDescription.length * descriptionLineHeight + 8
+    : 0;
   const gap = clamp(block.w * 0.015, 8, 16);
   const cellWidth = (block.w - padding * 2 - gap * 2) / 3;
   const cellHeight = Math.max(30, block.y + block.h - padding - descriptionHeight - cursor);
@@ -737,16 +1295,15 @@ function drawGallery(ctx, block) {
     setFont(ctx, clamp(cellWidth * 0.15, 11, 16), 600);
     ctx.fillText(t("mockup.imagePlaceholder"), x + cellWidth / 2, cursor + cellHeight / 2);
   }
-  if (block.description) {
+  if (visibleDescription.length > 0) {
     ctx.fillStyle = withAlpha(block.fg, 0.8);
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     setFont(ctx, descriptionSize, 400);
-    ctx.fillText(
-      wrapLines(ctx, block.description, block.w - padding * 2)[0] ?? "",
-      block.x + padding,
-      block.y + block.h - padding - descriptionSize
-    );
+    const top = block.y + block.h - padding - visibleDescription.length * descriptionLineHeight;
+    visibleDescription.forEach((line, index) => {
+      ctx.fillText(line, block.x + padding, top + index * descriptionLineHeight);
+    });
   }
 }
 
@@ -761,7 +1318,7 @@ function drawButton(ctx, block) {
   ctx.fillText(block.text || "", block.x + block.w / 2, block.y + block.h / 2);
 }
 
-function drawCard(ctx, block) {
+function drawCard(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   roundedRect(ctx, block.x, block.y, block.w, block.h, 10);
   ctx.fill();
@@ -778,7 +1335,8 @@ function drawCard(ctx, block) {
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   setFont(ctx, titleSize, 700);
-  const titleLines = wrapLines(ctx, block.title || "", block.w - padding * 2).slice(0, 2);
+  const allTitleLines = wrapLines(ctx, block.title || "", block.w - padding * 2);
+  const titleLines = fullText ? allTitleLines : allTitleLines.slice(0, 2);
   titleLines.forEach((line, index) => {
     ctx.fillText(line, block.x + padding, block.y + padding + index * titleLineHeight);
   });
@@ -793,11 +1351,11 @@ function drawCard(ctx, block) {
     cursor,
     block.w - padding * 2,
     textLineHeight,
-    Math.min(4, maxLines)
+    fullText ? 99 : Math.min(4, maxLines)
   );
 }
 
-function drawForm(ctx, block) {
+function drawForm(ctx, block, fullText = false) {
   ctx.fillStyle = block.bg;
   roundedRect(ctx, block.x, block.y, block.w, block.h, 10);
   ctx.fill();
@@ -806,7 +1364,15 @@ function drawForm(ctx, block) {
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
   setFont(ctx, clamp(block.w * 0.045, 20, 26), 700);
-  let cursor = drawWrapped(ctx, block.title || "", block.x + padding, block.y + padding, block.w - padding * 2, 30, 2);
+  let cursor = drawWrapped(
+    ctx,
+    block.title || "",
+    block.x + padding,
+    block.y + padding,
+    block.w - padding * 2,
+    30,
+    fullText ? 99 : 2
+  );
   cursor += 14;
   const fieldHeight = 36;
   const labels = [t("mockup.formName"), t("mockup.formEmail"), t("mockup.formMessage")];
@@ -843,17 +1409,17 @@ function drawFooter(ctx, block) {
   ctx.fillText(block.text || "", block.x + block.w / 2, block.y + block.h / 2);
 }
 
-function drawBlock(ctx, block) {
+function drawBlock(ctx, block, fullText = false) {
   ctx.save();
   if (block.type === "header") drawHeader(ctx, block);
-  else if (block.type === "hero") drawHero(ctx, block);
-  else if (block.type === "heading") drawHeading(ctx, block);
-  else if (block.type === "text") drawText(ctx, block);
-  else if (block.type === "image") drawImage(ctx, block);
-  else if (block.type === "gallery") drawGallery(ctx, block);
+  else if (block.type === "hero") drawHero(ctx, block, fullText);
+  else if (block.type === "heading") drawHeading(ctx, block, fullText);
+  else if (block.type === "text") drawText(ctx, block, fullText);
+  else if (block.type === "image") drawImage(ctx, block, fullText);
+  else if (block.type === "gallery") drawGallery(ctx, block, fullText);
   else if (block.type === "button") drawButton(ctx, block);
-  else if (block.type === "card") drawCard(ctx, block);
-  else if (block.type === "form") drawForm(ctx, block);
+  else if (block.type === "card") drawCard(ctx, block, fullText);
+  else if (block.type === "form") drawForm(ctx, block, fullText);
   else if (block.type === "footer") drawFooter(ctx, block);
   ctx.restore();
 }
@@ -922,42 +1488,48 @@ export function renderMockupPage(page, breakpoint, scale = PDF_SCALE) {
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(0, 0, bp.width, height);
   for (const block of page.layouts?.[breakpoint] ?? []) {
-    drawBlock(ctx, block);
+    drawBlock(ctx, block, breakpoint !== "desktop");
   }
   return canvas;
 }
 
-export function mockupPdfImages(mockup) {
-  if (!hasMockupContent(mockup)) {
+/**
+ * The PDF keeps every page at the desktop breakpoint plus the home page in its
+ * mobile adaptation. Tablets are intentionally left out of the document.
+ */
+export function mockupPdfViews(mockup) {
+  const model = normalizeMockup(mockup);
+  const hasContent = model.pages.some((page) =>
+    MOCKUP_BREAKPOINT_IDS.some((breakpoint) => page.layouts[breakpoint].length > 0)
+  );
+  if (!hasContent) {
     return [];
   }
-  const model = normalizeMockup(mockup);
-  const images = [];
-  for (const page of model.pages) {
-    const canvas = renderMockupPage(page, "desktop", PDF_SCALE);
-    images.push({
-      dataUrl: canvas.toDataURL("image/png"),
-      width: canvas.width,
-      height: canvas.height,
-      caption: t("mockup.pdfCaption", {
-        page: page.name,
-        view: t("mockup.breakpoint.desktop")
-      }),
-      maxWidthRatio: 1
-    });
-  }
+  const views = model.pages.map((page) => ({
+    page,
+    breakpoint: "desktop",
+    maxWidthRatio: 1
+  }));
   const home = model.pages[0];
   if (home) {
-    const canvas = renderMockupPage(home, "mobile", PDF_SCALE);
+    views.push({ page: home, breakpoint: "mobile", maxWidthRatio: 0.45 });
+  }
+  return views;
+}
+
+export function mockupPdfImages(mockup) {
+  const images = [];
+  for (const view of mockupPdfViews(mockup)) {
+    const canvas = renderMockupPage(view.page, view.breakpoint, PDF_SCALE);
     images.push({
       dataUrl: canvas.toDataURL("image/png"),
       width: canvas.width,
       height: canvas.height,
       caption: t("mockup.pdfCaption", {
-        page: home.name,
-        view: t("mockup.breakpoint.mobile")
+        page: view.page.name,
+        view: t(`mockup.breakpoint.${view.breakpoint}`)
       }),
-      maxWidthRatio: 0.45
+      maxWidthRatio: view.maxWidthRatio
     });
   }
   return images;
@@ -1086,6 +1658,12 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function commit() {
+    const page = currentPage();
+    if (page) {
+      syncMockupContent(page, model.activeBreakpoint);
+      autoLayoutMockupPage(page, "tablet");
+      autoLayoutMockupPage(page, "mobile");
+    }
     onChange(structuredClone(model));
   }
 
@@ -1176,6 +1754,23 @@ export function createMockupEditor({ value, onChange }) {
     zoomSelect
   ]);
 
+  const reflowButton = el("button", {
+    class: "button button--ghost button--small mockup-reflow",
+    type: "button",
+    text: t("mockup.reflow")
+  });
+  reflowButton.addEventListener("click", () => {
+    if (model.activeBreakpoint === "desktop") {
+      return;
+    }
+    const page = currentPage();
+    for (const block of page.layouts[model.activeBreakpoint]) {
+      delete block.manual;
+    }
+    commit();
+    renderAll();
+  });
+
   const fullscreenButton = el("button", {
     class: "button button--ghost button--small",
     type: "button",
@@ -1198,6 +1793,7 @@ export function createMockupEditor({ value, onChange }) {
     breakpointGroup,
     widthValue,
     zoomLabel,
+    reflowButton,
     addPageButton,
     fullscreenButton,
     inspectorToggle
@@ -1444,14 +2040,7 @@ export function createMockupEditor({ value, onChange }) {
   }
 
   function addBlock(type) {
-    const block = createMockupBlock(type, model.activeBreakpoint);
-    if (type !== "header" && type !== "footer") {
-      const blocks = currentBlocks();
-      const bottom = blocks.reduce((maximum, item) => Math.max(maximum, item.y + item.h), 0);
-      block.y = snap(bottom + 24);
-    }
-    clampBlock(block);
-    currentBlocks().push(block);
+    const block = addMockupBlock(currentPage(), type, model.activeBreakpoint);
     selectedId = block.id;
     openInspectorOnNarrow();
     commit();
@@ -1587,6 +2176,7 @@ export function createMockupEditor({ value, onChange }) {
       });
       breakpointGroup.append(button);
     }
+    reflowButton.disabled = model.activeBreakpoint === "desktop";
   }
 
   function paintPageBackground(ctx, width, height) {
@@ -1620,12 +2210,12 @@ export function createMockupEditor({ value, onChange }) {
     lowerCtx.setTransform(currentRenderScale, 0, 0, currentRenderScale, 0, 0);
     paintPageBackground(lowerCtx, bp.width, pageHeightValue);
     for (let item = 0; item < index; item += 1) {
-      drawBlock(lowerCtx, blocks[item]);
+      drawBlock(lowerCtx, blocks[item], model.activeBreakpoint !== "desktop");
     }
 
     upperCtx.setTransform(currentRenderScale, 0, 0, currentRenderScale, 0, 0);
     for (let item = index + 1; item < blocks.length; item += 1) {
-      drawBlock(upperCtx, blocks[item]);
+      drawBlock(upperCtx, blocks[item], model.activeBreakpoint !== "desktop");
     }
 
     dragCache = {
@@ -1671,7 +2261,7 @@ export function createMockupEditor({ value, onChange }) {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(cache.lower, 0, 0);
     ctx.setTransform(cache.scale, 0, 0, cache.scale, 0, 0);
-    drawBlock(ctx, drag.block);
+    drawBlock(ctx, drag.block, model.activeBreakpoint !== "desktop");
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.drawImage(cache.upper, 0, 0);
     ctx.setTransform(cache.scale, 0, 0, cache.scale, 0, 0);
@@ -1772,7 +2362,7 @@ export function createMockupEditor({ value, onChange }) {
     ctx.clearRect(0, 0, bp.width, pageHeightValue);
     paintPageBackground(ctx, bp.width, pageHeightValue);
     for (const block of currentBlocks()) {
-      drawBlock(ctx, block);
+      drawBlock(ctx, block, model.activeBreakpoint !== "desktop");
     }
     const selected = selectedBlock();
     if (selected) {
@@ -1792,6 +2382,7 @@ export function createMockupEditor({ value, onChange }) {
       block[property] = control.value;
       commit();
       renderCanvas();
+      updatePositionInputs();
     });
     parent.append(
       el("div", { class: "mockup-field" }, [
@@ -1992,12 +2583,16 @@ export function createMockupEditor({ value, onChange }) {
           return;
         }
         block[property] = numeric;
+        if (model.activeBreakpoint !== "desktop") {
+          block.manual = true;
+        }
         clampBlock(block);
         if (Number(input.value) !== block[property]) {
           input.value = String(block[property]);
         }
         commit();
         renderCanvas();
+        updatePositionInputs();
       });
       positionGrid.append(
         el("div", { class: "mockup-field" }, [
@@ -2014,10 +2609,7 @@ export function createMockupEditor({ value, onChange }) {
       text: t("mockup.deleteBlock")
     });
     deleteBlockButton.addEventListener("click", () => {
-      const index = currentBlocks().findIndex((item) => item.id === block.id);
-      if (index >= 0) {
-        currentBlocks().splice(index, 1);
-      }
+      deleteMockupBlock(currentPage(), block.id);
       selectedId = null;
       commit();
       renderAll();
@@ -2440,6 +3032,9 @@ export function createMockupEditor({ value, onChange }) {
     cancelCanvasFrame();
     drag = null;
     dragCache = null;
+    if (finished.moved && model.activeBreakpoint !== "desktop") {
+      finished.block.manual = true;
+    }
     commit();
     renderCanvas();
     renderInspector();
@@ -2518,10 +3113,7 @@ export function createMockupEditor({ value, onChange }) {
       return;
     }
     if (event.key === "Delete" || event.key === "Backspace") {
-      const index = currentBlocks().findIndex((item) => item.id === block.id);
-      if (index >= 0) {
-        currentBlocks().splice(index, 1);
-      }
+      deleteMockupBlock(currentPage(), block.id);
       selectedId = null;
       commit();
       renderAll();
@@ -2540,6 +3132,9 @@ export function createMockupEditor({ value, onChange }) {
       block.y += step;
     } else {
       return;
+    }
+    if (model.activeBreakpoint !== "desktop") {
+      block.manual = true;
     }
     clampBlock(block);
     commit();

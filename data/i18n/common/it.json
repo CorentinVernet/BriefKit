@@ -388,6 +388,7 @@
     "resetAll": "Reimposta tutto",
     "resetConfirm": "Eliminare tutte le pagine e tornare a una pagina iniziale vuota?",
     "canvasLabel": "Tela della maquette",
-    "keyboardHint": "Tastiera: le frecce spostano il blocco selezionato (Maiusc per un passo più grande); Canc o Backspace lo elimina."
+    "keyboardHint": "Tastiera: le frecce spostano il blocco selezionato (Maiusc per un passo più grande); Canc o Backspace lo elimina.",
+    "reflow": "Riadattare automaticamente"
   }
 }

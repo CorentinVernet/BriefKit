@@ -95,12 +95,24 @@ repositories; the ranges stay marked provisional until a professional validates
 them. No price is invented.
 
 The website brief also has an optional **mockup** step: a page editor with
-desktop, tablet and mobile layouts, draggable and resizable blocks, a colour
+desktop, tablet and mobile formats, draggable and resizable blocks, a colour
 wheel per block, a resizable responsive viewport, auto-extending pages, cursor
 feedback, three starting templates, image placeholders and a full-screen 100 %
 preview. It also supports arrow-key movement, Delete/Backspace and a reset to an
-empty home page. The rendered pages are added to the recap and to the PDF. The
-mockup is a plain JSON answer; no image is uploaded. During a block drag, the
+empty home page.
+
+Blocks are shared across the three formats: adding, renaming, colouring or
+deleting a block applies to the same id in Desktop, Tablet and Mobile. Tablet
+and Mobile are derived from Desktop, with 24 px side margins: Mobile stacks
+blocks full width in reading order, Tablet keeps a row when every block stays at
+least 160 px wide, and derived block heights grow with their text. A position
+moved or resized on Tablet or Mobile becomes manual and survives later
+recalculations; "Re-adapt automatically" resets only the current format. Older
+mockups are migrated in place without losing pages or blocks; Desktop content
+wins unless it is still default while a derived format was edited. The PDF keeps
+every page in Desktop and the home page in Mobile.
+
+The mockup is a plain JSON answer; no image is uploaded. During a block drag, the
 static blocks are cached and the canvas is painted at most once per animation
 frame; on a narrow screen, dragging empty space scrolls the preview first, then
 the questionnaire page.

@@ -89,6 +89,18 @@ for (const [key, value] of Object.entries(expectedRoutes)) {
 
 // The PC step split migrates the old "customize" answer paths.
 const { migrateProgress } = await import("../assets/js/migrate.js");
+const {
+  MOCKUP_BREAKPOINT_IDS,
+  createMockupBlock,
+  emptyMockup,
+  createTemplateMockup,
+  normalizeMockup,
+  addMockupBlock,
+  deleteMockupBlock,
+  syncMockupContent,
+  autoLayoutMockupPage,
+  mockupPdfViews
+} = await import("../assets/js/mockup.js");
 const oldPc = {
   schemaVersion: 1,
   answers: {
@@ -121,6 +133,314 @@ for (const [path, value] of Object.entries(expectedPcAnswers)) {
 }
 if (Object.keys(migratedPc.answers).some((path) => path.startsWith("customize."))) {
   report.error("the PC migration left a customize.* answer behind");
+}
+
+
+/* ---------- Shared mockup model ---------- */
+
+const layoutIds = (page, breakpoint) => page.layouts[breakpoint].map((block) => block.id).sort();
+const sharedIds = (page) => layoutIds(page, "desktop").join("|");
+const blockById = (page, breakpoint, id) => page.layouts[breakpoint].find((block) => block.id === id);
+const allLayouts = (page, id) =>
+  MOCKUP_BREAKPOINT_IDS.every((breakpoint) => blockById(page, breakpoint, id));
+
+// An old-format mockup: different ids per format, one tablet-only button, one
+// mobile-only image, a mobile-modified card and a desktop-modified text.
+const oldDesktop = [
+  createMockupBlock("card", "desktop", { id: "desk-card-0", x: 120, y: 300, w: 360, h: 220 }),
+  createMockupBlock("card", "desktop", { id: "desk-card-1", x: 540, y: 300, w: 360, h: 220 }),
+  createMockupBlock("text", "desktop", {
+    id: "desk-text",
+    x: 120,
+    y: 560,
+    w: 600,
+    h: 140,
+    text: "Texte bureau personnalisé"
+  })
+];
+const oldTablet = [
+  createMockupBlock("card", "tablet", { id: "tab-card-0", x: 48, y: 320, w: 210, h: 180 }),
+  createMockupBlock("card", "tablet", { id: "tab-card-1", x: 279, y: 320, w: 210, h: 180 }),
+  createMockupBlock("text", "tablet", {
+    id: "tab-text",
+    x: 48,
+    y: 540,
+    w: 672,
+    h: 140,
+    text: "Texte tablette"
+  }),
+  createMockupBlock("button", "tablet", {
+    id: "tab-button",
+    x: 284,
+    y: 800,
+    w: 200,
+    h: 50,
+    text: "Bouton tablette"
+  })
+];
+const oldMobile = [
+  createMockupBlock("card", "mobile", { id: "mob-card-0", x: 24, y: 300, w: 342, h: 150 }),
+  createMockupBlock("card", "mobile", {
+    id: "mob-card-1",
+    x: 24,
+    y: 470,
+    w: 342,
+    h: 150,
+    title: "Titre mobile modifié",
+    bg: "#FF0000"
+  }),
+  createMockupBlock("text", "mobile", {
+    id: "mob-text",
+    x: 24,
+    y: 640,
+    w: 342,
+    h: 120,
+    text: "Texte mobile"
+  }),
+  createMockupBlock("image", "mobile", {
+    id: "mob-image",
+    x: 24,
+    y: 800,
+    w: 342,
+    h: 160,
+    description: "Image mobile uniquement"
+  })
+];
+const oldMockup = {
+  version: 1,
+  template: "blank",
+  activePageId: "old-page",
+  activeBreakpoint: "desktop",
+  previewWidth: 1440,
+  zoom: "fit",
+  pages: [
+    {
+      id: "old-page",
+      name: "Ancienne maquette",
+      layouts: { desktop: oldDesktop, tablet: oldTablet, mobile: oldMobile }
+    }
+  ]
+};
+const migrated = normalizeMockup(oldMockup);
+const migratedPage = migrated.pages[0];
+if (migrated.version !== 2 || migratedPage.name !== "Ancienne maquette") {
+  report.error("the old mockup did not keep its page data");
+}
+if (new Set(migratedPage.layouts.desktop.map((block) => block.id)).size !== 5) {
+  report.error("the old mockup migration did not produce five shared blocks");
+}
+for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+  if (sharedIds(migratedPage) !== layoutIds(migratedPage, breakpoint).join("|")) {
+    report.error(`the old mockup lost shared ids in ${breakpoint}`);
+  }
+  if (migratedPage.layouts[breakpoint].some((block) => !block.id)) {
+    report.error(`the old mockup has an unnamed block in ${breakpoint}`);
+  }
+}
+if (!allLayouts(migratedPage, "desk-card-1") || !allLayouts(migratedPage, "tab-button") || !allLayouts(migratedPage, "mob-image")) {
+  report.error("a block that existed in only one old format was not shared");
+}
+if (blockById(migratedPage, "desktop", "desk-card-1")?.title !== "Titre mobile modifié" ||
+    blockById(migratedPage, "mobile", "desk-card-1")?.title !== "Titre mobile modifié" ||
+    blockById(migratedPage, "desktop", "desk-card-1")?.bg !== "#FF0000") {
+  report.error("a modified mobile card did not replace the default desktop card");
+}
+if (blockById(migratedPage, "tablet", "desk-text")?.text !== "Texte bureau personnalisé" ||
+    blockById(migratedPage, "mobile", "desk-text")?.text !== "Texte bureau personnalisé") {
+  report.error("a modified desktop text did not win");
+}
+if (blockById(migratedPage, "desktop", "tab-button")?.text !== "Bouton tablette" ||
+    blockById(migratedPage, "mobile", "tab-button")?.text !== "Bouton tablette") {
+  report.error("the tablet-only button lost its text");
+}
+if (blockById(migratedPage, "desktop", "mob-image")?.description !== "Image mobile uniquement" ||
+    blockById(migratedPage, "tablet", "mob-image")?.description !== "Image mobile uniquement") {
+  report.error("the mobile-only image lost its description");
+}
+if (blockById(migratedPage, "tablet", "desk-card-0")?.x !== 48 ||
+    blockById(migratedPage, "tablet", "desk-card-0")?.y !== 320 ||
+    blockById(migratedPage, "mobile", "desk-card-1")?.y !== 470) {
+  report.error("an old tablet/mobile position was lost");
+}
+if (blockById(migratedPage, "tablet", "desk-card-0")?.manual !== true ||
+    blockById(migratedPage, "mobile", "tab-button")?.manual !== true) {
+  report.error("old tablet/mobile blocks were not kept as manual positions");
+}
+const oldDesktopBottom = Math.max(...oldDesktop.map((block) => block.y + block.h));
+if (blockById(migratedPage, "desktop", "tab-button")?.y <= oldDesktopBottom ||
+    blockById(migratedPage, "desktop", "mob-image")?.y <= oldDesktopBottom) {
+  report.error("a block that existed in only one old format was not added at the bottom");
+}
+
+// A new block added from a derived format goes to the bottom of all formats.
+const newPage = emptyMockup().pages[0];
+const firstBlock = addMockupBlock(newPage, "text", "desktop");
+if (!allLayouts(newPage, firstBlock.id)) {
+  report.error("a desktop-added block is missing from a format");
+}
+const beforeSecond = Object.fromEntries(
+  MOCKUP_BREAKPOINT_IDS.map((breakpoint) => [
+    breakpoint,
+    Math.max(0, ...newPage.layouts[breakpoint].map((block) => block.y + block.h))
+  ])
+);
+const secondBlock = addMockupBlock(newPage, "text", "tablet");
+for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+  const added = blockById(newPage, breakpoint, secondBlock.id);
+  if (!added) {
+    report.error(`the tablet-added block is missing from ${breakpoint}`);
+    continue;
+  }
+  if (added.y < beforeSecond[breakpoint]) {
+    report.error(`the tablet-added block was not placed at the bottom of ${breakpoint}`);
+  }
+}
+if (blockById(newPage, "tablet", secondBlock.id)?.manual !== true ||
+    blockById(newPage, "mobile", secondBlock.id)?.manual !== true ||
+    blockById(newPage, "desktop", firstBlock.id)?.manual === true) {
+  report.error("the added block has the wrong manual flags");
+}
+secondBlock.text = "Modifié depuis tablette";
+secondBlock.bg = "#123456";
+syncMockupContent(newPage, "tablet");
+for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+  const block = blockById(newPage, breakpoint, secondBlock.id);
+  if (block?.text !== "Modifié depuis tablette" || block?.bg !== "#123456") {
+    report.error(`the edited tablet content was not shared with ${breakpoint}`);
+  }
+}
+deleteMockupBlock(newPage, firstBlock.id);
+if (MOCKUP_BREAKPOINT_IDS.some((breakpoint) => blockById(newPage, breakpoint, firstBlock.id))) {
+  report.error("deleting a block in one format did not remove it from the others");
+}
+
+// Template layouts keep the same ids and content in every format.
+const showcase = createTemplateMockup("showcase");
+const showcasePage = showcase.pages[0];
+if (new Set(showcasePage.layouts.desktop.map((block) => block.id)).size !==
+    showcasePage.layouts.desktop.length ||
+    MOCKUP_BREAKPOINT_IDS.some((breakpoint) =>
+      sharedIds(showcasePage) !== layoutIds(showcasePage, breakpoint).join("|"))) {
+  report.error("a fresh template does not share its block ids");
+}
+const tabletCards = showcasePage.layouts.tablet.filter((block) => block.type === "card");
+if (tabletCards.length !== 3 ||
+    new Set(tabletCards.map((block) => block.y)).size !== 1 ||
+    tabletCards.some((block) => block.w < 160) ||
+    tabletCards.some((block, index) => index > 0 && block.x <= tabletCards[index - 1].x)) {
+  report.error("the tablet card row was not preserved");
+}
+const mobileCards = showcasePage.layouts.mobile.filter((block) => block.type === "card");
+if (mobileCards.length !== 3 ||
+    mobileCards.some((block) => block.x !== 24 || block.w !== 342) ||
+    mobileCards.some((block, index) => index > 0 && block.y <= mobileCards[index - 1].y)) {
+  report.error("the mobile cards were not stacked full width in reading order");
+}
+
+// A row that becomes narrower than 160 px is split into stacked blocks.
+const narrowCards = Array.from({ length: 5 }, (_, index) =>
+  createMockupBlock("card", "desktop", {
+    id: `narrow-${index}`,
+    x: 120 + index * 280,
+    y: 200,
+    w: 240,
+    h: 220
+  })
+);
+const narrowPageInput = {
+  version: 2,
+  pages: [
+    {
+      id: "narrow-page",
+      name: "Narrow",
+      layouts: {
+        desktop: narrowCards,
+        tablet: narrowCards.map((block) => {
+          const copy = createMockupBlock("card", "tablet", { id: block.id });
+          for (const key of ["title", "text", "bg", "fg"]) copy[key] = block[key];
+          return copy;
+        }),
+        mobile: narrowCards.map((block) => {
+          const copy = createMockupBlock("card", "mobile", { id: block.id });
+          for (const key of ["title", "text", "bg", "fg"]) copy[key] = block[key];
+          return copy;
+        })
+      }
+    }
+  ]
+};
+const narrowPage = normalizeMockup(narrowPageInput).pages[0];
+const narrowTablet = narrowPage.layouts.tablet;
+if (narrowTablet.some((block) => block.x !== 24 || block.w !== 720) ||
+    new Set(narrowTablet.map((block) => block.y)).size !== 5) {
+  report.error("an unreadable tablet row was not split into full-width blocks");
+}
+
+// A manual position survives, and only the re-adapted format is recalculated.
+const manualShowcase = createTemplateMockup("showcase").pages[0];
+const manualTabletCard = manualShowcase.layouts.tablet.find((block) => block.type === "card");
+const manualMobileCard = manualShowcase.layouts.mobile.find((block) => block.type === "card");
+manualTabletCard.manual = true;
+manualTabletCard.x = 10;
+manualTabletCard.y = 20;
+manualTabletCard.w = 250;
+manualMobileCard.manual = true;
+manualMobileCard.x = 7;
+const manualNormalized = normalizeMockup({
+  version: 2,
+  pages: [{ id: manualShowcase.id, name: manualShowcase.name, layouts: manualShowcase.layouts }]
+}).pages[0];
+if (blockById(manualNormalized, "tablet", manualTabletCard.id)?.x !== 10 ||
+    blockById(manualNormalized, "tablet", manualTabletCard.id)?.y !== 20 ||
+    blockById(manualNormalized, "tablet", manualTabletCard.id)?.w !== 250) {
+  report.error("a manual tablet position was overwritten");
+}
+for (const block of manualNormalized.layouts.tablet) delete block.manual;
+autoLayoutMockupPage(manualNormalized, "tablet");
+if (blockById(manualNormalized, "tablet", manualTabletCard.id)?.x === 10 ||
+    blockById(manualNormalized, "mobile", manualMobileCard.id)?.manual !== true ||
+    blockById(manualNormalized, "mobile", manualMobileCard.id)?.x !== 7) {
+  report.error("re-adapting tablet changed the mobile overrides or kept the old tablet position");
+}
+
+// Long text grows a derived block instead of being cut off.
+const longText = "Un texte très long qui doit tenir sur plusieurs lignes dans une colonne étroite et qui doit faire grandir le bloc pour ne jamais être coupé. ".repeat(4);
+const longPage = normalizeMockup({
+  version: 2,
+  pages: [
+    {
+      id: "long-page",
+      name: "Long",
+      layouts: {
+        desktop: [createMockupBlock("text", "desktop", { id: "long-text", x: 120, y: 120, w: 600, h: 140, text: longText })],
+        tablet: [createMockupBlock("text", "tablet", { id: "long-text", x: 48, y: 120, w: 672, h: 140, text: longText })],
+        mobile: [createMockupBlock("text", "mobile", { id: "long-text", x: 24, y: 120, w: 342, h: 120, text: longText })]
+      }
+    }
+  ]
+}).pages[0];
+if (longPage.layouts.tablet[0].h <= 140 || longPage.layouts.mobile[0].h <= 120) {
+  report.error("the tablet/mobile block height did not grow for a long text");
+}
+
+// The PDF receives every desktop page plus the mobile home page.
+const twoPage = createTemplateMockup("one-page");
+twoPage.pages.push({
+  id: "second-page",
+  name: "Deuxième page",
+  layouts: { desktop: [createMockupBlock("text", "desktop", { id: "second-text" })], tablet: [], mobile: [] }
+});
+const pdfViews = mockupPdfViews(twoPage);
+if (
+  pdfViews.length !== 3 ||
+  pdfViews[0].breakpoint !== "desktop" ||
+  pdfViews[0].page.id !== twoPage.pages[0].id ||
+  pdfViews[1].breakpoint !== "desktop" ||
+  pdfViews[1].page.id !== "second-page" ||
+  pdfViews[2].breakpoint !== "mobile" ||
+  pdfViews[2].page.id !== twoPage.pages[0].id
+) {
+  report.error("the PDF views are not all desktop pages plus the mobile home page");
 }
 
 /* ---------- 2. Boot in jsdom ---------- */
@@ -392,6 +712,23 @@ try {
     !doc.querySelector('.field[data-path="mockup.builder.design"] .field__help-inline')
   ) {
     report.error("the mockup step does not show both help texts inline");
+  }
+  const reflowButton = doc.querySelector(".mockup-reflow");
+  if (!reflowButton || !reflowButton.disabled) {
+    report.error("the mockup re-adapt button must start disabled on desktop");
+  } else {
+    const breakpointButton = (label) =>
+      [...doc.querySelectorAll(".mockup-breakpoint")].find((button) => button.textContent === label);
+    breakpointButton("Tablet")?.click();
+    await tick(30);
+    if (reflowButton.disabled) {
+      report.error("the mockup re-adapt button must be enabled on tablet");
+    }
+    breakpointButton("Desktop")?.click();
+    await tick(30);
+    if (!reflowButton.disabled) {
+      report.error("the mockup re-adapt button must be disabled again on desktop");
+    }
   }
 
   // A language change must re-render the visible step and load the brief's

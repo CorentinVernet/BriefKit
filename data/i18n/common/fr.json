@@ -388,6 +388,7 @@
     "resetAll": "Tout réinitialiser",
     "resetConfirm": "Supprimer toutes les pages et revenir à une page d'accueil vide ?",
     "canvasLabel": "Canevas de la maquette",
-    "keyboardHint": "Clavier : les flèches déplacent le bloc sélectionné (Maj pour un pas plus grand) ; Suppr ou Retour arrière le supprime."
+    "keyboardHint": "Clavier : les flèches déplacent le bloc sélectionné (Maj pour un pas plus grand) ; Suppr ou Retour arrière le supprime.",
+    "reflow": "Réadapter automatiquement"
   }
 }

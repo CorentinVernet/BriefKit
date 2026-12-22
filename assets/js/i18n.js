@@ -229,6 +229,19 @@ export function tRaw(key) {
 }
 
 /**
+ * Resolves a key in one already-loaded language. Used only to recognise the
+ * original sample text of an old mockup, whichever of the loaded languages it
+ * was created in.
+ * @param {string} key
+ * @param {string} language
+ * @returns {unknown}
+ */
+export function tInLanguage(key, language) {
+  const value = resolve(key, language);
+  return typeof value === "string" ? value : key;
+}
+
+/**
  * Locale used by Intl. Every supported code is a valid BCP 47 tag; English uses
  * the European order, like the five other languages, so a date reads the same
  * way everywhere.

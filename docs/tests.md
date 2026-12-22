@@ -12,7 +12,7 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 323 common keys; brief bundles website 269, PC 170, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Translations | 6 languages × 324 common keys; brief bundles website 269, PC 170, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
 | Schema | 4 briefs, 3 shared steps, 16 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
 | Security | 17 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
@@ -74,7 +74,7 @@ DevTools Protocol.
 | Keyboard | selecting a block from the list keeps keyboard focus; the Right arrow moves it by 8 px; Delete removes it |
 | Width handle | a pointer drag reduces the viewport width; keyboard arrows cross the 1024 px and 600 px thresholds and switch to the tablet, then mobile layout |
 | Zoom | 50 % is stored and "Fit" is restored; the width handle remains visible in fit mode |
-| Responsive layouts | switching to Mobile and adding a text block leaves the desktop layout untouched; the mobile viewport stays at 390 px |
+| Responsive layouts | adding a block from Mobile or Tablet now shares the same id and content with Desktop; a position moved by hand on Tablet or Mobile survives; "Re-adapt automatically" resets only the current format |
 | Pages | a second page is stored; the one-page template fills desktop, tablet and mobile; a second page with a gallery block added afterwards reaches the recap |
 | Vertical flow | eight text blocks are placed below the lowest existing block; the page grows from 900 px to 2032 px and the canvas pane scrolls vertically |
 | Full-screen | two page tabs and three breakpoints; the active desktop page is rendered at 1440 × 2032 at 100 %, the home page at 900 px high, then the mobile home page is 390 px wide; the preview scrolls |
@@ -88,6 +88,21 @@ DevTools Protocol.
 
 The images were listed with `pdfimages -list` and the captions with `pdftotext`.
 The standard PDF measurements above remain unchanged when no mockup is made.
+
+## Shared mockup and old-format migration — 22/12/2026
+
+Chrome 159.0.8154.112 on Linux, 1440 × 1200, headless, site served locally.
+
+| Observation | Result |
+|---|---|
+| Shared add | a Text block added from Tablet has the same id in Desktop, Tablet and Mobile; Tablet and Mobile keep their placed position as manual |
+| Manual position and re-adapt | a tablet position set to x = 100 is reset by "Re-adapt automatically" to x = 24, w = 720; Mobile keeps its manual flag, so the button is limited to the current format |
+| Long text | with a real canvas, the same long text grows the tablet block to 216 px and the mobile block to 293 px (defaults 140 and 120) |
+| Old format | a version-1 mockup with different ids per format is migrated without losing pages or blocks; a modified mobile card replaces its default desktop version, a desktop text still wins, extra tablet/mobile blocks are added at the bottom of the other formats and the old tablet/mobile positions stay manual |
+| PDF views | every page is rendered in Desktop and the home page also in Mobile; a second page adds one Desktop image and no Tablet image |
+
+The old-format fixture, the count/row/minimum-width assertions and the PDF view
+list are also part of `npm test`.
 
 ## Mockup drag performance in a real browser — 22/12/2026
 
