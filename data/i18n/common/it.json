@@ -112,20 +112,20 @@
       },
       "flexibility": {
         "fixed": "Fisso, non un euro di più",
-        "flexible": "Flessibile se ne vale la pena",
-        "little": "Un po' flessibile"
+        "little": "Un po' flessibile",
+        "flexible": "Flessibile se ne vale la pena"
       },
       "monthlyBudgets": {
         "0-10": "Meno di 10 € / mese",
         "10-30": "Da 10 a 30 € / mese",
-        "150+": "Più di 150 € / mese",
         "30-75": "Da 30 a 75 € / mese",
-        "75-150": "Da 75 a 150 € / mese"
+        "75-150": "Da 75 a 150 € / mese",
+        "150+": "Più di 150 € / mese"
       },
       "urgency": {
+        "asap": "Il prima possibile",
         "3months": "Entro 3 mesi",
         "6months": "Entro 6 mesi",
-        "asap": "Il prima possibile",
         "later": "Nessuna data particolare"
       }
     },

@@ -84,6 +84,25 @@ for (const language of LANGUAGES) {
   }
 }
 
+// Choice order is data order: check the three lists whose order is part of the
+// questionnaire contract, in every language.
+const expectedOptionOrders = {
+  "questionnaire.options.monthlyBudgets": ["0-10", "10-30", "30-75", "75-150", "150+"],
+  "questionnaire.options.urgency": ["asap", "3months", "6months", "later"],
+  "questionnaire.options.flexibility": ["fixed", "little", "flexible"]
+};
+const valueAt = (object, key) => key.split(".").reduce((value, part) => value?.[part], object);
+for (const language of LANGUAGES) {
+  for (const [key, expected] of Object.entries(expectedOptionOrders)) {
+    const actual = Object.keys(valueAt(common[language], key) ?? {});
+    if (actual.join(",") !== expected.join(",")) {
+      report.error(
+        `common/${language}: "${key}" order is [${actual.join(", ")}], expected [${expected.join(", ")}]`
+      );
+    }
+  }
+}
+
 /* ---------- Brief bundles ---------- */
 
 const { briefs } = await loadBriefs();

@@ -308,6 +308,22 @@ try {
     report.error("the questionnaire step did not follow a language change back to English");
   }
 
+  // The shared schedule lists must follow the questionnaire's documented order.
+  await go("#/website/step/schedule");
+  const valuesFor = (path) =>
+    [...doc.querySelectorAll(`.field[data-path="${path}"] input[type="radio"]`)].map((input) => input.value);
+  const expectedValues = [
+    ["schedule.money.monthly", ["0-10", "10-30", "30-75", "75-150", "150+"]],
+    ["schedule.money.flexibility", ["fixed", "little", "flexible"]],
+    ["schedule.timing.urgency", ["asap", "3months", "6months", "later"]]
+  ];
+  for (const [path, expected] of expectedValues) {
+    const actual = valuesFor(path);
+    if (actual.join(",") !== expected.join(",")) {
+      report.error(`"${path}" is displayed as [${actual.join(", ")}], expected [${expected.join(", ")}]`);
+    }
+  }
+
   await go("#/website/summary");
   const summary = visibleViews();
   if (summary.visible !== 1 || summary.names[0] !== "summary") {

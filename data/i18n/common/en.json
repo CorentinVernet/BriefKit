@@ -112,20 +112,20 @@
       },
       "flexibility": {
         "fixed": "Fixed, not one euro more",
-        "flexible": "Flexible if it's worth it",
-        "little": "Slightly flexible"
+        "little": "Slightly flexible",
+        "flexible": "Flexible if it's worth it"
       },
       "monthlyBudgets": {
         "0-10": "Less than €10 / month",
         "10-30": "€10 to €30 / month",
-        "150+": "More than €150 / month",
         "30-75": "€30 to €75 / month",
-        "75-150": "€75 to €150 / month"
+        "75-150": "€75 to €150 / month",
+        "150+": "More than €150 / month"
       },
       "urgency": {
+        "asap": "As soon as possible",
         "3months": "Within 3 months",
         "6months": "Within 6 months",
-        "asap": "As soon as possible",
         "later": "No particular date"
       }
     },
