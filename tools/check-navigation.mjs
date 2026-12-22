@@ -548,6 +548,40 @@ try {
   ) {
     report.error("The legacy contact.identity.undefined key was stored with the remembered contact");
   }
+
+  // The draft is opt-in, contains no contact details, stores its own choice,
+  // and unchecking it deletes it.
+  const keepDraft = doc.getElementById("f-contact-identity-keepDraft");
+  if (!keepDraft || keepDraft.checked || dom.window.localStorage.getItem("briefkit.draft.pc") !== null) {
+    report.error("the keep-draft option must start unchecked without a stored draft");
+  }
+  clickById("f-contact-identity-keepDraft");
+  await tick(350);
+  const draft = JSON.parse(dom.window.localStorage.getItem("briefkit.draft.pc") ?? "null");
+  if (!draft || draft.answers?.["contact.identity.keepDraft"]?.value !== true) {
+    report.error("the keep-draft choice was not stored with the draft");
+  }
+  const draftContactKeys = Object.keys(draft?.answers ?? {}).filter(
+    (path) => path.startsWith("contact.identity.") && path !== "contact.identity.keepDraft"
+  );
+  if (draftContactKeys.length > 0) {
+    report.error(`the draft contains contact answers: ${draftContactKeys.join(", ")}`);
+  }
+  const contactAfterDraft = JSON.parse(dom.window.localStorage.getItem("briefkit.contact") ?? "null");
+  if (contactAfterDraft?.answers && "contact.identity.keepDraft" in contactAfterDraft.answers) {
+    report.error("the keep-draft choice was stored with the contact details");
+  }
+  const { BriefSession } = await import("../assets/js/questionnaire.js");
+  const draftSession = new BriefSession("pc", {});
+  await draftSession.load();
+  if (!draftSession.keepDraft() || draftSession.answers["contact.identity.keepDraft"]?.value !== true) {
+    report.error("the saved draft was not restored as a kept draft");
+  }
+  clickById("f-contact-identity-keepDraft");
+  await tick(350);
+  if (dom.window.localStorage.getItem("briefkit.draft.pc") !== null) {
+    report.error("unchecking keep-draft did not delete the draft");
+  }
   submit();
   await tick(150);
 
@@ -699,6 +733,30 @@ try {
     dom.window.sessionStorage.getItem("briefkit.contact") !== null
   ) {
     report.error("forgetting contact details from the recap left a contact store behind");
+  }
+
+  // Delete my data also removes an optional draft.
+  dom.window.localStorage.setItem(
+    "briefkit.draft.pc",
+    JSON.stringify({
+      v: 1,
+      savedAt: new Date().toISOString(),
+      schemaVersion: 2,
+      currentStepId: "contact",
+      answers: { "contact.identity.keepDraft": { value: true } }
+    })
+  );
+  const clearConfirmOriginal = dom.window.confirm;
+  dom.window.confirm = () => true;
+  doc.getElementById("summary-clear")?.click();
+  await tick(200);
+  dom.window.confirm = clearConfirmOriginal;
+  if (dom.window.localStorage.getItem("briefkit.draft.pc") !== null) {
+    report.error("Delete my data did not remove the optional draft");
+  }
+  const afterClear = visibleViews();
+  if (afterClear.visible !== 1 || afterClear.names[0] !== "home") {
+    report.error(`Delete my data did not return to the home page: [${afterClear.names.join(", ")}]`);
   }
 } catch (error) {
   report.error(`the jsdom boot failed: ${error.message}`);

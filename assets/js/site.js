@@ -14,7 +14,8 @@ const DEFAULTS = {
   defaultLanguage: "en",
   currency: "EUR",
   currencyByLanguage: {},
-  contactStorageDays: 30
+  contactStorageDays: 30,
+  draftStorageDays: 30
 };
 
 export let SITE = { ...DEFAULTS };

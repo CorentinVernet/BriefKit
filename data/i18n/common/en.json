@@ -151,7 +151,9 @@
       "rememberHelp": "Kept for 30 days, on this device only, so you do not have to type them again. Leave this box empty on a shared computer.",
       "structure": "Your organisation (optional)",
       "title": "Contact",
-      "contactOneOf": "Email or phone: at least one of the two."
+      "contactOneOf": "Email or phone: at least one of the two.",
+      "keepDraft": "Keep my draft on this device (30 days)",
+      "keepDraftHelp": "The answers, except your contact details, stay on this device for 30 days. Unchecking deletes the draft."
     },
     "remarks": {
       "intro": "Free space: constraints, ideas, questions to ask your provider.",
@@ -227,11 +229,11 @@
     "title": "Privacy",
     "intro": "BriefKit is a static website: no server receives your answers, there is no account and no database.",
     "storedTitle": "What is stored on your device",
-    "stored": "Your answers, your theme choice and your language choice. The other answers stay only while the tab is open. Contact details are kept in the browser's local storage for up to 30 days only if you tick \"Remember my contact details on this device\"; otherwise they are kept in session storage until the tab closes.",
+    "stored": "Your answers, your theme choice and your language choice. Your answers stay only while the tab is open, unless you tick “Keep my draft on this device (30 days)”: the draft then stays on this device for up to 30 days. The draft contains your answers but never your contact details. Contact details are kept in the browser's local storage for up to 30 days only if you tick “Remember my contact details on this device”; otherwise they are kept in session storage until the tab closes.",
     "whereTitle": "Where it stays",
     "where": "In your browser's memory, on your own device. No data is sent to us or to a third party, and the site loads only its own files.",
     "durationTitle": "How long",
-    "duration": "The other answers disappear when you close the tab. Remembered contact details are deleted automatically after 30 days without a change, or immediately with \"Delete my data\". Theme and language choices stay until you clear them.",
+    "duration": "Without a kept draft, the answers disappear when you close the tab. A kept draft is deleted automatically after 30 days without a change, or immediately when you untick the box or use “Delete my data”. Remembered contact details are deleted automatically after 30 days without a change, or immediately with “Delete my data”. Theme and language choices stay until you clear them.",
     "noTrackTitle": "What this site does not do",
     "noTrack": "No cookies, no analytics, no advertising, no user account, and no request to a third-party service.",
     "exportTitle": "The brief you export",
@@ -239,12 +241,12 @@
     "logsTitle": "Hosting",
     "logs": "The site is served by Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, United States). Like any web host, Cloudflare processes technical connection data needed to deliver the site and protect it, including your IP address, and keeps connection logs under its own policies.",
     "eraseTitle": "Erasing your data",
-    "erase": "Use \"Delete my data\", in the footer or at the end of the brief. Closing the tab already removes everything except contact details remembered on the device. You can also clear the site's data from your browser settings; nothing is kept anywhere else.",
+    "erase": "Use “Delete my data”, in the footer or at the end of the brief. It removes the answers, the optional draft and the remembered contact details. “Forget my contact details” removes only the contact details and leaves an optional draft. Closing the tab removes the answers unless a draft is kept. You can also clear the site's data from your browser settings; nothing is kept anywhere else.",
     "rightsTitle": "Your rights",
     "rights": "Since no personal data is collected by the publisher, there is nothing to request from us; you can erase everything yourself at any time.",
     "contactTitle": "Contact",
     "contact": "For any question about this page, write to",
-    "updated": "Last updated: 20 December 2026."
+    "updated": "Last updated: 22 December 2026."
   },
   "legalPage": {
     "metaTitle": "Legal notice — BriefKit",

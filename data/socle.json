@@ -79,6 +79,15 @@
               "helpKey": "steps.contact.rememberHelp",
               "preference": true,
               "unknownAllowed": false
+            },
+            {
+              "id": "keepDraft",
+              "type": "boolean",
+              "labelKey": "steps.contact.keepDraft",
+              "helpKey": "steps.contact.keepDraftHelp",
+              "draftPreference": true,
+              "notPrinted": true,
+              "unknownAllowed": false
             }
           ],
           "requireTogether": {

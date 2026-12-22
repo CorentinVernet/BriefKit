@@ -151,7 +151,9 @@
       "rememberHelp": "Se conservan 30 días, solo en este dispositivo, para no tener que escribirlos otra vez. Deje esta casilla vacía en un ordenador compartido.",
       "structure": "Tu organización (opcional)",
       "title": "Contacto",
-      "contactOneOf": "Correo electrónico o teléfono: al menos uno de los dos."
+      "contactOneOf": "Correo electrónico o teléfono: al menos uno de los dos.",
+      "keepDraft": "Guardar mi borrador en este dispositivo (30 días)",
+      "keepDraftHelp": "Las respuestas, salvo tus datos de contacto, permanecen en este dispositivo durante 30 días. Desmarcar elimina el borrador."
     },
     "remarks": {
       "intro": "Un espacio libre: limitaciones, ideas, preguntas para tu proveedor.",
@@ -227,11 +229,11 @@
     "title": "Privacidad",
     "intro": "BriefKit es un sitio estático: ningún servidor recibe tus respuestas, no hay cuenta ni base de datos.",
     "storedTitle": "Qué se guarda en tu dispositivo",
-    "stored": "Tus respuestas, tu tema y tu idioma. Las demás respuestas solo se guardan mientras la pestaña está abierta. Los datos de contacto se conservan en el almacenamiento local del navegador hasta 30 días solo si marcas «Recordar mis datos de contacto en este dispositivo»; en caso contrario, se quedan en el almacenamiento de sesión hasta cerrar la pestaña.",
+    "stored": "Tus respuestas, tu tema y tu idioma. Tus respuestas solo se guardan mientras la pestaña está abierta, a menos que marques «Guardar mi borrador en este dispositivo (30 días)»: el borrador permanece entonces en este dispositivo hasta 30 días. El borrador contiene tus respuestas pero nunca tus datos de contacto. Los datos de contacto se conservan en el almacenamiento local del navegador hasta 30 días solo si marcas «Recordar mis datos de contacto en este dispositivo»; en caso contrario, se quedan en el almacenamiento de sesión hasta cerrar la pestaña.",
     "whereTitle": "Dónde se queda",
     "where": "En la memoria de tu navegador, en tu dispositivo. No se envía nada a nosotros ni a terceros, y el sitio solo carga sus propios archivos.",
     "durationTitle": "Cuánto tiempo",
-    "duration": "Las demás respuestas desaparecen al cerrar la pestaña. Los datos de contacto recordados se borran automáticamente tras 30 días sin cambios, o de inmediato con «Borrar mis datos». El tema y el idioma permanecen hasta que los borres.",
+    "duration": "Sin un borrador guardado, las respuestas desaparecen al cerrar la pestaña. Un borrador guardado se elimina automáticamente tras 30 días sin cambios, o de inmediato si desmarcas la casilla o usas «Borrar mis datos». Los datos de contacto recordados se borran automáticamente tras 30 días sin cambios, o de inmediato con «Borrar mis datos». El tema y el idioma permanecen hasta que los borres.",
     "noTrackTitle": "Lo que este sitio no hace",
     "noTrack": "Sin cookies, sin estadísticas, sin publicidad, sin cuenta y sin peticiones a servicios de terceros.",
     "exportTitle": "El pliego que exportas",
@@ -239,12 +241,12 @@
     "logsTitle": "Alojamiento",
     "logs": "El sitio lo sirve Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, Estados Unidos). Como cualquier proveedor de alojamiento, Cloudflare trata los datos técnicos necesarios para entregar el sitio y protegerlo, incluida tu dirección IP, y conserva registros de conexión según sus propias políticas.",
     "eraseTitle": "Borrar tus datos",
-    "erase": "Usa «Borrar mis datos», en el pie de página o al final del pliego. Cerrar la pestaña ya elimina todo excepto los datos de contacto recordados en el dispositivo. También puedes borrar los datos del sitio desde los ajustes del navegador: nada se guarda en otro lugar.",
+    "erase": "Usa «Borrar mis datos», en el pie de página o al final del pliego. Elimina las respuestas, el borrador opcional y los datos de contacto recordados. «Olvidar mis datos de contacto» elimina solo los datos de contacto y deja el borrador opcional. Cerrar la pestaña elimina las respuestas salvo que se guarde un borrador. También puedes borrar los datos del sitio desde los ajustes del navegador: nada se guarda en otro lugar.",
     "rightsTitle": "Tus derechos",
     "rights": "Como el editor no recoge datos personales, no hay nada que pedirnos: puedes borrarlo todo tú mismo en cualquier momento.",
     "contactTitle": "Contacto",
     "contact": "Para cualquier duda sobre esta página, escribe a",
-    "updated": "Última actualización: 20 de diciembre de 2026."
+    "updated": "Última actualización: 22 de diciembre de 2026."
   },
   "legalPage": {
     "metaTitle": "Aviso legal — BriefKit",

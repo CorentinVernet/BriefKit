@@ -151,7 +151,9 @@
       "rememberHelp": "Guardados 30 dias, apenas neste dispositivo, para não os escrever outra vez. Deixe esta caixa vazia num computador partilhado.",
       "structure": "A sua organização (opcional)",
       "title": "Contacto",
-      "contactOneOf": "E-mail ou telefone: pelo menos um dos dois."
+      "contactOneOf": "E-mail ou telefone: pelo menos um dos dois.",
+      "keepDraft": "Guardar o meu rascunho neste dispositivo (30 dias)",
+      "keepDraftHelp": "As respostas, exceto os dados de contacto, ficam neste dispositivo durante 30 dias. Desmarcar elimina o rascunho."
     },
     "remarks": {
       "intro": "Um espaço livre: restrições, ideias, perguntas para o prestador.",
@@ -227,11 +229,11 @@
     "title": "Privacidade",
     "intro": "O BriefKit é um site estático: nenhum servidor recebe as suas respostas, não há conta nem base de dados.",
     "storedTitle": "O que é guardado no seu dispositivo",
-    "stored": "As suas respostas, o tema e o idioma. As outras respostas apenas enquanto o separador estiver aberto. Os dados de contacto são guardados no armazenamento local do navegador até 30 dias apenas se assinalar «Lembrar os meus contactos neste dispositivo»; caso contrário, ficam no armazenamento de sessão até fechar o separador.",
+    "stored": "As suas respostas, o tema e o idioma. As suas respostas ficam apenas enquanto o separador estiver aberto, a menos que marque «Guardar o meu rascunho neste dispositivo (30 dias)»: o rascunho fica então neste dispositivo durante 30 dias, no máximo. O rascunho contém as respostas mas nunca os seus dados de contacto. Os dados de contacto são guardados no armazenamento local do navegador até 30 dias apenas se marcar «Lembrar os meus contactos neste dispositivo»; caso contrário, ficam no armazenamento de sessão até fechar o separador.",
     "whereTitle": "Onde fica",
     "where": "Na memória do navegador, no seu dispositivo. Nada é enviado para nós ou para terceiros, e o site carrega apenas os seus próprios ficheiros.",
     "durationTitle": "Durante quanto tempo",
-    "duration": "As outras respostas desaparecem ao fechar o separador. Os dados de contacto memorizados são eliminados automaticamente após 30 dias sem alterações, ou imediatamente com «Eliminar os meus dados». O tema e o idioma ficam até os eliminar.",
+    "duration": "Sem um rascunho guardado, as respostas desaparecem ao fechar o separador. Um rascunho guardado é eliminado automaticamente após 30 dias sem alterações, ou imediatamente se desmarcar a caixa ou usar «Eliminar os meus dados». Os dados de contacto memorizados são eliminados automaticamente após 30 dias sem alterações, ou imediatamente com «Eliminar os meus dados». O tema e o idioma ficam até os eliminar.",
     "noTrackTitle": "O que este site não faz",
     "noTrack": "Sem cookies, sem estatísticas, sem publicidade, sem conta e sem pedidos a serviços de terceiros.",
     "exportTitle": "O caderno de encargos que exporta",
@@ -239,12 +241,12 @@
     "logsTitle": "Alojamento",
     "logs": "O site é servido pela Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, Estados Unidos). Como qualquer fornecedor de alojamento, a Cloudflare trata os dados técnicos necessários para servir o site e protegê-lo, incluindo o seu endereço IP, e conserva registos de ligação segundo as suas próprias políticas.",
     "eraseTitle": "Apagar os seus dados",
-    "erase": "Use «Eliminar os meus dados», no rodapé ou no fim do caderno. Fechar o separador já elimina tudo exceto os dados de contacto memorizados no dispositivo. Também pode apagar os dados do site nas definições do navegador: nada fica guardado noutro sítio.",
+    "erase": "Use «Eliminar os meus dados», no rodapé ou no fim do caderno. Elimina as respostas, o rascunho opcional e os dados de contacto memorizados. «Esquecer os meus contactos» elimina apenas os dados de contacto e deixa o rascunho opcional. Fechar o separador elimina as respostas, salvo se houver um rascunho guardado. Também pode apagar os dados do site nas definições do navegador: nada fica guardado noutro sítio.",
     "rightsTitle": "Os seus direitos",
     "rights": "Como o editor não recolhe dados pessoais, não há nada a pedir-nos: pode apagar tudo sozinho a qualquer momento.",
     "contactTitle": "Contacto",
     "contact": "Para qualquer questão sobre esta página, escreva para",
-    "updated": "Última atualização: 20 de dezembro de 2026."
+    "updated": "Última atualização: 22 de dezembro de 2026."
   },
   "legalPage": {
     "metaTitle": "Informações legais — BriefKit",

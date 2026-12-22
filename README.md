@@ -24,7 +24,7 @@ in the browser.
 | Runtime dependency | `pdf-lib` 1.17.1 (MIT, self-hosted, SHA-256 pinned, loaded on the first PDF export only) |
 | Data | JSON files under `data/`, one folder per brief |
 | Translations | Home-made i18n with namespaces, six languages |
-| Storage | `sessionStorage` for the answers, `localStorage` for the contact details **with consent**, the theme and the language |
+| Storage | `sessionStorage` for the answers, `localStorage` for the optional 30-day draft, the contact details **with consent**, the theme and the language |
 | Hosting | Cloudflare Workers (static assets), deploy on every push to `main` |
 
 ## Structure
@@ -119,8 +119,8 @@ the questionnaire page.
 - **A preset only fills what is still empty**: a deliberate answer is never
   overwritten, and a checkbox group only gains options.
 - **A mockup is an answer, not an upload**: its pages are rendered in the
-  browser and embedded as PNG in the PDF; the model stays in `sessionStorage`
-  with the other answers.
+  browser and embedded as PNG in the PDF; the model stays with the other answers
+  (`sessionStorage`, or the optional local draft).
 - **No raw identifier ever reaches the document.** `check-schema.mjs` fails the
   build when a value has no label.
 

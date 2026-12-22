@@ -24,6 +24,9 @@ import {
   loadBriefProgress,
   saveBriefProgress,
   clearBriefProgress,
+  loadDraft,
+  saveDraft,
+  clearDraft,
   clearAllData
 } from "./store.js";
 import { migrateProgress, pruneAnswers } from "./migrate.js";
@@ -44,6 +47,20 @@ const SAVE_DELAY_MS = 250;
 /** Answer path of one field. */
 function answerPath(step, section, field) {
   return `${step.id}.${section.id}.${field.id}`;
+}
+
+/** The "keep my draft" answer, stored with the draft rather than the contact. */
+function draftPreferencePath(steps) {
+  for (const step of steps) {
+    for (const section of step.sections ?? []) {
+      for (const field of section.fields ?? []) {
+        if (field.draftPreference === true) {
+          return answerPath(step, section, field);
+        }
+      }
+    }
+  }
+  return null;
 }
 
 /** The "remember my contact details" answer, whatever its field id is. */
@@ -71,6 +88,7 @@ export class BriefSession {
     this.data = null;
     this.answers = {};
     this.currentStepId = null;
+    this.draftPath = null;
     this.renderedFields = [];
     this.renderedSections = [];
     this.saveTimer = 0;
@@ -82,6 +100,7 @@ export class BriefSession {
   /** Loads the brief, restores the stored answers and normalises them. */
   async load() {
     this.data = await loadBriefData(this.briefId);
+    this.draftPath = draftPreferencePath(this.data.steps);
     this.persistentSteps = new Set(this.data.steps.filter((step) => step.persistent).map((step) => step.id));
     this.restore();
     return this;
@@ -189,10 +208,19 @@ export class BriefSession {
     return path ? Boolean(this.getAnswer(path).value) : false;
   }
 
+  /** The visitor's "keep my draft on this device" choice. */
+  keepDraft() {
+    return this.draftPath ? Boolean(this.getAnswer(this.draftPath).value) : false;
+  }
+
   splitAnswers() {
     const contactAnswers = {};
     const sessionAnswers = {};
     for (const [path, answer] of Object.entries(this.answers)) {
+      if (path === this.draftPath) {
+        // The draft choice belongs to the draft, never to the contact storage.
+        continue;
+      }
       if (this.isPersistentPath(path)) {
         contactAnswers[path] = answer;
       } else {
@@ -207,14 +235,28 @@ export class BriefSession {
     if (Object.keys(contactAnswers).length > 0) {
       saveContact({ answers: contactAnswers, remember: this.rememberContact() });
     }
-    if (Object.keys(sessionAnswers).length > 0) {
-      saveBriefProgress(this.briefId, {
-        answers: sessionAnswers,
+    if (this.keepDraft()) {
+      const draftAnswers = { ...sessionAnswers };
+      if (this.draftPath) {
+        draftAnswers[this.draftPath] = { value: true };
+      }
+      saveDraft(this.briefId, {
+        answers: draftAnswers,
         currentStepId: this.currentStepId,
         schemaVersion: this.data.schemaVersion
       });
-    } else {
       clearBriefProgress(this.briefId);
+    } else {
+      clearDraft(this.briefId);
+      if (Object.keys(sessionAnswers).length > 0) {
+        saveBriefProgress(this.briefId, {
+          answers: sessionAnswers,
+          currentStepId: this.currentStepId,
+          schemaVersion: this.data.schemaVersion
+        });
+      } else {
+        clearBriefProgress(this.briefId);
+      }
     }
   }
 
@@ -248,14 +290,28 @@ export class BriefSession {
 
   restore() {
     const contact = loadContact();
-    const stored = loadBriefProgress(this.briefId);
+    const draft = loadDraft(this.briefId);
+    const session = loadBriefProgress(this.briefId);
+    const stored = draft ?? session;
+    let draftActive = Boolean(draft);
+    if (draft) {
+      // The draft is the single source once it is used.
+      clearBriefProgress(this.briefId);
+    }
 
     let briefAnswers = {};
+    let currentStepId = stored?.currentStepId ?? null;
     if (stored) {
       const migration = migrateProgress(this.briefId, stored, this.data.schemaVersion);
       briefAnswers = migration.compatible ? migration.answers : {};
       if (!migration.compatible) {
-        clearBriefProgress(this.briefId);
+        currentStepId = null;
+        draftActive = false;
+        if (draft) {
+          clearDraft(this.briefId);
+        } else {
+          clearBriefProgress(this.briefId);
+        }
       }
     }
 
@@ -273,8 +329,14 @@ export class BriefSession {
     if (path) {
       this.answers[path] = { ...(this.answers[path] ?? {}), value: Boolean(contact?.remember) };
     }
+    if (this.draftPath) {
+      this.answers[this.draftPath] = {
+        ...(this.answers[this.draftPath] ?? {}),
+        value: draftActive
+      };
+    }
 
-    this.currentStepId = stored?.currentStepId ?? null;
+    this.currentStepId = currentStepId;
   }
 
   /* ---------- Rendering ---------- */
@@ -834,7 +896,7 @@ export class BriefSession {
     }
     forgetContact();
     for (const path of Object.keys(this.answers)) {
-      if (this.isPersistentPath(path)) {
+      if (this.isPersistentPath(path) && path !== this.draftPath) {
         delete this.answers[path];
       }
     }

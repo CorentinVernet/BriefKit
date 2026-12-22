@@ -28,6 +28,11 @@ export function briefStorageKey(briefId) {
   return `${PREFIX}brief.${briefId}`;
 }
 
+/** Key of one brief's optional local draft. */
+export function draftStorageKey(briefId) {
+  return `${PREFIX}draft.${briefId}`;
+}
+
 function storageAvailable(storage) {
   try {
     const probe = `${PREFIX}probe`;
@@ -197,6 +202,57 @@ export function saveBriefProgress(briefId, { answers, currentStepId, schemaVersi
 
 export function clearBriefProgress(briefId) {
   safeRemove(window.sessionStorage, briefStorageKey(briefId));
+}
+
+/* ---------- Optional local draft ---------- */
+
+/**
+ * @returns {{ answers: Record<string, object>, currentStepId: string | null, schemaVersion: number } | null}
+ */
+export function loadDraft(briefId) {
+  const days = Number(SITE.draftStorageDays) || 30;
+  const stored = readJson(window.localStorage, draftStorageKey(briefId));
+  if (!stored || stored.v !== ENVELOPE_VERSION) {
+    if (stored) {
+      safeRemove(window.localStorage, draftStorageKey(briefId));
+    }
+    return null;
+  }
+  if (!isFresh(stored.savedAt, days)) {
+    safeRemove(window.localStorage, draftStorageKey(briefId));
+    return null;
+  }
+
+  const cleaned = stripLegacyAnswer(stored.answers);
+  if (cleaned.changed) {
+    writeJson(window.localStorage, draftStorageKey(briefId), {
+      ...stored,
+      answers: cleaned.answers
+    });
+  }
+  return {
+    answers: cleaned.answers ?? {},
+    currentStepId: stored.currentStepId ?? null,
+    schemaVersion: Number(stored.schemaVersion) || 0
+  };
+}
+
+/**
+ * @param {string} briefId
+ * @param {{ answers: Record<string, object>, currentStepId: string | null, schemaVersion: number }} progress
+ */
+export function saveDraft(briefId, { answers, currentStepId, schemaVersion }) {
+  writeJson(window.localStorage, draftStorageKey(briefId), {
+    v: ENVELOPE_VERSION,
+    savedAt: new Date().toISOString(),
+    schemaVersion,
+    currentStepId: currentStepId ?? null,
+    answers: answers ?? {}
+  });
+}
+
+export function clearDraft(briefId) {
+  safeRemove(window.localStorage, draftStorageKey(briefId));
 }
 
 /* ---------- Everything ---------- */

@@ -151,7 +151,9 @@
       "rememberHelp": "Conservati 30 giorni, solo su questo dispositivo, per non doverli riscrivere. Lascia vuota questa casella su un computer condiviso.",
       "structure": "La tua organizzazione (facoltativo)",
       "title": "Contatto",
-      "contactOneOf": "Email o telefono: almeno uno dei due."
+      "contactOneOf": "Email o telefono: almeno uno dei due.",
+      "keepDraft": "Mantieni la mia bozza su questo dispositivo (30 giorni)",
+      "keepDraftHelp": "Le risposte, escluse le tue coordinate, restano su questo dispositivo per 30 giorni. Deselezionare elimina la bozza."
     },
     "remarks": {
       "intro": "Uno spazio libero: vincoli, idee, domande per il fornitore.",
@@ -227,11 +229,11 @@
     "title": "Privacy",
     "intro": "BriefKit è un sito statico: nessun server riceve le tue risposte, non ci sono account né database.",
     "storedTitle": "Cosa viene salvato sul tuo dispositivo",
-    "stored": "Le tue risposte, il tema e la lingua. Le altre risposte restano solo finché la scheda è aperta. I dati di contatto sono conservati nella memoria locale del browser fino a 30 giorni solo se spunti «Ricorda i miei dati di contatto su questo dispositivo»; altrimenti restano nella memoria di sessione fino alla chiusura della scheda.",
+    "stored": "Le tue risposte, il tema e la lingua. Le tue risposte restano solo finché la scheda è aperta, a meno che tu non spunti «Mantieni la mia bozza su questo dispositivo (30 giorni)»: la bozza resta allora su questo dispositivo per un massimo di 30 giorni. La bozza contiene le risposte ma mai i tuoi dati di contatto. I dati di contatto sono conservati nella memoria locale del browser fino a 30 giorni solo se spunti «Ricorda i miei dati di contatto su questo dispositivo»; altrimenti restano nella memoria di sessione fino alla chiusura della scheda.",
     "whereTitle": "Dove resta",
     "where": "Nella memoria del browser, sul tuo dispositivo. Non viene inviato nulla a noi o a terzi, e il sito carica solo i propri file.",
     "durationTitle": "Per quanto tempo",
-    "duration": "Le altre risposte scompaiono alla chiusura della scheda. I dati di contatto memorizzati vengono cancellati automaticamente dopo 30 giorni senza modifiche, o subito con «Elimina i miei dati». Tema e lingua restano finché non li cancelli.",
+    "duration": "Senza una bozza conservata, le risposte scompaiono alla chiusura della scheda. Una bozza conservata viene cancellata automaticamente dopo 30 giorni senza modifiche, oppure subito se deselezioni la casella o usi «Elimina i miei dati». I dati di contatto memorizzati vengono cancellati automaticamente dopo 30 giorni senza modifiche, oppure subito con «Elimina i miei dati». Il tema e la lingua restano finché non li cancelli.",
     "noTrackTitle": "Cosa questo sito non fa",
     "noTrack": "Nessun cookie, nessuna statistica, nessuna pubblicità, nessun account e nessuna richiesta a servizi di terzi.",
     "exportTitle": "Il capitolato che esporti",
@@ -239,12 +241,12 @@
     "logsTitle": "Hosting",
     "logs": "Il sito è servito da Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, Stati Uniti). Come ogni fornitore di hosting, Cloudflare tratta i dati tecnici necessari a consegnare il sito e proteggerlo, incluso il tuo indirizzo IP, e conserva i registri di connessione secondo le proprie politiche.",
     "eraseTitle": "Cancellare i tuoi dati",
-    "erase": "Usa «Elimina i miei dati», nel piè di pagina o alla fine del capitolato. Chiudere la scheda elimina già tutto tranne i dati di contatto memorizzati sul dispositivo. Puoi anche cancellare i dati del sito dalle impostazioni del browser: nulla resta altrove.",
+    "erase": "Usa «Elimina i miei dati», nel piè di pagina o alla fine del capitolato. Cancella le risposte, l'eventuale bozza e i dati di contatto memorizzati. «Dimentica i miei dati di contatto» cancella solo i dati di contatto e lascia l'eventuale bozza. Chiudere la scheda cancella le risposte salvo che sia conservata una bozza. Puoi anche cancellare i dati del sito dalle impostazioni del browser: nulla resta altrove.",
     "rightsTitle": "I tuoi diritti",
     "rights": "Poiché l'editore non raccoglie dati personali, non c'è nulla da chiederci: puoi cancellare tutto da solo in qualsiasi momento.",
     "contactTitle": "Contatto",
     "contact": "Per qualsiasi domanda su questa pagina, scrivi a",
-    "updated": "Ultimo aggiornamento: 20 dicembre 2026."
+    "updated": "Ultimo aggiornamento: 22 dicembre 2026."
   },
   "legalPage": {
     "metaTitle": "Note legali — BriefKit",

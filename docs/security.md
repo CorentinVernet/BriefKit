@@ -62,18 +62,23 @@ and the strict CSP (`script-src 'self'`) allows it because it is same-origin.
 
 | Data | Where | Duration |
 |---|---|---|
-| Answers of one brief | `sessionStorage`, key `briefkit.brief.<id>` | until the tab closes |
+| Answers of one brief | `sessionStorage`, key `briefkit.brief.<id>`; or `localStorage`, key `briefkit.draft.<id>` when the visitor ticked **"Keep my draft on this device"** | until the tab closes; a kept draft expires after 30 days |
+| Optional draft choice | stored inside the draft envelope, never in the contact details | as long as the draft |
 | Contact details | `localStorage` **only if the visitor ticked "Remember my contact details"**; otherwise `sessionStorage` | 30 days when remembered, otherwise the tab |
 | Theme, language | `localStorage` | until erased |
 
 The mockup editor stores only its JSON model (pages, blocks, text and colours)
-in the brief's `sessionStorage` entry. The PNG images are rendered on demand for
+with the other answers: in `sessionStorage`, or in the optional local draft. The
+draft never includes contact details. The PNG images are rendered on demand for
 the recap and the PDF; they are never uploaded or stored separately.
 
-The choice itself is stored with the details, so reopening a brief never turns
-persistence back on by itself. Two buttons exist, in the footer and on the
-recap: **Forget my contact details** removes only the contact details, **Delete
-my data** removes everything, both behind the native `<dialog>` confirmation.
+The remember-contact choice is stored with the contact details and the
+keep-draft choice inside the draft, so reopening a brief never turns persistence
+back on by itself. Unchecking "Keep my draft on this device" deletes the draft.
+Two buttons exist, in the footer and on the recap: **Forget my contact details**
+removes only the contact details and leaves an optional draft, **Delete my
+data** removes everything including the draft, both behind the native `<dialog>`
+confirmation.
 
 ## Known limitation: the PDF is not tagged
 
