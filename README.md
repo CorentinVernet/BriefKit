@@ -100,7 +100,10 @@ wheel per block, a resizable responsive viewport, auto-extending pages, cursor
 feedback, three starting templates, image placeholders and a full-screen 100 %
 preview. It also supports arrow-key movement, Delete/Backspace and a reset to an
 empty home page. The rendered pages are added to the recap and to the PDF. The
-mockup is a plain JSON answer; no image is uploaded.
+mockup is a plain JSON answer; no image is uploaded. During a block drag, the
+static blocks are cached and the canvas is painted at most once per animation
+frame; on a narrow screen, dragging empty space scrolls the preview first, then
+the questionnaire page.
 
 ## Rules the engine keeps
 

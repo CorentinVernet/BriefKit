@@ -2326,10 +2326,8 @@ export function createMockupEditor({ value, onChange }) {
     }
     selectedId = null;
     pan = {
-      startX: event.clientX,
-      startY: event.clientY,
-      left: canvasScroll.scrollLeft,
-      top: canvasScroll.scrollTop
+      lastX: event.clientX,
+      lastY: event.clientY
     };
     canvas.setPointerCapture?.(event.pointerId);
     setCanvasCursor("grabbing");
@@ -2340,8 +2338,25 @@ export function createMockupEditor({ value, onChange }) {
 
   function moveDrag(event) {
     if (pan) {
-      canvasScroll.scrollLeft = pan.left - (event.clientX - pan.startX);
-      canvasScroll.scrollTop = pan.top - (event.clientY - pan.startY);
+      const dx = event.clientX - pan.lastX;
+      const dy = event.clientY - pan.lastY;
+      pan.lastX = event.clientX;
+      pan.lastY = event.clientY;
+
+      const maxLeft = canvasScroll.scrollWidth - canvasScroll.clientWidth;
+      canvasScroll.scrollLeft = clamp(canvasScroll.scrollLeft - dx, 0, maxLeft);
+
+      const maxTop = canvasScroll.scrollHeight - canvasScroll.clientHeight;
+      const requestedTop = canvasScroll.scrollTop - dy;
+      const appliedTop = clamp(requestedTop, 0, maxTop);
+      canvasScroll.scrollTop = appliedTop;
+
+      // Once the mockup preview cannot scroll any further, the same gesture
+      // continues on the questionnaire page.
+      const pageDelta = requestedTop - appliedTop;
+      if (pageDelta !== 0) {
+        window.scrollBy(0, pageDelta);
+      }
       event.preventDefault();
       return;
     }

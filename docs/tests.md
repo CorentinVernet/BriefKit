@@ -89,6 +89,32 @@ DevTools Protocol.
 The images were listed with `pdfimages -list` and the captions with `pdftotext`.
 The standard PDF measurements above remain unchanged when no mockup is made.
 
+## Mockup drag performance in a real browser — 22/12/2026
+
+Chrome 159.0.8154.112 on Linux, headless, 1440 × 1200, CPU throttled **4×**
+with the DevTools protocol. The test page contains **40 text blocks** and the
+drag sends **100 mouse movements**. The editor draws synchronously in
+`pointermove` before this change; after the change it draws in a
+`requestAnimationFrame` callback. The draw time is therefore measured in the
+place where the draw actually runs, not only around `pointermove`.
+
+| Measurement | Before | After |
+|---|---|---|
+| Pointermove processing | 13.77 ms average, 16.60 ms p95 | 0.46 ms average, 0.90 ms p95 (scheduling only) |
+| Drawing work | included in the 13.77 ms above | 1.17 ms average, 1.70 ms p95 in the animation-frame callback |
+| Frames per second | 9.8 | 29.1 |
+| 100 movements, total | 11.1 s | 3.8 s |
+
+The after run recorded 83 `pointermove` events and 111 frames: the browser
+coalesced some movements, and the editor produced at most one draw per frame
+(100 animation-frame draws for 111 frames).
+
+| Additional check | Result |
+|---|---|
+| Canvas size | display width 949 px at DPR 1 gives an intrinsic 949 × 593 canvas; the context survives a redraw when the size does not change |
+| Stacking order | lower red, moving green and upper blue blocks sampled during the drag: red, green and blue stayed at their expected positions; green moved from x = 100 to x = 192 |
+| Mobile pan | at 390 × 844, a 120 px drag scrolled only the preview; a longer drag reached the preview maximum (364 px), then scrolled the questionnaire page from 765 px to 901 px |
+
 ## Language switch in a real browser — 21/12/2026
 
 Chrome 159.0.8154.112, headless, local server, driven through the Chrome DevTools
