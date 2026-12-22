@@ -110,7 +110,8 @@ the questionnaire page.
 - **Everything is data.** Adding a question, a section or a whole brief never
   touches `assets/js/`.
 - **A brief never redeclares a shared step.** `data/socle.json` holds contact,
-  budget/schedule and remarks once for all briefs.
+  budget/schedule and remarks once for all briefs. A brief may override single
+  shared fields with `sharedOverrides` (hide a question, change a slider range).
 - **A hidden field is neither validated nor exported**, and its stale error is
   cleared.
 - **"I don't know" is a first-class answer**: the control is disabled, the step
@@ -149,7 +150,9 @@ WCAG 2.2 AA is the target. Required controls carry native `required`; a radio
 group puts `required` on each radio, and a required checkbox group announces
 "Required" in its legend. An asterisk hidden from assistive technologies and a
 translated "* Required" note complete the visual cue. Error messages live in a permanent
-`role="alert"` node so they are announced when they fill. The budget slider is
+`role="alert"` node so they are announced when they fill. Help opens from a
+question-mark button carrying `aria-expanded`; the step list is a navigation
+landmark whose current link carries `aria-current`. The budget slider is
 decorative (the number input is the keyboard path), the confirmation uses the
 native `<dialog>`, focus moves to the step title, `prefers-reduced-motion` is
 respected and touch targets are at least 44 px.

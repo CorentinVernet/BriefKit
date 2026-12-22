@@ -64,7 +64,20 @@ becomes the URL `#/<id>` and the `sessionStorage` key, so it must be stable.
   | `remarks` | one free-text field |
 
   Never redeclare them: `check-schema.mjs` fails on a step id that collides with
-  a shared step, and on an id in `order` that exists nowhere.
+  a shared step, and on an id in `order` that exists nowhere. A brief may override
+  a single shared field without redeclaring the step, using `section.field` keys:
+
+  ```json
+  "sharedOverrides": {
+    "schedule": {
+      "money.monthly": { "hidden": true },
+      "money.amount": { "min": 300, "max": 5000, "step": 50 }
+    }
+  }
+  ```
+
+  The allowed override properties are `hidden`, `min`, `max`, `step` and
+  `allowNoMaximum`; `check-schema.mjs` checks the target step, field and types.
 - A step holds `sections`, a section holds `fields`. Field types:
   `text`, `email`, `tel`, `url`, `number`, `textarea`, `radio`,
   `checkbox-group`, `select`, `slider`, `repeat`, `boolean`, `preset`, `mockup`,

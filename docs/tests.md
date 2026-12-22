@@ -12,13 +12,13 @@ npm test        # routes + a full boot + one complete journey in jsdom
 
 | Check | Result |
 |---|---|
-| Translations | 6 languages × 316 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
-| Schema | 4 briefs, 3 shared steps, 13 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
+| Translations | 6 languages × 322 common keys; brief bundles website 269, PC 170, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
+| Schema | 4 briefs, 3 shared steps, 16 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
 | Security | 17 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
-| Accessibility (static) | 3 pages, 49 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
-| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, mockup step rendered, French/English step and recap language changes, one complete PC journey |
+| Accessibility (static) | 3 pages, 50 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
+| Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, clickable step list with `aria-current`, mockup step rendered, French/English step and recap language changes, one complete PC journey with step migration, shared budget override, draft storage and gated exports |
 | `npm audit` | 0 vulnerabilities |
 
 ## PDF export in a real browser — 20/12/2026
@@ -115,6 +115,19 @@ coalesced some movements, and the editor produced at most one draw per frame
 | Memory cap | with a 6000 px high page and DPR 2 at 934 px display width, the three-canvas budget caps the scale at 1.076: the visible canvas and both drag caches are 1549 × 6455, for 30 million pixels across three canvases |
 | Stacking order | lower red, moving green and upper blue blocks sampled during the drag: red, green and blue stayed at their expected positions; green moved from x = 100 to x = 192 |
 | Mobile pan | at 390 × 844, a 120 px drag scrolled only the preview; a longer drag reached the preview maximum (364 px), then scrolled the questionnaire page from 765 px to 901 px |
+| Targets | all visible mockup-editor controls are at least 24 px; the width handle is 24 px wide; a press 10 px outside a block corner at fit zoom starts a resize (300 × 200 → 328 × 232) |
+
+## Gated recap and PDF in a real browser — 22/12/2026
+
+Chrome 159.0.8154.112, headless, local server. A PC brief was loaded with one
+filled optional section and missing required answers, then with the required
+contact details and preset supplied.
+
+| State | Result |
+|---|---|
+| Incomplete | the missing-answer list is shown, 2 filled sections remain visible, all 5 export buttons are disabled |
+| Complete | no missing-answer list, 4 sections, all export buttons enabled |
+| PDF | clicking "Download the PDF" produced a 12 433-byte file starting with `%PDF-` |
 
 ## Language switch in a real browser — 21/12/2026
 
