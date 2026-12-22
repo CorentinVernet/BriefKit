@@ -315,6 +315,25 @@ try {
   ) {
     report.error("the email-or-phone notice is not above the email and phone fields");
   }
+  const navToggle = doc.querySelector("#step-nav .step-nav__toggle");
+  if (
+    !navToggle ||
+    navToggle.getAttribute("aria-expanded") !== "false" ||
+    navToggle.getAttribute("aria-controls") !== "step-nav-list" ||
+    !doc.getElementById("step-nav-list")
+  ) {
+    report.error("the step menu toggle does not control its list correctly");
+  }
+  navToggle?.click();
+  await tick(20);
+  if (navToggle?.getAttribute("aria-expanded") !== "true") {
+    report.error("the step menu toggle did not open");
+  }
+  doc.querySelector('#step-nav a[href="#/website/step/contact"]')?.click();
+  await tick(20);
+  if (navToggle?.getAttribute("aria-expanded") !== "false") {
+    report.error("the step menu did not close after choosing a step");
+  }
   const siteNavLinks = [...doc.querySelectorAll("#step-nav a")];
   const siteCurrent = [...doc.querySelectorAll('#step-nav [aria-current="step"]')];
   if (siteNavLinks.length !== 9) {

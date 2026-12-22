@@ -354,7 +354,30 @@ export class BriefSession {
     if (!nav) {
       return;
     }
-    const list = createElement("ol", { class: "step-nav__list" });
+    const listId = "step-nav-list";
+    const toggle = createElement(
+      "button",
+      {
+        class: "button button--ghost button--small step-nav__toggle",
+        type: "button",
+        "aria-expanded": "false",
+        "aria-controls": listId
+      },
+      [
+        createElement("span", { text: t("questionnaire.stepsNav") }),
+        createElement("span", {
+          class: "step-nav__chevron",
+          "aria-hidden": "true",
+          text: "\u25BE"
+        })
+      ]
+    );
+    const list = createElement("ol", { class: "step-nav__list", id: listId });
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("step-nav--open", open);
+    });
     this.data.steps.forEach((step, index) => {
       const link = createElement(
         "a",
@@ -372,9 +395,13 @@ export class BriefSession {
           createElement("span", { class: "step-nav__label", text: t(step.titleKey) })
         ]
       );
+      link.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        nav.classList.remove("step-nav--open");
+      });
       list.append(createElement("li", { class: "step-nav__item" }, [link]));
     });
-    nav.replaceChildren(list);
+    nav.replaceChildren(toggle, list);
   }
 
   /**
