@@ -23,6 +23,7 @@ const PAGE_BOTTOM_MARGIN = 80;
 const MAX_PAGE_HEIGHT = 6000;
 const MIN_PREVIEW_WIDTH = 280;
 const MAX_PREVIEW_WIDTH = 1920;
+const WIDTH_HANDLE_WIDTH = 24;
 const MAX_CANVAS_PIXELS = 30_000_000;
 
 export const MOCKUP_BREAKPOINTS = {
@@ -1722,7 +1723,10 @@ export function createMockupEditor({ value, onChange }) {
       ? (Number.parseFloat(scrollStyle.paddingLeft) || 0) +
         (Number.parseFloat(scrollStyle.paddingRight) || 0)
       : 0;
-    const availableWidth = Math.max(0, canvasScroll.clientWidth - horizontalPadding - 18);
+    const availableWidth = Math.max(
+      0,
+      canvasScroll.clientWidth - horizontalPadding - WIDTH_HANDLE_WIDTH
+    );
     const zoomValue =
       model.zoom === "fit"
         ? availableWidth > 0
@@ -2234,10 +2238,16 @@ export function createMockupEditor({ value, onChange }) {
     }
   }
 
-  function hoverCursor(point) {
+  function handleHitRadius(rect = canvas.getBoundingClientRect()) {
+    const bp = MOCKUP_BREAKPOINTS[model.activeBreakpoint];
+    const scale = rect.width > 0 ? rect.width / bp.width : 1;
+    return Math.max(12, 12 / Math.max(scale, 0.0001));
+  }
+
+  function hoverCursor(point, radius) {
     const selected = selectedBlock();
     if (selected) {
-      const handle = handleAt(selected, point);
+      const handle = handleAt(selected, point, radius);
       if (handle) {
         return handle === "nw" || handle === "se" ? "nwse-resize" : "nesw-resize";
       }
@@ -2249,7 +2259,8 @@ export function createMockupEditor({ value, onChange }) {
     if (drag || pan) {
       return;
     }
-    setCanvasCursor(hoverCursor(pointFromEvent(event)));
+    const rect = canvas.getBoundingClientRect();
+    setCanvasCursor(hoverCursor(pointFromEvent(event, rect), handleHitRadius(rect)));
   }
 
   function blockAt(point) {
@@ -2268,7 +2279,7 @@ export function createMockupEditor({ value, onChange }) {
     return null;
   }
 
-  function handleAt(block, point) {
+  function handleAt(block, point, radius = 12) {
     const handles = [
       ["nw", block.x, block.y],
       ["ne", block.x + block.w, block.y],
@@ -2276,7 +2287,7 @@ export function createMockupEditor({ value, onChange }) {
       ["se", block.x + block.w, block.y + block.h]
     ];
     for (const [name, x, y] of handles) {
-      if (Math.abs(point.x - x) <= 12 && Math.abs(point.y - y) <= 12) {
+      if (Math.abs(point.x - x) <= radius && Math.abs(point.y - y) <= radius) {
         return name;
       }
     }
@@ -2290,7 +2301,7 @@ export function createMockupEditor({ value, onChange }) {
     const point = pointFromEvent(event, rect, height);
     const selected = selectedBlock();
     if (selected) {
-      const handle = handleAt(selected, point);
+      const handle = handleAt(selected, point, handleHitRadius(rect));
       if (handle) {
         drag = {
           mode: "resize",
