@@ -1604,12 +1604,16 @@ export function createMockupEditor({ value, onChange }) {
     canvasWrap.style.width = `${displayWidth}px`;
     widthHandle.setAttribute("aria-valuenow", String(model.previewWidth));
     widthValue.textContent = t("mockup.widthValue", { width: model.previewWidth });
-    const renderScale = Math.min(
-      2,
-      Math.max(1, Math.sqrt(MAX_CANVAS_PIXELS / (bp.width * pageHeightValue)))
-    );
-    canvas.width = Math.max(1, Math.round(bp.width * renderScale));
-    canvas.height = Math.max(1, Math.round(pageHeightValue * renderScale));
+    const devicePixelRatio = Number(window.devicePixelRatio) || 1;
+    const renderScale = Math.min(2, (displayWidth * devicePixelRatio) / bp.width);
+    const canvasWidth = Math.max(1, Math.round(bp.width * renderScale));
+    const canvasHeight = Math.max(1, Math.round(pageHeightValue * renderScale));
+    if (canvas.width !== canvasWidth) {
+      canvas.width = canvasWidth;
+    }
+    if (canvas.height !== canvasHeight) {
+      canvas.height = canvasHeight;
+    }
     let ctx = null;
     try {
       ctx = canvas.getContext("2d");
