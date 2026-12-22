@@ -9,8 +9,10 @@ import { loadSite } from "./site.js";
 import { initI18n, announceLanguageChange, LANGUAGE_CHANGE_EVENT, t } from "./i18n.js";
 import { initThemeToggle, getActiveTheme } from "./theme.js";
 import { clearAllData } from "./store.js";
+import { initSkipLink } from "./skip-link.js";
 
 async function boot() {
+  initSkipLink();
   await loadSite();
   await initI18n();
 

@@ -181,6 +181,18 @@ try {
     }
   }
 
+  // The skip link moves focus to <main> and must not be routed as "#main".
+  const skipLink = doc.querySelector(".skip-link");
+  const skipHash = dom.window.location.hash;
+  skipLink.click();
+  await tick(20);
+  if (dom.window.location.hash !== skipHash) {
+    report.error(`the skip link changed the hash to "${dom.window.location.hash}"`);
+  }
+  if (doc.activeElement !== doc.getElementById("main")) {
+    report.error("the skip link did not move focus to the main content");
+  }
+
   // The wrong preference key written by an older version must disappear from
   // both contact envelopes when they are read.
   const legacyContact = {

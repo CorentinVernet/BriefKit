@@ -42,7 +42,7 @@ in the browser.
 ├─ assets/
 │  ├─ css/                   tokens, base, layout, components, form, summary, mockup, pages, print
 │  ├─ js/                    theme, language, i18n, router, store, migrate, fields,
-│  │                         questionnaire, document, pdf, mockup, briefs, app, pages
+│  │                         questionnaire, document, pdf, mockup, briefs, app, pages, skip-link
 │  ├─ icons/  vendor/        favicon and logo; pdf-lib with its licence and manifest
 ├─ data/
 │  ├─ briefs.json            the list of briefs (the only list)

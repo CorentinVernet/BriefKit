@@ -74,6 +74,9 @@ for (const file of pages) {
   if (!/class="skip-link"/.test(html)) {
     report.error(`${file}: no skip link`);
   }
+  if (!/<main\b[^>]*\btabindex="-1"/.test(html)) {
+    report.error(`${file}: <main> is not programmatically focusable`);
+  }
 
   /* ---------- Ids ---------- */
 

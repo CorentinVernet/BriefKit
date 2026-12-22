@@ -15,7 +15,7 @@ npm test        # routes + a full boot + one complete journey in jsdom
 | Translations | 6 languages × 316 common keys; brief bundles website 269, PC 169, demo 29, skeleton 11 keys; key parity, no brief redefining a shared key, placeholders identical |
 | Schema | 4 briefs, 3 shared steps, 13 own steps; every preset value resolves, every `showIf` resolves, no duplicated "I don't know", no bypassable required field |
 | Document | every section, source and six-language title coherent for all four briefs |
-| Security | 16 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
+| Security | 17 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
 | Accessibility (static) | 3 pages, 49 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
 | Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, mockup step rendered, French/English step and recap language changes, one complete PC journey |

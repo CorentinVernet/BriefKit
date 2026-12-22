@@ -22,6 +22,7 @@ import { initThemeToggle, getActiveTheme } from "./theme.js";
 import { initRouter, parseRoute, navigate, replaceRoute, routes } from "./router.js";
 import { loadActiveBriefs, findBrief, briefStepCount } from "./briefs.js";
 import { clearAllData, forgetContact } from "./store.js";
+import { initSkipLink } from "./skip-link.js";
 import { BriefSession } from "./questionnaire.js";
 import { createElement } from "./fields.js";
 
@@ -383,6 +384,7 @@ function wireGlobalActions() {
 
 async function boot() {
   cacheDom();
+  initSkipLink();
   await loadSite();
   await initI18n();
 
