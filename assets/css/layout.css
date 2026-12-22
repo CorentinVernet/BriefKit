@@ -281,6 +281,54 @@
   max-width: 96rem;
 }
 
+.step-nav {
+  margin-block: var(--space-3);
+}
+
+.step-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-size);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.step-nav__link:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.step-nav__link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.step-nav__link[aria-current="step"] {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
+.step-nav__number {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .questionnaire__head {
   display: grid;
   gap: var(--space-2);

@@ -303,12 +303,30 @@ try {
   if (dom.window.location.hash !== "#/website/step/contact") {
     report.error(`#/website/start must rewrite the address to the first step, got "${dom.window.location.hash}"`);
   }
+  const siteNavLinks = [...doc.querySelectorAll("#step-nav a")];
+  const siteCurrent = [...doc.querySelectorAll('#step-nav [aria-current="step"]')];
+  if (siteNavLinks.length !== 9) {
+    report.error(`the website step list shows ${siteNavLinks.length} link(s), expected 9`);
+  }
+  if (siteCurrent.length !== 1 || siteCurrent[0].getAttribute("href") !== "#/website/step/contact") {
+    report.error("the step list does not mark the current contact step with aria-current");
+  }
 
   await go("#/website/step/project");
   const secondStep = doc.getElementById("step-title")?.textContent ?? "";
   if (!secondStep.trim() || secondStep === firstStep) {
     report.error("#/website/step/project did not render the second step");
   }
+  const projectCurrent = doc.querySelector('#step-nav [aria-current="step"]');
+  if (projectCurrent?.getAttribute("href") !== "#/website/step/project") {
+    report.error("the step list does not follow navigation to the project step");
+  }
+  doc.querySelector('#step-nav a[href="#/website/step/contact"]')?.click();
+  await tick(120);
+  if (!dom.window.location.hash.includes("/step/contact")) {
+    report.error("clicking a step in the step list did not navigate");
+  }
+  await go("#/website/step/project");
 
   // The optional mockup step must render its editor in the static test too.
   await go("#/website/step/mockup");

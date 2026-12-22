@@ -134,7 +134,8 @@
     "repeatItem": "Elemento {number}",
     "required": "Obbligatorio",
     "requiredNote": "* obbligatorio",
-    "unknown": "Non lo so"
+    "unknown": "Non lo so",
+    "stepsNav": "Passaggi"
   },
   "steps": {
     "contact": {

@@ -134,7 +134,8 @@
     "repeatItem": "Eintrag {number}",
     "required": "Pflichtfeld",
     "requiredNote": "* Pflichtfeld",
-    "unknown": "Ich weiß es nicht"
+    "unknown": "Ich weiß es nicht",
+    "stepsNav": "Schritte"
   },
   "steps": {
     "contact": {

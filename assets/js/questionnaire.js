@@ -283,6 +283,34 @@ export class BriefSession {
     return this.data.steps.findIndex((step) => step.id === stepId);
   }
 
+  renderStepNav(currentIndex) {
+    const nav = this.host.stepNav;
+    if (!nav) {
+      return;
+    }
+    const list = createElement("ol", { class: "step-nav__list" });
+    this.data.steps.forEach((step, index) => {
+      const link = createElement(
+        "a",
+        {
+          class: "step-nav__link",
+          href: routes.step(this.briefId, step.id),
+          "aria-current": index === currentIndex ? "step" : null
+        },
+        [
+          createElement("span", {
+            class: "step-nav__number",
+            "aria-hidden": "true",
+            text: String(index + 1)
+          }),
+          createElement("span", { class: "step-nav__label", text: t(step.titleKey) })
+        ]
+      );
+      list.append(createElement("li", { class: "step-nav__item" }, [link]));
+    });
+    nav.replaceChildren(list);
+  }
+
   /**
    * Renders one step.
    * @param {number} index
@@ -371,6 +399,7 @@ export class BriefSession {
     host.progressBar.setAttribute("aria-label", progressLabel);
     host.progressText.textContent = progressLabel;
 
+    this.renderStepNav(index);
     host.prev.disabled = index === 0;
     host.next.textContent = index === total - 1 ? t("nav.finish") : t("nav.next");
 

@@ -134,7 +134,8 @@
     "repeatItem": "Item {number}",
     "required": "Required",
     "requiredNote": "* Required",
-    "unknown": "I don't know"
+    "unknown": "I don't know",
+    "stepsNav": "Steps"
   },
   "steps": {
     "contact": {

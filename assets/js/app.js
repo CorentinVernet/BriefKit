@@ -53,6 +53,7 @@ function cacheDom() {
   dom.form = document.getElementById("questionnaire-form");
   dom.progressBar = document.getElementById("progress-bar");
   dom.progressText = document.getElementById("progress-text");
+  dom.stepNav = document.getElementById("step-nav");
   dom.prev = document.getElementById("btn-prev");
   dom.next = document.getElementById("btn-next");
   dom.announcer = document.getElementById("step-announcer");
@@ -180,6 +181,7 @@ async function ensureSession(briefId) {
     content: dom.content,
     progressBar: dom.progressBar,
     progressText: dom.progressText,
+    stepNav: dom.stepNav,
     prev: dom.prev,
     next: dom.next,
     announcer: dom.announcer,
