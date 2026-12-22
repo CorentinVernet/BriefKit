@@ -24,7 +24,6 @@
       "help": "Escolha o perfil mais próximo. Tudo continua editável e o montador vai ajustar de qualquer forma."
     },
     "customize": {
-      "title": "O que o PC deve fazer por você?",
       "intro": "Aqui não há referências de componentes: são necessidades que o montador traduz em peças. Altere o que quiser.",
       "performance": "Desempenho",
       "cpuLevel": "Nível do processador",
@@ -84,6 +83,12 @@
       "screenRefresh": "Taxa de atualização",
       "notes": "Detalhes dos outros periféricos",
       "notesHelp": "Por exemplo: teclado mecânico, rato sem fios, webcam 1080p."
+    },
+    "performance": {
+      "title": "Desempenho e armazenamento"
+    },
+    "case": {
+      "title": "Caixa e refrigeração"
     }
   },
   "questionnaire": {

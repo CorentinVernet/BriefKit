@@ -23,7 +23,35 @@
 
 /** @type {Record<string, Record<number, Migration>>} */
 const MIGRATIONS = {
-  demo: {}
+  demo: {},
+  pc: {
+    1: (answers) => {
+      const stepBySection = {
+        performance: "performance",
+        storage: "performance",
+        cooling: "case",
+        case: "case",
+        connectivity: "connectivity",
+        software: "software"
+      };
+      const migrated = {};
+
+      for (const [path, answer] of Object.entries(answers)) {
+        if (!path.startsWith("customize.")) {
+          migrated[path] = answer;
+          continue;
+        }
+        const [, section, ...rest] = path.split(".");
+        const step = stepBySection[section];
+        if (!step || rest.length === 0) {
+          continue;
+        }
+        migrated[`${step}.${section}.${rest.join(".")}`] = answer;
+      }
+
+      return migrated;
+    }
+  }
 };
 
 /**

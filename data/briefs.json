@@ -30,7 +30,7 @@
       "status": "active",
       "order": 20,
       "minutes": 8,
-      "schemaVersion": 1,
+      "schemaVersion": 2,
       "names": {
         "en": "PC build brief",
         "fr": "Cahier des charges — PC fixe",

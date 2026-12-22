@@ -24,7 +24,6 @@
       "help": "Scegli il profilo più vicino. Tutto resta modificabile e l'assemblatore adatterà comunque."
     },
     "customize": {
-      "title": "Cosa deve fare il PC per te?",
       "intro": "Qui non ci sono riferimenti di componenti: sono esigenze che l'assemblatore traduce in pezzi. Cambia ciò che vuoi.",
       "performance": "Prestazioni",
       "cpuLevel": "Livello del processore",
@@ -84,6 +83,12 @@
       "screenRefresh": "Frequenza di aggiornamento",
       "notes": "Dettagli per le altre periferiche",
       "notesHelp": "Per esempio: tastiera meccanica, mouse senza fili, webcam 1080p."
+    },
+    "performance": {
+      "title": "Prestazioni e archiviazione"
+    },
+    "case": {
+      "title": "Case e raffreddamento"
     }
   },
   "questionnaire": {

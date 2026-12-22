@@ -109,21 +109,21 @@
       "id": "performance",
       "titleKey": "steps.customize.performance",
       "sources": [
-        "customize"
+        "performance"
       ],
       "fields": [
         {
-          "step": "customize",
+          "step": "performance",
           "section": "performance",
           "id": "cpuLevel"
         },
         {
-          "step": "customize",
+          "step": "performance",
           "section": "performance",
           "id": "gpuLevel"
         },
         {
-          "step": "customize",
+          "step": "performance",
           "section": "performance",
           "id": "ram"
         }
@@ -133,21 +133,21 @@
       "id": "storage",
       "titleKey": "steps.customize.storage",
       "sources": [
-        "customize"
+        "performance"
       ],
       "fields": [
         {
-          "step": "customize",
+          "step": "performance",
           "section": "storage",
           "id": "storageType"
         },
         {
-          "step": "customize",
+          "step": "performance",
           "section": "storage",
           "id": "storageCapacity"
         },
         {
-          "step": "customize",
+          "step": "performance",
           "section": "storage",
           "id": "extraDrives"
         }
@@ -157,16 +157,16 @@
       "id": "cooling",
       "titleKey": "steps.customize.cooling",
       "sources": [
-        "customize"
+        "case"
       ],
       "fields": [
         {
-          "step": "customize",
+          "step": "case",
           "section": "cooling",
           "id": "coolingLevel"
         },
         {
-          "step": "customize",
+          "step": "case",
           "section": "cooling",
           "id": "coolingType"
         }
@@ -176,31 +176,31 @@
       "id": "case",
       "titleKey": "steps.customize.case",
       "sources": [
-        "customize"
+        "case"
       ],
       "fields": [
         {
-          "step": "customize",
+          "step": "case",
           "section": "case",
           "id": "caseSize"
         },
         {
-          "step": "customize",
+          "step": "case",
           "section": "case",
           "id": "caseStyle"
         },
         {
-          "step": "customize",
+          "step": "case",
           "section": "case",
           "id": "rgb"
         },
         {
-          "step": "customize",
+          "step": "case",
           "section": "case",
           "id": "glassPanel"
         },
         {
-          "step": "customize",
+          "step": "case",
           "section": "case",
           "id": "noiseLevel"
         }
@@ -210,26 +210,26 @@
       "id": "connectivity",
       "titleKey": "steps.customize.connectivity",
       "sources": [
-        "customize"
+        "connectivity"
       ],
       "fields": [
         {
-          "step": "customize",
+          "step": "connectivity",
           "section": "connectivity",
           "id": "wireless"
         },
         {
-          "step": "customize",
+          "step": "connectivity",
           "section": "connectivity",
           "id": "usbCount"
         },
         {
-          "step": "customize",
+          "step": "connectivity",
           "section": "connectivity",
           "id": "cardReader"
         },
         {
-          "step": "customize",
+          "step": "connectivity",
           "section": "connectivity",
           "id": "upgradable"
         }
@@ -239,31 +239,31 @@
       "id": "software",
       "titleKey": "steps.customize.softwareSection",
       "sources": [
-        "customize"
+        "software"
       ],
       "fields": [
         {
-          "step": "customize",
+          "step": "software",
           "section": "software",
           "id": "osSystem"
         },
         {
-          "step": "customize",
+          "step": "software",
           "section": "software",
           "id": "osLicense"
         },
         {
-          "step": "customize",
+          "step": "software",
           "section": "software",
           "id": "osInstall"
         },
         {
-          "step": "customize",
+          "step": "software",
           "section": "software",
           "id": "software"
         },
         {
-          "step": "customize",
+          "step": "software",
           "section": "software",
           "id": "otherRequests"
         }

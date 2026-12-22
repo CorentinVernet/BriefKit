@@ -1,11 +1,14 @@
 {
   "id": "pc",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "order": [
     "contact",
     "usage",
     "preset",
-    "customize",
+    "performance",
+    "case",
+    "connectivity",
+    "software",
     "peripherals",
     "schedule",
     "remarks"
@@ -201,17 +204,22 @@
               "labelKey": "steps.preset.choice",
               "helpKey": "steps.preset.help",
               "required": true,
-              "applyToStep": "customize",
               "allowCustom": true,
-              "unknownAllowed": false
+              "unknownAllowed": false,
+              "applyToSteps": [
+                "performance",
+                "case",
+                "connectivity",
+                "software"
+              ]
             }
           ]
         }
       ]
     },
     {
-      "id": "customize",
-      "titleKey": "steps.customize.title",
+      "id": "performance",
+      "titleKey": "steps.performance.title",
       "introKey": "steps.customize.intro",
       "sections": [
         {
@@ -266,27 +274,13 @@
               "optionsKey": "questionnaire.options.yesNoUnknown"
             }
           ]
-        },
-        {
-          "id": "cooling",
-          "titleKey": "steps.customize.cooling",
-          "fields": [
-            {
-              "id": "coolingLevel",
-              "type": "radio",
-              "labelKey": "steps.customize.coolingLevel",
-              "helpKey": "steps.customize.coolingLevelHelp",
-              "optionsKey": "questionnaire.options.coolingLevels"
-            },
-            {
-              "id": "coolingType",
-              "type": "radio",
-              "labelKey": "steps.customize.coolingType",
-              "helpKey": "steps.customize.coolingTypeHelp",
-              "optionsKey": "questionnaire.options.coolingTypes"
-            }
-          ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "titleKey": "steps.case.title",
+      "sections": [
         {
           "id": "case",
           "titleKey": "steps.customize.case",
@@ -327,8 +321,33 @@
           ]
         },
         {
+          "id": "cooling",
+          "titleKey": "steps.customize.cooling",
+          "fields": [
+            {
+              "id": "coolingLevel",
+              "type": "radio",
+              "labelKey": "steps.customize.coolingLevel",
+              "helpKey": "steps.customize.coolingLevelHelp",
+              "optionsKey": "questionnaire.options.coolingLevels"
+            },
+            {
+              "id": "coolingType",
+              "type": "radio",
+              "labelKey": "steps.customize.coolingType",
+              "helpKey": "steps.customize.coolingTypeHelp",
+              "optionsKey": "questionnaire.options.coolingTypes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "connectivity",
+      "titleKey": "steps.customize.connectivity",
+      "sections": [
+        {
           "id": "connectivity",
-          "titleKey": "steps.customize.connectivity",
           "fields": [
             {
               "id": "wireless",
@@ -358,10 +377,15 @@
               "optionsKey": "questionnaire.options.yesNoUnknown"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "software",
+      "titleKey": "steps.customize.softwareSection",
+      "sections": [
         {
           "id": "software",
-          "titleKey": "steps.customize.softwareSection",
           "fields": [
             {
               "id": "osSystem",

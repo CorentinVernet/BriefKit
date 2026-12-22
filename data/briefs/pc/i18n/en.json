@@ -24,7 +24,6 @@
       "help": "Pick the closest profile. Everything stays editable, and the builder will adjust it anyway."
     },
     "customize": {
-      "title": "What should the PC do for you?",
       "intro": "Nothing here is a component reference: these are needs the builder turns into parts. Change anything you like.",
       "performance": "Performance",
       "cpuLevel": "Processor level",
@@ -84,6 +83,12 @@
       "screenRefresh": "Refresh rate",
       "notes": "Details for the other peripherals",
       "notesHelp": "For example: mechanical keyboard, wireless mouse, 1080p webcam."
+    },
+    "performance": {
+      "title": "Performance and storage"
+    },
+    "case": {
+      "title": "Case and cooling"
     }
   },
   "questionnaire": {

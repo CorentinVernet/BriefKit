@@ -77,6 +77,42 @@ for (const [key, value] of Object.entries(expectedRoutes)) {
   }
 }
 
+// The PC step split migrates the old "customize" answer paths.
+const { migrateProgress } = await import("../assets/js/migrate.js");
+const oldPc = {
+  schemaVersion: 1,
+  answers: {
+    "contact.identity.fullName": { value: "Camille" },
+    "customize.performance.cpuLevel": { value: "high" },
+    "customize.storage.storageType": { value: "ssd" },
+    "customize.cooling.coolingLevel": { value: "quiet" },
+    "customize.case.caseSize": { value: "mid" },
+    "customize.connectivity.wireless": { value: ["wifi"] },
+    "customize.software.osSystem": { value: "win11" }
+  }
+};
+const migratedPc = migrateProgress("pc", oldPc, 2);
+if (!migratedPc.compatible) {
+  report.error("the PC v1 to v2 migration was reported as incompatible");
+}
+const expectedPcAnswers = {
+  "performance.performance.cpuLevel": "high",
+  "performance.storage.storageType": "ssd",
+  "case.cooling.coolingLevel": "quiet",
+  "case.case.caseSize": "mid",
+  "connectivity.connectivity.wireless": ["wifi"],
+  "software.software.osSystem": "win11"
+};
+for (const [path, value] of Object.entries(expectedPcAnswers)) {
+  const actual = migratedPc.answers[path]?.value;
+  if (JSON.stringify(actual) !== JSON.stringify(value)) {
+    report.error(`PC migration did not map "${path}" correctly`);
+  }
+}
+if (Object.keys(migratedPc.answers).some((path) => path.startsWith("customize."))) {
+  report.error("the PC migration left a customize.* answer behind");
+}
+
 /* ---------- 2. Boot in jsdom ---------- */
 
 const html = await readFile(path.join(ROOT, "index.html"), "utf8");
@@ -491,7 +527,14 @@ try {
   submit();
   await tick(150);
 
-  // Customise, peripherals, schedule and remarks have no required answer.
+  // Performance/storage, case/cooling, connectivity, software, peripherals,
+  // schedule and remarks have no required answer.
+  submit();
+  await tick(150);
+  submit();
+  await tick(150);
+  submit();
+  await tick(150);
   submit();
   await tick(150);
   submit();

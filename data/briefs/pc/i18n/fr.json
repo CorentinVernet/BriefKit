@@ -24,7 +24,6 @@
       "help": "Choisissez le profil le plus proche. Tout reste modifiable, et le monteur ajustera de toute façon."
     },
     "customize": {
-      "title": "Que doit faire le PC pour vous ?",
       "intro": "Rien ici n'est une référence de composant : ce sont des besoins que le monteur traduit en pièces. Modifiez ce que vous voulez.",
       "performance": "Performance",
       "cpuLevel": "Niveau de processeur",
@@ -84,6 +83,12 @@
       "screenRefresh": "Fréquence d'affichage",
       "notes": "Précisions pour les autres périphériques",
       "notesHelp": "Par exemple : clavier mécanique, souris sans fil, webcam 1080p."
+    },
+    "performance": {
+      "title": "Performances et stockage"
+    },
+    "case": {
+      "title": "Boîtier et refroidissement"
     }
   },
   "questionnaire": {

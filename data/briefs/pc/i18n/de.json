@@ -24,7 +24,6 @@
       "help": "Wähle das nächste Profil. Alles bleibt änderbar, und der PC-Bauer passt es ohnehin an."
     },
     "customize": {
-      "title": "Was soll der PC für dich tun?",
       "intro": "Hier steht kein Bauteilname: das sind Bedürfnisse, die der PC-Bauer in Teile übersetzt. Ändere, was du willst.",
       "performance": "Leistung",
       "cpuLevel": "Prozessor-Niveau",
@@ -84,6 +83,12 @@
       "screenRefresh": "Bildwiederholrate",
       "notes": "Details zum übrigen Zubehör",
       "notesHelp": "Zum Beispiel: mechanische Tastatur, kabellose Maus, 1080p-Webcam."
+    },
+    "performance": {
+      "title": "Leistung und Speicher"
+    },
+    "case": {
+      "title": "Gehäuse und Kühlung"
     }
   },
   "questionnaire": {
