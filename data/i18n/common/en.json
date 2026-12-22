@@ -143,7 +143,7 @@
       "email": "Email address",
       "fullName": "Your name",
       "intro": "So the professional knows who is asking and how to reach you.",
-      "notice": "Only the name and one way to reach you are required. Nothing is sent to a server: these details stay in this browser for 30 days, so a returning visit skips this step.",
+      "notice": "Only the name and one way to reach you are required. Nothing is sent to a server: these details stay in this browser only while this tab is open, unless you tick “Remember my contact details on this device” below to keep them for 30 days.",
       "phone": "Phone number",
       "preferredContact": "Preferred contact method",
       "remember": "Remember my contact details on this device",

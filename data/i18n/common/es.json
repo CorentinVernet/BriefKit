@@ -143,7 +143,7 @@
       "email": "Dirección de correo electrónico",
       "fullName": "Tu nombre",
       "intro": "Para que el proveedor sepa quién le escribe y cómo contactarte.",
-      "notice": "Solo el nombre y una forma de contactarte son obligatorios. Nada se envía a un servidor: estos datos se quedan en este navegador durante 30 días, para que tu próxima visita salte este paso.",
+      "notice": "Solo el nombre y una forma de contactarte son obligatorios. Nada se envía a un servidor: estos datos permanecen en este navegador solo mientras esta pestaña esté abierta, a menos que marques «Recordar mis datos de contacto en este dispositivo» abajo para conservarlos 30 días.",
       "phone": "Número de teléfono",
       "preferredContact": "Medio de contacto preferido",
       "remember": "Recordar mis datos de contacto en este dispositivo",

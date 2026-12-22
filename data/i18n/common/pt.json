@@ -143,7 +143,7 @@
       "email": "Endereço de e-mail",
       "fullName": "O seu nome",
       "intro": "Para que o prestador saiba quem lhe escreve e como o contactar.",
-      "notice": "Só o nome e uma forma de o contactar são obrigatórios. Nada é enviado a um servidor: estes dados ficam neste navegador durante 30 dias, para que uma visita seguinte salte este passo.",
+      "notice": "Só o nome e uma forma de o contactar são obrigatórios. Nada é enviado a um servidor: estes dados ficam neste navegador apenas enquanto este separador estiver aberto, a menos que marque «Lembrar os meus contactos neste dispositivo» abaixo para os guardar durante 30 dias.",
       "phone": "Número de telefone",
       "preferredContact": "Meio de contacto preferido",
       "remember": "Lembrar os meus contactos neste dispositivo",

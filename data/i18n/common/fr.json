@@ -143,7 +143,7 @@
       "email": "Adresse e-mail",
       "fullName": "Votre nom",
       "intro": "Pour que le prestataire sache qui lui écrit et comment vous joindre.",
-      "notice": "Seuls le nom et un moyen de vous joindre sont obligatoires. Rien n'est envoyé à un serveur : ces coordonnées restent dans ce navigateur pendant 30 jours, pour que votre prochaine visite saute cette étape.",
+      "notice": "Seuls le nom et un moyen de vous joindre sont obligatoires. Rien n'est envoyé à un serveur : ces coordonnées restent dans ce navigateur uniquement tant que cet onglet est ouvert, sauf si vous cochez « Se souvenir de mes coordonnées sur cet appareil » ci-dessous pour les conserver 30 jours.",
       "phone": "Numéro de téléphone",
       "preferredContact": "Moyen de contact préféré",
       "remember": "Se souvenir de mes coordonnées sur cet appareil",

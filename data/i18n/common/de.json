@@ -143,7 +143,7 @@
       "email": "E-Mail-Adresse",
       "fullName": "Ihr Name",
       "intro": "Damit der Dienstleister weiß, wer schreibt und wie Sie erreichbar sind.",
-      "notice": "Nur der Name und ein Weg, Sie zu erreichen, sind Pflicht. Nichts wird an einen Server gesendet: diese Angaben bleiben 30 Tage in diesem Browser, damit ein späterer Besuch diesen Schritt überspringt.",
+      "notice": "Nur der Name und ein Weg, Sie zu erreichen, sind Pflicht. Nichts wird an einen Server gesendet: Diese Angaben bleiben nur in diesem Browser, solange dieser Tab geöffnet ist, es sei denn, Sie aktivieren unten „Meine Kontaktdaten auf diesem Gerät speichern“, um sie 30 Tage zu behalten.",
       "phone": "Telefonnummer",
       "preferredContact": "Bevorzugter Kontaktweg",
       "remember": "Meine Kontaktdaten auf diesem Gerät speichern",

@@ -74,6 +74,16 @@ function compareSets(label, bundles) {
 const common = await loadCommon();
 compareSets("common", common);
 
+// The contact notice must point to the remember option instead of promising an
+// unconditional 30-day retention.
+for (const language of LANGUAGES) {
+  const notice = common[language]?.steps?.contact?.notice ?? "";
+  const remember = common[language]?.steps?.contact?.remember ?? "";
+  if (remember && !notice.includes(remember)) {
+    report.error(`common/${language}: the contact notice does not mention the remember option`);
+  }
+}
+
 /* ---------- Brief bundles ---------- */
 
 const { briefs } = await loadBriefs();
