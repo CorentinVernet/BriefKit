@@ -112,6 +112,7 @@ coalesced some movements, and the editor produced at most one draw per frame
 | Additional check | Result |
 |---|---|
 | Canvas size | display width 949 px at DPR 1 gives an intrinsic 949 × 593 canvas; the context survives a redraw when the size does not change |
+| Memory cap | with a 6000 px high page and DPR 2 at 934 px display width, the three-canvas budget caps the scale at 1.076: the visible canvas and both drag caches are 1549 × 6455, for 30 million pixels across three canvases |
 | Stacking order | lower red, moving green and upper blue blocks sampled during the drag: red, green and blue stayed at their expected positions; green moved from x = 100 to x = 192 |
 | Mobile pan | at 390 × 844, a 120 px drag scrolled only the preview; a longer drag reached the preview maximum (364 px), then scrolled the questionnaire page from 765 px to 901 px |
 

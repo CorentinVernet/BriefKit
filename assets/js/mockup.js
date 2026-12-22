@@ -1735,7 +1735,13 @@ export function createMockupEditor({ value, onChange }) {
     widthHandle.setAttribute("aria-valuenow", String(model.previewWidth));
     widthValue.textContent = t("mockup.widthValue", { width: model.previewWidth });
     const devicePixelRatio = Number(window.devicePixelRatio) || 1;
-    const renderScale = Math.min(2, (displayWidth * devicePixelRatio) / bp.width);
+    // A drag keeps three canvases alive: the visible one and its two static
+    // caches. Reserve a third of the memory budget for each.
+    const renderScale = Math.min(
+      2,
+      (displayWidth * devicePixelRatio) / bp.width,
+      Math.sqrt(MAX_CANVAS_PIXELS / 3 / (bp.width * pageHeightValue))
+    );
     currentRenderScale = renderScale;
     const canvasWidth = Math.max(1, Math.round(bp.width * renderScale));
     const canvasHeight = Math.max(1, Math.round(pageHeightValue * renderScale));
