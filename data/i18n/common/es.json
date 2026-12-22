@@ -209,7 +209,9 @@
     "shareText": "Aquí está mi pliego de condiciones.",
     "subtitle": "Comprueba las respuestas y descarga el documento.",
     "title": "Tu pliego de condiciones",
-    "yes": "Sí"
+    "yes": "Sí",
+    "missingTitle": "Completa estos campos antes de exportar",
+    "missingText": "El resumen sigue visible, pero el PDF y las demás exportaciones permanecen desactivados hasta completar estas respuestas."
   },
   "validation": {
     "email": "Indica una dirección de correo válida, como nombre@ejemplo.es.",

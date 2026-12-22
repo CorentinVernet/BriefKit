@@ -209,7 +209,9 @@
     "shareText": "Voici mon cahier des charges.",
     "subtitle": "Vérifiez les réponses, puis téléchargez le document.",
     "title": "Votre cahier des charges",
-    "yes": "Oui"
+    "yes": "Oui",
+    "missingTitle": "Complétez ces champs avant l'export",
+    "missingText": "Le récapitulatif reste visible, mais le PDF et les autres exports sont désactivés tant que ces réponses ne sont pas complètes."
   },
   "validation": {
     "email": "Indiquez une adresse e-mail valide, du type nom@exemple.fr.",

@@ -209,7 +209,9 @@
     "shareText": "Hier ist mein Lastenheft.",
     "subtitle": "Prüfen Sie die Antworten und laden Sie dann das Dokument herunter.",
     "title": "Ihr Lastenheft",
-    "yes": "Ja"
+    "yes": "Ja",
+    "missingTitle": "Fülle diese Felder vor dem Export aus",
+    "missingText": "Die Zusammenfassung bleibt sichtbar, aber PDF und andere Exporte sind deaktiviert, bis diese Antworten vollständig sind."
   },
   "validation": {
     "email": "Geben Sie eine gültige E-Mail-Adresse an, zum Beispiel name@beispiel.de.",

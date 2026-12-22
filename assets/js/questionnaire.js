@@ -89,6 +89,7 @@ export class BriefSession {
     this.answers = {};
     this.currentStepId = null;
     this.draftPath = null;
+    this.pendingFocusPath = null;
     this.renderedFields = [];
     this.renderedSections = [];
     this.saveTimer = 0;
@@ -476,6 +477,21 @@ export class BriefSession {
     if (focus) {
       heading.focus({ preventScroll: true });
     }
+    if (this.pendingFocusPath) {
+      const rendered = this.renderedFields.find((item) => item.path === this.pendingFocusPath);
+      if (rendered && !rendered.wrapper.hidden) {
+        this.pendingFocusPath = null;
+        const control = rendered.wrapper.querySelector(
+          ".field__control-slot input, .field__control-slot select, .field__control-slot textarea"
+        );
+        if (control) {
+          control.focus();
+          if (typeof rendered.wrapper.scrollIntoView === "function") {
+            rendered.wrapper.scrollIntoView({ block: "center" });
+          }
+        }
+      }
+    }
   }
 
   /** Re-renders the visible view after a language change, without stealing focus. */
@@ -601,8 +617,73 @@ export class BriefSession {
     return true;
   }
 
-  /* ---------- The written brief ---------- */
+  /**
+   * Every visible field that still needs an answer (required, invalid or covered
+   * by a section-level rule), in document order.
+   */
+  missingAnswers() {
+    const missing = [];
+    const seen = new Set();
+    const add = (step, section, field, message) => {
+      if (!field) {
+        return;
+      }
+      const path = answerPath(step, section, field);
+      if (seen.has(path)) {
+        return;
+      }
+      seen.add(path);
+      missing.push({ step, section, field, path, message });
+    };
 
+    for (const step of this.data.steps) {
+      for (const section of step.sections ?? []) {
+        if (!this.isSectionVisible(section)) {
+          continue;
+        }
+        for (const field of section.fields ?? []) {
+          if (!this.isVisible(step, section, field)) {
+            continue;
+          }
+          const path = answerPath(step, section, field);
+          const message = validateField(field, this.getAnswer(path));
+          if (message) {
+            add(step, section, field, message);
+          }
+        }
+
+        if (Array.isArray(section.requireOneOf)) {
+          const answered = section.requireOneOf.some((fieldId) => {
+            const answer = this.getAnswer(`${step.id}.${section.id}.${fieldId}`);
+            return String(answer.value ?? "").trim() !== "";
+          });
+          if (!answered) {
+            const field = section.requireOneOf
+              .map((fieldId) => section.fields?.find((item) => item.id === fieldId))
+              .find((item) => item && this.isVisible(step, section, item));
+            add(step, section, field, "validation.oneContactRequired");
+          }
+        }
+
+        if (section.requireTogether) {
+          const { field: controllerId, map, messageKey } = section.requireTogether;
+          const chosen = String(this.getAnswer(`${step.id}.${section.id}.${controllerId}`).value ?? "").trim();
+          const requiredId = map?.[chosen];
+          if (requiredId) {
+            const detail = this.getAnswer(`${step.id}.${section.id}.${requiredId}`);
+            if (String(detail.value ?? "").trim() === "") {
+              const field = section.fields?.find((item) => item.id === controllerId);
+              add(step, section, field, messageKey);
+            }
+          }
+        }
+      }
+    }
+
+    return missing;
+  }
+
+  /** The written brief */
   buildSections() {
     if (!this.data.document) {
       return [];
@@ -687,6 +768,7 @@ export class BriefSession {
   renderSummary({ focus = true } = {}) {
     const container = this.host.summaryContent;
     const identity = briefIdentity();
+    const missing = this.missingAnswers();
     container.replaceChildren(
       createElement("div", { class: "summary__head" }, [
         createElement("h1", { class: "summary__title", tabindex: "-1", text: identity.title }),
@@ -694,6 +776,46 @@ export class BriefSession {
         createElement("p", { class: "summary__meta", text: identity.disclaimer })
       ])
     );
+
+    if (missing.length > 0) {
+      const missingList = createElement("ul", { class: "summary__missing-list" });
+      for (const entry of missing) {
+        const link = createElement("a", {
+          class: "summary__missing-link",
+          href: routes.step(this.briefId, entry.step.id),
+          text: `${t(entry.step.titleKey)} — ${t(entry.field.labelKey)}`
+        });
+        link.addEventListener("click", (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+            return;
+          }
+          this.pendingFocusPath = entry.path;
+        });
+        missingList.append(
+          createElement("li", { class: "summary__missing-item" }, [
+            link,
+            createElement("span", {
+              class: "summary__missing-message",
+              text: t(entry.message)
+            })
+          ])
+        );
+      }
+      container.append(
+        createElement("section", {
+          class: "summary__missing",
+          "aria-labelledby": "summary-missing-title"
+        }, [
+          createElement("h2", {
+            class: "summary__missing-title",
+            id: "summary-missing-title",
+            text: t("summary.missingTitle")
+          }),
+          createElement("p", { class: "summary__missing-text", text: t("summary.missingText") }),
+          missingList
+        ])
+      );
+    }
 
     const sections = this.buildSections();
     if (sections.length === 0) {
@@ -730,11 +852,18 @@ export class BriefSession {
       );
     }
 
+    this.syncExports(missing.length === 0);
     this.updatePdfWarning();
     document.title = `${identity.title} · ${SITE.name}`;
     if (focus) {
       container.querySelector(".summary__title")?.focus({ preventScroll: true });
     }
+  }
+
+  syncExports(enabled) {
+    this.host.summaryActions?.querySelectorAll("[data-export]").forEach((button) => {
+      button.disabled = !enabled;
+    });
   }
 
   /**
@@ -774,6 +903,16 @@ export class BriefSession {
 
   /* ---------- Exports ---------- */
 
+  blockExport() {
+    if (this.missingAnswers().length === 0) {
+      return false;
+    }
+    if (this.mode === "summary") {
+      this.renderSummary({ focus: false });
+    }
+    return true;
+  }
+
   async createBlob() {
     const identity = briefIdentity();
     const sections = await this.buildSectionsWithImages();
@@ -788,6 +927,9 @@ export class BriefSession {
   }
 
   async download() {
+    if (this.blockExport()) {
+      return;
+    }
     if (!isPdfAvailable()) {
       this.host.announcer.textContent = t("summary.pdfFailed");
       return;
@@ -808,6 +950,9 @@ export class BriefSession {
   }
 
   async share() {
+    if (this.blockExport()) {
+      return;
+    }
     try {
       const blob = await this.createBlob();
       const file = new File([blob], briefFileName(this.briefId), { type: "application/pdf" });
@@ -835,6 +980,9 @@ export class BriefSession {
    * by the strict CSP anyway.
    */
   async copy() {
+    if (this.blockExport()) {
+      return false;
+    }
     const text = this.briefText();
     try {
       await navigator.clipboard.writeText(text);
@@ -852,6 +1000,9 @@ export class BriefSession {
   }
 
   sendByEmail() {
+    if (this.blockExport()) {
+      return;
+    }
     const subject = encodeURIComponent(t("summary.mailSubject"));
     const fullText = this.briefText();
     const tooLong = encodeURIComponent(fullText).length > 1800;
@@ -867,6 +1018,9 @@ export class BriefSession {
   }
 
   print() {
+    if (this.blockExport()) {
+      return;
+    }
     const previousTitle = document.title;
     document.title = briefFileName(this.briefId).replace(/\.pdf$/, "");
     window.print();

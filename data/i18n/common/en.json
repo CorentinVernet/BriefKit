@@ -209,7 +209,9 @@
     "shareText": "Here is my brief.",
     "subtitle": "Check the answers, then download the document.",
     "title": "Your brief",
-    "yes": "Yes"
+    "yes": "Yes",
+    "missingTitle": "Complete these fields before exporting",
+    "missingText": "The recap stays visible, but the PDF and the other exports are disabled until these answers are complete."
   },
   "validation": {
     "email": "Enter a valid email address, like name@example.com.",

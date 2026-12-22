@@ -339,6 +339,13 @@ try {
     report.error("clicking a step in the step list did not navigate");
   }
   await go("#/website/step/project");
+  const projectDescription = doc.getElementById("f-project-context-description");
+  if (!projectDescription) {
+    report.error("the project description field is missing");
+  } else {
+    projectDescription.value = "Un projet à décrire";
+    projectDescription.dispatchEvent(new dom.window.Event("input", { bubbles: true }));
+  }
 
   // The optional mockup step must render its editor in the static test too.
   await go("#/website/step/mockup");
@@ -397,6 +404,32 @@ try {
   }
   if (!doc.getElementById("summary-content")?.children.length) {
     report.error("#/website/summary rendered an empty recap");
+  }
+  const websiteMissing = doc.querySelector("#summary-content .summary__missing");
+  if (!websiteMissing) {
+    report.error("the incomplete website recap does not list the missing answers");
+  }
+  if (!doc.querySelector("#summary-content .summary__section")) {
+    report.error("the incomplete website recap hides the filled sections");
+  }
+  const websiteExports = [...doc.querySelectorAll("#summary-actions [data-export]")];
+  if (websiteExports.length !== 5 || websiteExports.some((button) => !button.disabled)) {
+    report.error("the incomplete website recap does not disable every export");
+  }
+  const firstMissingLink = websiteMissing?.querySelector(".summary__missing-link");
+  const expectedMissingHref = firstMissingLink?.getAttribute("href");
+  if (!firstMissingLink || !expectedMissingHref) {
+    report.error("the missing-answer list has no link to a field");
+  } else {
+    firstMissingLink.click();
+    await tick(150);
+    if (dom.window.location.hash !== expectedMissingHref) {
+      report.error(`the missing-field link navigated to "${dom.window.location.hash}", expected "${expectedMissingHref}"`);
+    }
+    if (doc.activeElement?.id !== "f-contact-identity-fullName") {
+      report.error(`the missing-field link did not focus the name field: ${doc.activeElement?.id}`);
+    }
+    await go("#/website/summary");
   }
 
   // The shop section appears for a shop page, the "sell online" goal, or the
@@ -673,6 +706,13 @@ try {
   const sections = doc.querySelectorAll("#summary-content .summary__section");
   if (sections.length < 2) {
     report.error(`the recap shows ${sections.length} section(s), expected the answered ones`);
+  }
+  if (doc.querySelector("#summary-content .summary__missing")) {
+    report.error("the complete PC recap still lists missing answers");
+  }
+  const pcExports = [...doc.querySelectorAll("#summary-actions [data-export]")];
+  if (pcExports.length !== 5 || pcExports.some((button) => button.disabled)) {
+    report.error("the complete PC recap did not re-enable every export");
   }
   const recap = doc.getElementById("summary-content")?.textContent ?? "";
   if (!recap.includes("Office and internet")) {

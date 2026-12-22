@@ -209,7 +209,9 @@
     "shareText": "Ecco il mio capitolato.",
     "subtitle": "Controlla le risposte, poi scarica il documento.",
     "title": "Il tuo capitolato",
-    "yes": "Sì"
+    "yes": "Sì",
+    "missingTitle": "Completa questi campi prima di esportare",
+    "missingText": "Il riepilogo resta visibile, ma il PDF e gli altri export sono disattivati finché queste risposte non sono complete."
   },
   "validation": {
     "email": "Inserisci un indirizzo e-mail valido, come nome@esempio.it.",

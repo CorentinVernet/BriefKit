@@ -209,7 +209,9 @@
     "shareText": "Aqui está o meu caderno de encargos.",
     "subtitle": "Verifique as respostas e descarregue o documento.",
     "title": "O seu caderno de encargos",
-    "yes": "Sim"
+    "yes": "Sim",
+    "missingTitle": "Preencha estes campos antes de exportar",
+    "missingText": "O resumo continua visível, mas o PDF e as outras exportações ficam desativados até estas respostas estarem completas."
   },
   "validation": {
     "email": "Indique um endereço de e-mail válido, como nome@exemplo.pt.",
