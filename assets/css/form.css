@@ -36,18 +36,25 @@
   font-weight: var(--weight-medium);
 }
 
-.field__heading {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.field__heading,
+.field__inline-row {
+  display: block;
 }
 
-.field__inline-row {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+.field__heading > .field__label,
+.field__inline-row > .option,
+.field__tail .field__label,
+.field__tail .option {
+  display: inline;
+}
+
+.field__tail {
+  white-space: nowrap;
+}
+
+.field__heading > .field__label > span,
+.field__inline-row > .option > .option__text {
+  white-space: normal;
 }
 
 .field__control-row {
@@ -170,6 +177,12 @@ textarea.field__control {
 }
 
 /* ---------- Help toggle and panel ---------- */
+
+.field__heading .help-toggle,
+.field__inline-row .help-toggle {
+  margin-inline-start: var(--space-2);
+  vertical-align: middle;
+}
 
 .help-toggle {
   display: inline-flex;

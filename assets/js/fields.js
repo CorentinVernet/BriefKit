@@ -568,18 +568,46 @@ function presetControl(field, path, api, options) {
   return container;
 }
 
-function booleanControl(field, path, api, describedBy) {
+/**
+ * Keeps the last word and the help button on the same line. The button stays a
+ * sibling of the label; only the visible text is split into two labels so the
+ * browser never leaves the "?" alone on the next line.
+ */
+function splitLastWord(text) {
+  const match = /^(.*\s)(\S+)$/.exec(String(text ?? ""));
+  if (!match) {
+    return { prefix: "", last: String(text ?? "") };
+  }
+  return { prefix: match[1], last: match[2] };
+}
+
+function booleanControl(field, path, api, describedBy, helpButton) {
   const inputId = idFromPath(path);
-  return createElement("label", { class: "option option--standalone", for: inputId }, [
-    createElement("input", {
-      class: "option__control",
-      type: "checkbox",
-      id: inputId,
-      checked: api.get().value === true,
-      "aria-describedby": describedBy || null,
-      onChange: (event) => api.set({ value: event.target.checked, unknown: false })
-    }),
-    createElement("span", { class: "option__text", text: t(field.labelKey) })
+  const labelText = t(field.labelKey);
+  const split = helpButton ? splitLastWord(labelText) : null;
+  const input = createElement("input", {
+    class: "option__control",
+    type: "checkbox",
+    id: inputId,
+    checked: api.get().value === true,
+    "aria-describedby": describedBy || null,
+    onChange: (event) => api.set({ value: event.target.checked, unknown: false })
+  });
+  const mainLabel = createElement("label", { class: "option option--standalone", for: inputId }, [
+    input,
+    createElement("span", { class: "option__text", text: split ? split.prefix : labelText })
+  ]);
+  if (!split) {
+    return mainLabel;
+  }
+  return createElement("div", { class: "field__inline-row" }, [
+    mainLabel,
+    createElement("span", { class: "field__tail" }, [
+      createElement("label", { class: "option option--standalone", for: inputId }, [
+        createElement("span", { class: "option__text", text: split.last })
+      ]),
+      helpButton
+    ])
   ]);
 }
 
@@ -693,12 +721,21 @@ export function renderField(field, path, api, options = {}) {
   let heading = null;
 
   if (isGroup) {
+    const split = helpButton ? splitLastWord(labelText) : null;
     heading = createElement("div", { class: "field__heading" }, [
       createElement("span", { class: "field__label", "aria-hidden": "true" }, [
-        createElement("span", { text: labelText }),
-        marker
+        createElement("span", { text: split ? split.prefix : labelText }),
+        split ? null : marker
       ]),
-      helpButton
+      split
+        ? createElement("span", { class: "field__tail" }, [
+            createElement("span", { class: "field__label", "aria-hidden": "true" }, [
+              createElement("span", { text: split.last }),
+              marker
+            ]),
+            helpButton
+          ])
+        : helpButton
     ]);
     wrapper.append(heading);
     if (inlineHelp) {
@@ -727,12 +764,21 @@ export function renderField(field, path, api, options = {}) {
       group.append(helpPanel);
     }
   } else if (!inlineLabel) {
+    const split = helpButton ? splitLastWord(labelText) : null;
     heading = createElement("div", { class: "field__heading" }, [
       createElement("label", { class: "field__label", for: inputId }, [
-        createElement("span", { text: labelText }),
-        marker
+        createElement("span", { text: split ? split.prefix : labelText }),
+        split ? null : marker
       ]),
-      helpButton
+      split
+        ? createElement("span", { class: "field__tail" }, [
+            createElement("label", { class: "field__label", for: inputId }, [
+              createElement("span", { text: split.last }),
+              marker
+            ]),
+            helpButton
+          ])
+        : helpButton
     ]);
     wrapper.append(heading);
     if (helpPanel) {
@@ -773,7 +819,7 @@ export function renderField(field, path, api, options = {}) {
       control = repeatControl(field, path, api);
       break;
     case "boolean":
-      control = booleanControl(field, path, api, describedBy);
+      control = booleanControl(field, path, api, describedBy, helpButton);
       break;
     case "preset":
       control = presetControl(field, path, api, options);
@@ -798,9 +844,6 @@ export function renderField(field, path, api, options = {}) {
     }
   }
 
-  if (inlineLabel && helpButton) {
-    control = createElement("div", { class: "field__inline-row" }, [control, helpButton]);
-  }
   const controlSlot = createElement("div", { class: "field__control-slot" }, [control]);
   group ? group.append(controlSlot) : wrapper.append(controlSlot);
   if (inlineLabel && helpPanel) {

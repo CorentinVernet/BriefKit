@@ -580,6 +580,9 @@ try {
     if (toggle.closest("label, legend")) {
       report.error(`the help toggle for "${fieldPath}" is still inside a label or legend`);
     }
+    if (!toggle.parentElement?.classList.contains("field__tail")) {
+      report.error(`the help toggle for "${fieldPath}" is not kept with the last word`);
+    }
     if (!(toggle.getAttribute("aria-label") ?? "").startsWith("Help: ")) {
       report.error(`the help toggle for "${fieldPath}" has no question-specific accessible name`);
     }
