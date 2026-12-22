@@ -21,6 +21,7 @@ const CONTACT_KEY = `${PREFIX}contact`;
 const THEME_KEY = `${PREFIX}theme`;
 const LANGUAGE_KEY = `${PREFIX}lang`;
 const ENVELOPE_VERSION = 1;
+const LEGACY_CONTACT_ANSWER = "contact.identity.undefined";
 
 /** Key of one brief's answers. */
 export function briefStorageKey(briefId) {
@@ -76,7 +77,42 @@ function isFresh(savedAt, days) {
   return Date.now() - time <= days * 86_400_000;
 }
 
+/** Removes the wrong preference key written by an older version. */
+function stripLegacyAnswer(answers) {
+  if (!answers || !Object.prototype.hasOwnProperty.call(answers, LEGACY_CONTACT_ANSWER)) {
+    return { answers, changed: false };
+  }
+  const cleaned = { ...answers };
+  delete cleaned[LEGACY_CONTACT_ANSWER];
+  return { answers: cleaned, changed: true };
+}
+
 /* ---------- Contact details ---------- */
+
+/**
+ * Reads one contact envelope, deletes it when it is invalid or expired, and
+ * cleans the legacy answer key from it. A session envelope never expires.
+ */
+function readContactEnvelope(storage, days) {
+  const envelope = readJson(storage, CONTACT_KEY);
+  if (!envelope) {
+    return null;
+  }
+  if (envelope.v !== ENVELOPE_VERSION) {
+    safeRemove(storage, CONTACT_KEY);
+    return null;
+  }
+  if (days && !isFresh(envelope.savedAt, days)) {
+    safeRemove(storage, CONTACT_KEY);
+    return null;
+  }
+
+  const cleaned = stripLegacyAnswer(envelope.answers);
+  if (cleaned.changed) {
+    writeJson(storage, CONTACT_KEY, { ...envelope, answers: cleaned.answers });
+  }
+  return { answers: cleaned.answers ?? {}, remember: Boolean(envelope.remember) };
+}
 
 /**
  * Reads the remembered contact details, from either storage.
@@ -85,25 +121,9 @@ function isFresh(savedAt, days) {
  */
 export function loadContact() {
   const days = Number(SITE.contactStorageDays) || 30;
-
-  const local = readJson(window.localStorage, CONTACT_KEY);
-  if (local && local.v === ENVELOPE_VERSION) {
-    if (isFresh(local.savedAt, days)) {
-      return { answers: local.answers ?? {}, remember: Boolean(local.remember) };
-    }
-    safeRemove(window.localStorage, CONTACT_KEY);
-  } else if (local) {
-    safeRemove(window.localStorage, CONTACT_KEY);
-  }
-
-  const session = readJson(window.sessionStorage, CONTACT_KEY);
-  if (session && session.v === ENVELOPE_VERSION) {
-    return { answers: session.answers ?? {}, remember: Boolean(session.remember) };
-  }
-  if (session) {
-    safeRemove(window.sessionStorage, CONTACT_KEY);
-  }
-  return null;
+  const local = readContactEnvelope(window.localStorage, days);
+  const session = readContactEnvelope(window.sessionStorage, null);
+  return local ?? session;
 }
 
 /**
@@ -147,8 +167,15 @@ export function loadBriefProgress(briefId) {
     }
     return null;
   }
+  const cleaned = stripLegacyAnswer(stored.answers);
+  if (cleaned.changed) {
+    writeJson(window.sessionStorage, briefStorageKey(briefId), {
+      ...stored,
+      answers: cleaned.answers
+    });
+  }
   return {
-    answers: stored.answers ?? {},
+    answers: cleaned.answers ?? {},
     currentStepId: stored.currentStepId ?? null,
     schemaVersion: Number(stored.schemaVersion) || 0
   };

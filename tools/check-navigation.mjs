@@ -22,6 +22,7 @@ const report = new Report("Navigation");
 /* ---------- 1. Route grammar ---------- */
 
 const { parseRoute, routes } = await import("../assets/js/router.js");
+const { forgetContact, loadContact } = await import("../assets/js/store.js");
 
 const cases = [
   ["#/", "home"],
@@ -180,6 +181,56 @@ try {
     }
   }
 
+  // The wrong preference key written by an older version must disappear from
+  // both contact envelopes when they are read.
+  const legacyContact = {
+    v: 1,
+    savedAt: new Date().toISOString(),
+    remember: false,
+    answers: { "contact.identity.undefined": { value: true } }
+  };
+  dom.window.localStorage.setItem("briefkit.contact", JSON.stringify(legacyContact));
+  dom.window.sessionStorage.setItem("briefkit.contact", JSON.stringify({ ...legacyContact, remember: true }));
+  loadContact();
+  for (const [label, storage] of [
+    ["localStorage", dom.window.localStorage],
+    ["sessionStorage", dom.window.sessionStorage]
+  ]) {
+    const envelope = storage.getItem("briefkit.contact");
+    const answers = envelope ? JSON.parse(envelope).answers ?? {} : {};
+    if (Object.prototype.hasOwnProperty.call(answers, "contact.identity.undefined")) {
+      report.error(`loadContact did not remove contact.identity.undefined from ${label}`);
+    }
+  }
+  forgetContact();
+
+  // "Forget my contact details" must work before any brief has been opened.
+  const contactEnvelope = (answers) => ({
+    v: 1,
+    savedAt: new Date().toISOString(),
+    remember: true,
+    answers
+  });
+  dom.window.localStorage.setItem(
+    "briefkit.contact",
+    JSON.stringify(contactEnvelope({ "contact.identity.fullName": { value: "Local Contact" } }))
+  );
+  dom.window.sessionStorage.setItem(
+    "briefkit.contact",
+    JSON.stringify(contactEnvelope({ "contact.identity.email": { value: "session@example.com" } }))
+  );
+  const originalConfirm = dom.window.confirm;
+  dom.window.confirm = () => true;
+  doc.getElementById("forget-contact").click();
+  await tick(120);
+  dom.window.confirm = originalConfirm;
+  if (
+    dom.window.localStorage.getItem("briefkit.contact") !== null ||
+    dom.window.sessionStorage.getItem("briefkit.contact") !== null
+  ) {
+    report.error("Forget my contact details did not clear both stores without an open questionnaire");
+  }
+
   await go("#/website");
   const brief = visibleViews();
   if (brief.visible !== 1 || brief.names[0] !== "brief") {
@@ -311,7 +362,18 @@ try {
 
   fill("f-contact-identity-fullName", "Camille Martin");
   fill("f-contact-identity-email", "camille@example.com");
-  await tick(60);
+  clickById("f-contact-identity-rememberContact");
+  await tick(350);
+  const savedContact = JSON.parse(dom.window.localStorage.getItem("briefkit.contact") ?? "null");
+  if (!savedContact?.remember || savedContact.answers?.["contact.identity.rememberContact"]?.value !== true) {
+    report.error("Remember my contact details was not saved under contact.identity.rememberContact");
+  }
+  if (
+    savedContact?.answers &&
+    Object.prototype.hasOwnProperty.call(savedContact.answers, "contact.identity.undefined")
+  ) {
+    report.error("The legacy contact.identity.undefined key was stored with the remembered contact");
+  }
   submit();
   await tick(150);
 

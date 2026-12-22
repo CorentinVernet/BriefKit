@@ -21,7 +21,7 @@ import {
 import { initThemeToggle, getActiveTheme } from "./theme.js";
 import { initRouter, parseRoute, navigate, replaceRoute, routes } from "./router.js";
 import { loadActiveBriefs, findBrief, briefStepCount } from "./briefs.js";
-import { clearAllData } from "./store.js";
+import { clearAllData, forgetContact } from "./store.js";
 import { BriefSession } from "./questionnaire.js";
 import { createElement } from "./fields.js";
 
@@ -361,15 +361,16 @@ function wireGlobalActions() {
   };
 
   const forget = async () => {
-    if (!session) {
-      return;
-    }
     const confirmed = await askConfirmation({ titleKey: "dialog.forgetTitle", messageKey: "dialog.forgetMessage" });
     if (!confirmed) {
       return;
     }
-    await session.forgetContactOnly(null);
-    session.rerender();
+    if (session) {
+      await session.forgetContactOnly(null);
+      session.rerender();
+    } else {
+      forgetContact();
+    }
   };
 
   dom.clearFooter?.addEventListener("click", erase);

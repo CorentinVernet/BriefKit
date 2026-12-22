@@ -52,7 +52,7 @@ function preferencePath(steps) {
     for (const section of step.sections ?? []) {
       for (const field of section.fields ?? []) {
         if (field.preference === true) {
-          return answerPath(step, section, field.id);
+          return answerPath(step, section, field);
         }
       }
     }
