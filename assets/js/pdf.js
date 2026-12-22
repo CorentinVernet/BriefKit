@@ -43,6 +43,15 @@ const BORDER = [0.8471, 0.8549, 0.8941];
 
 let libraryPromise = null;
 
+/**
+ * French currency formatting uses narrow no-break spaces (U+202F, U+2009).
+ * They are not encodable by the standard PDF font; their ordinary no-break
+ * equivalent (U+00A0) is. Normalize before both the loss check and the write.
+ */
+function normalizePdfText(value) {
+  return String(value ?? "").replace(/[\u202F\u2009]/g, "\u00A0");
+}
+
 export function isPdfAvailable() {
   return typeof window !== "undefined" && typeof Blob === "function";
 }
@@ -106,7 +115,7 @@ function isEncodable(codePoint) {
 export function lostCharacters(texts) {
   const found = new Set();
   for (const text of texts ?? []) {
-    for (const character of String(text ?? "")) {
+    for (const character of normalizePdfText(text)) {
       const codePoint = character.codePointAt(0);
       if (codePoint === 0x0a || codePoint === 0x0d || codePoint === 0x09) {
         continue;
@@ -123,7 +132,7 @@ export function lostCharacters(texts) {
 /** Makes a string drawable by the standard font without ever throwing. */
 function sanitize(value) {
   let result = "";
-  for (const character of String(value ?? "")) {
+  for (const character of normalizePdfText(value)) {
     const codePoint = character.codePointAt(0);
     if (isEncodable(codePoint)) {
       result += character;
@@ -139,7 +148,9 @@ function wrapText(text, font, size, maxWidth) {
   const safe = sanitize(text);
   const lines = [];
   for (const paragraph of safe.split("\n")) {
-    const words = paragraph.split(/\s+/).filter(Boolean);
+    // A no-break space must stay inside its word instead of becoming a line
+    // break; all other whitespace still separates words.
+    const words = paragraph.split(/[^\S\u00A0]+/).filter(Boolean);
     if (words.length === 0) {
       lines.push("");
       continue;

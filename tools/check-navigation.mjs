@@ -52,6 +52,16 @@ for (const [hash, expected] of cases) {
   }
 }
 
+const { lostCharacters } = await import("../assets/js/pdf.js");
+const frenchAmount = new Intl.NumberFormat("fr-FR", {
+  style: "currency",
+  currency: "EUR",
+  maximumFractionDigits: 0
+}).format(1750);
+if (lostCharacters([frenchAmount, "1\u202F750\u202F€", "1\u2009750\u2009€"]).length > 0) {
+  report.error("French narrow no-break spaces are still reported as lost in the PDF");
+}
+
 const built = {
   home: routes.home(),
   brief: routes.brief("demo"),
