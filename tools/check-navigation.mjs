@@ -273,6 +273,136 @@ if (blockById(migratedPage, "desktop", "tab-button")?.y <= oldDesktopBottom ||
   report.error("a block that existed in only one old format was not added at the bottom");
 }
 
+// Old template fixtures: the old one-page/showcase model had different ids per
+// format. The migration must not create overlaps, and a later automatic block
+// must not cover a manual one.
+const overlaps = (blocks) => {
+  const found = [];
+  for (let i = 0; i < blocks.length; i += 1) {
+    for (let j = i + 1; j < blocks.length; j += 1) {
+      const a = blocks[i];
+      const b = blocks[j];
+      if (a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y) {
+        found.push([a.type, a.id, b.type, b.id]);
+      }
+    }
+  }
+  return found;
+};
+const oldLayoutSpec = {
+  "one-page": {
+    desktop: [
+      ["header", 0, 0, 1440, 80], ["hero", 120, 120, 1200, 320],
+      ["heading", 120, 480, 560, 60], ["text", 120, 552, 560, 120],
+      ["image", 720, 480, 600, 240], ["footer", 0, 816, 1440, 80]
+    ],
+    tablet: [
+      ["header", 0, 0, 768, 72], ["hero", 48, 100, 672, 300],
+      ["heading", 48, 440, 672, 60], ["text", 48, 512, 672, 120],
+      ["image", 48, 650, 672, 220], ["footer", 0, 936, 768, 80]
+    ],
+    mobile: [
+      ["header", 0, 0, 390, 64], ["hero", 24, 88, 342, 280],
+      ["heading", 24, 392, 342, 60], ["text", 24, 464, 342, 110],
+      ["image", 24, 592, 342, 160], ["footer", 0, 756, 390, 80]
+    ]
+  },
+  showcase: {
+    desktop: [
+      ["header", 0, 0, 1440, 80], ["hero", 120, 120, 1200, 300],
+      ["card", 120, 460, 360, 220], ["card", 540, 460, 360, 220],
+      ["card", 960, 460, 360, 220], ["text", 120, 720, 1200, 80],
+      ["footer", 0, 816, 1440, 80]
+    ],
+    tablet: [
+      ["header", 0, 0, 768, 72], ["hero", 48, 100, 672, 280],
+      ["card", 48, 420, 210, 180], ["card", 279, 420, 210, 180],
+      ["card", 510, 420, 210, 180], ["text", 48, 640, 672, 100],
+      ["footer", 0, 936, 768, 80]
+    ],
+    mobile: [
+      ["header", 0, 0, 390, 64], ["hero", 24, 88, 342, 260],
+      ["card", 24, 370, 342, 120], ["card", 24, 505, 342, 120],
+      ["card", 24, 640, 342, 120], ["footer", 0, 756, 390, 80]
+    ]
+  }
+};
+const oldTemplate = (name) => ({
+  version: 1,
+  pages: [{
+    id: `old-${name}`,
+    name: `Old ${name}`,
+    layouts: Object.fromEntries(MOCKUP_BREAKPOINT_IDS.map((breakpoint) => [
+      breakpoint,
+      oldLayoutSpec[name][breakpoint].map(([type, x, y, w, h], index) =>
+        createMockupBlock(type, breakpoint, { id: `${breakpoint}-${type}-${index}`, x, y, w, h })
+      )
+    ]))
+  }]
+});
+const oldOnePage = normalizeMockup(oldTemplate("one-page")).pages[0];
+for (const breakpoint of MOCKUP_BREAKPOINT_IDS) {
+  if (overlaps(oldOnePage.layouts[breakpoint]).length > 0) {
+    report.error(`the migrated old one-page overlaps in ${breakpoint}`);
+  }
+}
+const oldOnePageCard = addMockupBlock(oldOnePage, "card", "desktop");
+for (const breakpoint of ["tablet", "mobile"]) {
+  const autoCard = blockById(oldOnePage, breakpoint, oldOnePageCard.id);
+  const manualBlocks = oldOnePage.layouts[breakpoint].filter((block) => block.manual === true);
+  if (!autoCard || autoCard.manual === true ||
+      overlaps([autoCard, ...manualBlocks]).some(([a, b]) => a === autoCard.id || b === autoCard.id)) {
+    report.error(`a card added after migrating one-page covers a manual block in ${breakpoint}`);
+  }
+}
+const oldShowcase = normalizeMockup(oldTemplate("showcase")).pages[0];
+const oldShowcaseCard = addMockupBlock(oldShowcase, "card", "desktop");
+for (const breakpoint of ["tablet", "mobile"]) {
+  const autoCard = blockById(oldShowcase, breakpoint, oldShowcaseCard.id);
+  const manualBlocks = oldShowcase.layouts[breakpoint].filter((block) => block.manual === true);
+  if (!autoCard || autoCard.manual === true ||
+      overlaps([autoCard, ...manualBlocks]).some(([a, b]) => a === autoCard.id || b === autoCard.id)) {
+    report.error(`a card added after migrating showcase covers a manual block in ${breakpoint}`);
+  }
+}
+
+// A title moved by hand on Mobile must not be covered by a later automatic image.
+const titleProbe = createTemplateMockup("one-page");
+const probePage = titleProbe.pages[0];
+const probeImage = addMockupBlock(probePage, "image", "desktop");
+const autoImageY = blockById(probePage, "mobile", probeImage.id)?.y;
+const titleModel = createTemplateMockup("one-page");
+const titlePage = titleModel.pages[0];
+const mobileTitle = titlePage.layouts.mobile.find((block) => block.type === "heading");
+mobileTitle.manual = true;
+mobileTitle.x = 24;
+mobileTitle.y = autoImageY;
+const titleImage = addMockupBlock(titlePage, "image", "desktop");
+const autoImage = blockById(titlePage, "mobile", titleImage.id);
+const movedTitle = blockById(titlePage, "mobile", mobileTitle.id);
+if (!autoImage || !movedTitle || autoImage.manual === true || movedTitle.y !== autoImageY ||
+    overlaps([autoImage, movedTitle]).length > 0) {
+  report.error("an automatic image covers a title moved by hand on Mobile");
+}
+
+// The automatic footer itself must also yield to a manual block.
+const footerModel = createTemplateMockup("showcase");
+const footerPage = footerModel.pages[0];
+const automaticFooter = footerPage.layouts.mobile.find((block) => block.type === "footer");
+const manualText = footerPage.layouts.mobile.find((block) => block.type === "text");
+manualText.manual = true;
+manualText.y = automaticFooter.y;
+const footerPageNormalized = normalizeMockup({
+  version: 2,
+  pages: [{ id: footerPage.id, name: footerPage.name, layouts: footerPage.layouts }]
+}).pages[0];
+const footerAfter = blockById(footerPageNormalized, "mobile", automaticFooter.id);
+const manualAfter = blockById(footerPageNormalized, "mobile", manualText.id);
+if (!footerAfter || footerAfter.manual === true || !manualAfter ||
+    manualAfter.y !== manualText.y || overlaps([footerAfter, manualAfter]).length > 0) {
+  report.error("an automatic footer covers a manual block on Mobile");
+}
+
 // A new block added from a derived format goes to the bottom of all formats.
 const newPage = emptyMockup().pages[0];
 const firstBlock = addMockupBlock(newPage, "text", "desktop");

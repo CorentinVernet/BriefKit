@@ -97,8 +97,9 @@ Chrome 159.0.8154.112 on Linux, 1440 × 1200, headless, site served locally.
 |---|---|
 | Shared add | a Text block added from Tablet has the same id in Desktop, Tablet and Mobile; Tablet and Mobile keep their placed position as manual |
 | Manual position and re-adapt | a tablet position set to x = 100 is reset by "Re-adapt automatically" to x = 24, w = 720; Mobile keeps its manual flag, so the button is limited to the current format |
-| Long text | with a real canvas, the same long text grows the tablet block to 216 px and the mobile block to 293 px (defaults 140 and 120) |
+| Long text | with a real canvas, the same long text grows the tablet block to 188 px and the mobile block to 272 px (defaults 140 and 120) |
 | Old format | a version-1 mockup with different ids per format is migrated without losing pages or blocks; a modified mobile card replaces its default desktop version, a desktop text still wins, extra tablet/mobile blocks are added at the bottom of the other formats and the old tablet/mobile positions stay manual |
+| Manual obstacles | a migrated one-page no longer overlaps on Tablet; a card added after migrating one-page or showcase, an image added after moving a Mobile title, and an automatic footer all move below the manual block without moving it |
 | PDF views | every page is rendered in Desktop and the home page also in Mobile; a second page adds one Desktop image and no Tablet image |
 
 The old-format fixture, the count/row/minimum-width assertions and the PDF view

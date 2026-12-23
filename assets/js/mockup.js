@@ -311,6 +311,10 @@ function bottomOf(blocks) {
   return blocks.reduce((maximum, block) => Math.max(maximum, block.y + block.h), 0);
 }
 
+function rectanglesOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
 let measurementCanvas = null;
 
 function fallbackLines(text, maxWidth, size, weight = 400) {
@@ -380,14 +384,16 @@ function requiredBlockHeight(block, width) {
     const size = clamp(w * 0.045, 22, 32);
     const lineHeight = size * 1.2;
     const lines = measureBlockLines(block.text, w - padding * 2, size, 700).length;
-    return Math.ceil(padding * 2 + lines * lineHeight);
+    // The text is drawn from the top padding; only the last glyph line needs
+    // to fit, not a full bottom padding plus leading.
+    return Math.ceil(padding + (lines - 1) * lineHeight + size * 1.05 + 2);
   }
   if (type === "text") {
     const padding = clamp(w * 0.03, 16, 30);
     const size = clamp(w * 0.022, 14, 18);
     const lineHeight = size * 1.55;
     const lines = measureBlockLines(block.text, w - padding * 2, size, 400).length;
-    return Math.ceil(padding * 2 + lines * lineHeight);
+    return Math.ceil(padding + (lines - 1) * lineHeight + size * 1.05 + 2);
   }
   if (type === "hero") {
     const padding = clamp(w * 0.035, 20, 44);
@@ -435,7 +441,14 @@ function requiredBlockHeight(block, width) {
     const textSize = clamp(w * 0.03, 12, 15);
     const titleLines = measureBlockLines(block.title, w - padding * 2, titleSize, 700).length;
     const textLines = measureBlockLines(block.text, w - padding * 2, textSize, 400).length;
-    return Math.ceil(padding * 2 + titleLines * titleSize * 1.2 + 8 + textLines * textSize * 1.5);
+    return Math.ceil(
+      padding +
+        titleLines * titleSize * 1.2 +
+        8 +
+        (textLines - 1) * textSize * 1.5 +
+        textSize * 1.05 +
+        2
+    );
   }
   if (type === "form") {
     const padding = clamp(w * 0.045, 18, 30);
@@ -582,6 +595,27 @@ export function autoLayoutMockupPage(page, breakpoint) {
       block.w = next.w;
       block.h = next.h;
     }
+  }
+
+  // A manual block is an obstacle. Automatic blocks (including a footer)
+  // move below it instead of covering it; manual blocks themselves never move.
+  const placed = target.filter((block) => block.manual === true);
+  const automatic = target
+    .filter((block) => block.manual !== true)
+    .sort((a, b) => a.y - b.y || a.x - b.x);
+  for (const block of automatic) {
+    let guard = 0;
+    while (guard < 200) {
+      const collisions = placed.filter((other) => other !== block && rectanglesOverlap(block, other));
+      if (collisions.length === 0) {
+        break;
+      }
+      const lowest = Math.max(...collisions.map((other) => other.y + other.h));
+      const below = Math.ceil((lowest + RESPONSIVE_GAP) / GRID) * GRID;
+      block.y = clamp(Math.max(below, block.y + GRID), 0, MAX_PAGE_HEIGHT - block.h);
+      guard += 1;
+    }
+    placed.push(block);
   }
 }
 
