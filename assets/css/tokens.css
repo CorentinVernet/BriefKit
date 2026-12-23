@@ -21,6 +21,7 @@
   --color-surface: #FCFAF5;
   --color-surface-raised: #FEFCFA;
   --color-border: #CDCAC3;
+  --color-border-control: #85827A;
 
   /* Text */
   --color-text: #16181F;
@@ -89,6 +90,7 @@
     --color-surface: #1E2228;
     --color-surface-raised: #272B31;
     --color-border: #383B41;
+    --color-border-control: #727884;
 
     --color-text: #E2E8F0;
     --color-text-muted: #A4A9B1;
@@ -111,6 +113,7 @@ html[data-theme="dark"] {
   --color-surface: #1E2228;
   --color-surface-raised: #272B31;
   --color-border: #383B41;
+  --color-border-control: #727884;
 
   --color-text: #E2E8F0;
   --color-text-muted: #A4A9B1;
@@ -132,6 +135,7 @@ html[data-theme="light"] {
   --color-surface: #FCFAF5;
   --color-surface-raised: #FEFCFA;
   --color-border: #CDCAC3;
+  --color-border-control: #85827A;
 
   --color-text: #16181F;
   --color-text-muted: #5A5B5D;

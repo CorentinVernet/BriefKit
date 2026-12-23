@@ -17,7 +17,7 @@ npm test        # routes + a full boot + one complete journey in jsdom
 | Document | every section, source and six-language title coherent for all four briefs |
 | Security | 17 scripts, 4 pages, 9 stylesheets, 1 vendored file whose SHA-256 matches the manifest |
 | Headers | 9 directives asserted in `_headers` |
-| Accessibility (static) | 3 pages, 50 ids, labels, one `<h1>` per view/page, 9 contrast pairs × 2 themes |
+| Accessibility (static) | 3 pages, 50 ids, labels, one `<h1>` per view/page, 12 contrast pairs × 2 themes |
 | Navigation | 17 route cases (6 malformed), one boot, both active briefs reachable, clickable step list with `aria-current` and a collapsed mobile menu, mockup step rendered, French/English step and recap language changes, one complete PC journey with step migration, shared budget override, draft storage and gated exports |
 | `npm audit` | 0 vulnerabilities |
 

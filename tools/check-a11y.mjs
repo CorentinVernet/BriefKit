@@ -181,7 +181,10 @@ const pairs = [
   { fg: "--color-on-accent", bg: "--color-accent", minimum: 4.5, usage: "primary button label" },
   { fg: "--color-accent", bg: "--color-bg", minimum: 4.5, usage: "link on the page" },
   { fg: "--color-error", bg: "--color-bg", minimum: 4.5, usage: "error message on the page" },
-  { fg: "--color-secondary", bg: "--color-surface-raised", minimum: 3, usage: "required marker (large)" }
+  { fg: "--color-secondary", bg: "--color-surface-raised", minimum: 3, usage: "required marker (large)" },
+  { fg: "--color-border-control", bg: "--color-surface-raised", minimum: 3, usage: "control border on the control surface" },
+  { fg: "--color-border-control", bg: "--color-surface", minimum: 3, usage: "control border on a tinted section" },
+  { fg: "--color-border-control", bg: "--color-bg", minimum: 3, usage: "control border on the page" }
 ];
 
 for (const theme of themes) {
