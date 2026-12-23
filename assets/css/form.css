@@ -36,16 +36,25 @@
   font-weight: var(--weight-medium);
 }
 
-.field__heading,
-.field__inline-row {
+.field__heading {
   display: block;
 }
 
 .field__heading > .field__label,
-.field__inline-row > .option,
+.field__checkbox-text .option,
 .field__tail .field__label,
 .field__tail .option {
   display: inline;
+}
+
+.field__checkbox-text {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.field__checkbox-text .option {
+  padding: 0;
 }
 
 .field__tail {
@@ -53,8 +62,18 @@
 }
 
 .field__heading > .field__label > span,
-.field__inline-row > .option > .option__text {
+.field__checkbox-text .option__text {
   white-space: normal;
+}
+
+.field__inline-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.field__inline-row > .option__control {
+  margin-top: 0.15rem;
 }
 
 .field__control-row {

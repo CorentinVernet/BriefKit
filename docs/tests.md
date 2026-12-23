@@ -105,6 +105,17 @@ Chrome 159.0.8154.112 on Linux, 1440 × 1200, headless, site served locally.
 The old-format fixture, the count/row/minimum-width assertions and the PDF view
 list are also part of `npm test`.
 
+## Checkbox help alignment — 23/12/2026
+
+Chrome 159.0.8154.112 on Linux, 320 × 1200, 375 × 1200 and 1920 × 1200, headless.
+
+| Width | Result |
+|---|---|
+| 320 px | the question wraps to two lines, both starting at the text column (49.4 px); checkbox centre 1519.6 px against first-line centre 1520 px; help 8 px after "device", 24 × 24 px |
+| 375 px | the prefix is one line and "device" moves to a second line at the text column; checkbox centre 1429.1 px against 1429.5 px; help 8 px after the last word |
+| 1920 px | one line; checkbox centre 1415.8 px against 1416.3 px; help 8 px after the last word |
+| Label | the checkbox input is labelled by the two text parts "Remember my contact details on this" and "device"; the help button stays outside labels and legends |
+
 ## Wide mockup preview — 22/12/2026
 
 Chrome 159.0.8154.112 on Linux, 1920 × 1200, headless, site served locally.
@@ -164,7 +175,7 @@ Chrome 159.0.8154.112, 1440 × 1200, local server.
 | Observation | Result |
 |---|---|
 | Text field help | 8 px between the question and the button; button 24 × 24 px |
-| Checkbox help | 8 px between the check row and the button; button 24 × 24 px |
+| Checkbox help | 8 px after the last word, with the checkbox in its own column; button 24 × 24 px |
 | Radio group help | 8 px between the heading and the button; button 24 × 24 px |
 | Mobile wrap | at 320, 375 and 1920 px, the last word and the help button share a line; 8 px gap, button 24 × 24 px, outside labels and legends |
 | Mockup step | no help buttons; the two help texts are inline, muted and smaller than the step intro (15 px against 16 px) |

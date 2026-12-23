@@ -593,20 +593,24 @@ function booleanControl(field, path, api, describedBy, helpButton) {
     "aria-describedby": describedBy || null,
     onChange: (event) => api.set({ value: event.target.checked, unknown: false })
   });
-  const mainLabel = createElement("label", { class: "option option--standalone", for: inputId }, [
-    input,
-    createElement("span", { class: "option__text", text: split ? split.prefix : labelText })
-  ]);
   if (!split) {
-    return mainLabel;
+    return createElement("label", { class: "option option--standalone", for: inputId }, [
+      input,
+      createElement("span", { class: "option__text", text: labelText })
+    ]);
   }
   return createElement("div", { class: "field__inline-row" }, [
-    mainLabel,
-    createElement("span", { class: "field__tail" }, [
+    input,
+    createElement("span", { class: "field__checkbox-text" }, [
       createElement("label", { class: "option option--standalone", for: inputId }, [
-        createElement("span", { class: "option__text", text: split.last })
+        createElement("span", { class: "option__text", text: split.prefix })
       ]),
-      helpButton
+      createElement("span", { class: "field__tail" }, [
+        createElement("label", { class: "option option--standalone", for: inputId }, [
+          createElement("span", { class: "option__text", text: split.last })
+        ]),
+        helpButton
+      ])
     ])
   ]);
 }

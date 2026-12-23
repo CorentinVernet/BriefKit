@@ -1089,6 +1089,21 @@ try {
   };
   await assertHelp("contact.identity.availability");
   await assertHelp("contact.identity.rememberContact");
+  const rememberField = doc.querySelector('.field[data-path="contact.identity.rememberContact"]');
+  const rememberInput = rememberField?.querySelector(".field__inline-row > .option__control");
+  const rememberText = rememberField?.querySelector(".field__checkbox-text");
+  const rememberLabels = rememberField
+    ? [...rememberField.querySelectorAll(".field__checkbox-text label[for]")]
+    : [];
+  if (
+    !rememberInput ||
+    !rememberText ||
+    rememberInput.closest("label") ||
+    rememberLabels.length !== 2 ||
+    rememberLabels.some((label) => label.getAttribute("for") !== rememberInput.id)
+  ) {
+    report.error("a checkbox with help does not keep its checkbox and complete label in separate columns");
+  }
   if (doc.querySelector("details.help")) {
     report.error("the old details-based help panel is still rendered");
   }

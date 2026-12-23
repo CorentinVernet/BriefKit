@@ -170,7 +170,9 @@ translated "* Required" note complete the visual cue. Error messages live in a p
 compact question-mark button (24 px target) carrying `aria-expanded` and a
 question-specific accessible name (for example "Help: What is your budget?");
 the button sits outside labels and legends, 8 px after the question and stays
-with the last word when the question wraps on a small screen. On the mockup
+with the last word when the question wraps on a small screen. Checkbox rows
+with help use a hanging indent: the checkbox is centred on the first line and
+the following lines start at the label, not under the checkbox. On the mockup
 step, the two help texts are shown inline in small muted type instead of
 buttons. The step list is a navigation landmark whose current link carries
 `aria-current`; below 600 px it is behind a Steps toggle. The budget slider is
