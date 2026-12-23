@@ -27,7 +27,7 @@ Chrome 159.0.8154.112 on Linux, headless, site served by `node tools/serve.mjs`,
 driven through the Chrome DevTools Protocol. Both real briefs were completed
 from the first step to the summary; the "Download the PDF" button was clicked,
 the resulting blob was saved, then inspected with `pdfinfo` and `pdftotext`.
-The cover has an indigo band, the BriefKit logo mark, a title block and a
+The cover has a royal-blue band, the BriefKit logo mark, a title block and a
 footer; the table of contents uses dot leaders and the body sections start with
 a short accent rule.
 
@@ -227,7 +227,7 @@ computed styles, element boxes, accessible names and the exported file itself.
 | Visible views | exactly 1 (`home`) |
 | Brief cards | 1 — « Cahier de démonstration », French summary, link `#/demo` |
 | Language selector | 6 options, value `fr` |
-| Theme | system → dark, `body` background `rgb(11,16,32)`, accent `#A5B4FC` |
+| Theme | system → dark, `body` background `rgb(18,22,29)`, accent `#A5B4FC` |
 | `<h1>` visible | exactly 1 |
 | Skip link | « Aller au contenu principal » |
 | Console errors / exceptions | **0 / 0** |

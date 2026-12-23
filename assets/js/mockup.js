@@ -84,14 +84,14 @@ const TEMPLATE_IDS = ["blank", "one-page", "showcase", "shop"];
 
 const DEFAULT_COLORS = {
   header: { bg: "#FFFFFF", fg: "#16181F" },
-  hero: { bg: "#E9EAFB", fg: "#16181F" },
+  hero: { bg: "#EEF3FD", fg: "#16181F" },
   heading: { bg: "#FFFFFF", fg: "#16181F" },
-  text: { bg: "#FFFFFF", fg: "#5A6070" },
-  image: { bg: "#F2F3F8", fg: "#5A6070" },
-  gallery: { bg: "#F2F3F8", fg: "#5A6070" },
-  button: { bg: "#4338CA", fg: "#FFFFFF" },
+  text: { bg: "#FFFFFF", fg: "#5A5B5D" },
+  image: { bg: "#FCFAF5", fg: "#5A5B5D" },
+  gallery: { bg: "#FCFAF5", fg: "#5A5B5D" },
+  button: { bg: "#2563EB", fg: "#FFFFFF" },
   card: { bg: "#FFFFFF", fg: "#16181F" },
-  form: { bg: "#F2F3F8", fg: "#16181F" },
+  form: { bg: "#FCFAF5", fg: "#16181F" },
   footer: { bg: "#16181F", fg: "#FFFFFF" }
 };
 
@@ -1479,7 +1479,7 @@ function drawGrid(ctx, width, height) {
 
 function drawSelection(ctx, block) {
   ctx.save();
-  ctx.strokeStyle = "#4338CA";
+  ctx.strokeStyle = "#2563EB";
   ctx.lineWidth = 2;
   ctx.setLineDash([]);
   ctx.strokeRect(block.x - 1, block.y - 1, block.w + 2, block.h + 2);
@@ -1491,7 +1491,7 @@ function drawSelection(ctx, block) {
   ];
   for (const [x, y] of handles) {
     ctx.fillStyle = "#FFFFFF";
-    ctx.strokeStyle = "#4338CA";
+    ctx.strokeStyle = "#2563EB";
     ctx.lineWidth = 2;
     ctx.fillRect(x - 5, y - 5, 10, 10);
     ctx.strokeRect(x - 5, y - 5, 10, 10);

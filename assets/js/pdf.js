@@ -32,14 +32,14 @@ const BODY_SIZE = 10;
 const SMALL_SIZE = 8.5;
 const LIBRARY_URL = "/assets/vendor/pdf-lib.esm.min.js";
 
-/* Palette of the exported document: the indigo of the site, plus a soft tint
-   used for the cover decoration. Kept in one place so the cover, the table of
-   contents and the body stay coherent. */
-const ACCENT = [0.2627, 0.2196, 0.7922];
-const ACCENT_SOFT = [0.9137, 0.9176, 0.9843];
+/* Palette of the exported document: the royal blue of the site, plus a soft
+   tint used for the cover decoration. Kept in one place so the cover, the
+   table of contents and the body stay coherent. */
+const ACCENT = [0.1451, 0.3882, 0.9216];
+const ACCENT_SOFT = [0.9333, 0.9529, 0.9922];
 const INK = [0.0863, 0.0941, 0.1216];
-const MUTED = [0.3529, 0.3765, 0.4392];
-const BORDER = [0.8471, 0.8549, 0.8941];
+const MUTED = [0.3529, 0.3569, 0.3647];
+const BORDER = [0.8039, 0.7922, 0.7647];
 
 let libraryPromise = null;
 
